@@ -3,7 +3,7 @@ import {ContactWizard} from "@/components/ContactWizard";
 import {ArrowUpRight,MessageCircle,Linkedin} from "lucide-react";
 
 export const metadata:Metadata={
-  title:"Contact Knotframe Studio | Website, Software & Automation",
+  title:"Start a Project",
   description:"Discuss a website, custom business software, CRM, inventory system or workflow automation project with Knotframe Studio. Start an enquiry on WhatsApp.",
   alternates:{canonical:"/contact/"},
   openGraph:{
