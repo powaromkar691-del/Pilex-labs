@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BarChart3, Check, Database, Globe2,
-  Layers3, LifeBuoy, MessageCircle, ShieldCheck, ShoppingBag, Workflow,
+  LifeBuoy, MessageCircle, ShieldCheck, ShoppingBag, Workflow,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
@@ -23,7 +23,7 @@ const solutionPaths = [
       "Give customers a clear reason to trust your business, understand what you offer and take the next step.",
     includes: ["Business websites", "Landing pages", "Portfolio & service sites", "Responsive design"],
     outcome: "A professional online presence that works on every screen.",
-    link: "/pricing",
+    link: "/pricing#business",
     linkLabel: "Explore website packages",
     visual: "presence",
   },
@@ -37,8 +37,8 @@ const solutionPaths = [
       "Showcase products with useful details and create a smoother path from browsing to enquiry, cart or checkout.",
     includes: ["E-commerce stores", "Product catalogues", "Cart & checkout", "Order workflows"],
     outcome: "A more organised way for customers to browse and buy.",
-    link: "/contact",
-    linkLabel: "Plan an online store",
+    link: "/pricing#commerce",
+    linkLabel: "See e-commerce pricing",
     visual: "commerce",
   },
   {
