@@ -20,7 +20,7 @@ export function SiteHeader(){
  },[]);
  useEffect(()=>{if(!open)return;const close=(event:KeyboardEvent)=>{if(event.key==="Escape")setOpen(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
  return <header className={isScrolled?"site-header is-scrolled":"site-header"}><div className="nav-shell">
-  <Link className="brand" href="/home" aria-label="Knotframe Studio home"><BrandMark className="brand-mark"/><span className="brand-lockup"><b>KNOTFRAME</b><small>STUDIO / DIGITAL SYSTEMS</small></span></Link>
+  <Link className="brand" href="/home" scroll={true} aria-label="Knotframe Studio home" onClick={(event)=>{if(pathname==="/home"||pathname==="/home/"){event.preventDefault();setOpen(false);window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}}}><BrandMark className="brand-mark"/><span className="brand-lockup"><b>KNOTFRAME</b><small>STUDIO / DIGITAL SYSTEMS</small></span></Link>
   <nav id="primary-navigation" className={open?"nav-links open":"nav-links"} aria-label="Main navigation">
    {links.map(([title,url])=><Link key={url} href={url} aria-current={pathname===url?"page":undefined}>{title}</Link>)}
   </nav>
