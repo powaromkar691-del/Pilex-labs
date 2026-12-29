@@ -4,6 +4,8 @@ const menu=document.querySelector(".menu"),nav=document.querySelector(".nav");
 menu?.addEventListener("click",()=>{const open=nav?.classList.toggle("open")??false;menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"×":"☰";});
 nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");if(menu)menu.textContent="☰";}));
 document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+const requestedService=new URLSearchParams(location.search).get("service");
+if(requestedService){const serviceSelect=document.querySelector('select[name="service"]');if(serviceSelect){const match=[...serviceSelect.options].find(o=>o.textContent.trim().toLowerCase()===requestedService.trim().toLowerCase());if(match)serviceSelect.value=match.value;}}
 const configured=SUPABASE_URL.startsWith("https://")&&SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
 const supabase=configured?createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
 document.querySelectorAll(".lead-form").forEach(form=>form.addEventListener("submit",async e=>{
