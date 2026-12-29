@@ -1,20 +1,40 @@
-# Powar Pixel Labs — Next.js site
+# Knotframe Studio
+
+A design-led digital studio website built with Next.js, React, TypeScript, Framer Motion and Three.js.
+
+## Brand
+
+**Knotframe** brings two ideas together: a knot represents connection; a frame represents the structure that gives an idea shape. The studio connects thoughtful design with useful engineering.
+
+## Experience
+
+- Multi-page studio site: Home, Services, Solutions, Templates, Work, Pricing, About and Contact.
+- Interactive Three.js tube background in the homepage hero with pointer response and palette cycling.
+- Original website template collection with category filters and full preview modal.
+- Responsive layouts, reduced-motion support, semantic navigation and accessible interactive controls.
+- Animated multi-step enquiry form using Framer Motion and Supabase.
 
 ## Stack
-- Next.js App Router + React Server Components for route rendering and code splitting.
-- Framer Motion for the animated multi-step enquiry wizard and restrained reveal transitions.
-- Three.js for an optional 3D hero visual.
-- Supabase Postgres for enquiry capture using a publishable key and RLS.
-- Hand-authored CSS design system.
 
-## Commands
+- Next.js 16 / React 19 / TypeScript
+- Framer Motion
+- Three.js
+- Lucide React
+- Supabase JS client for enquiry storage
+
+## Local development
+
+```bash
 npm install
 npm run dev
+```
+
+## Production build
+
+```bash
 npm run build
-npm start
+```
 
-## Environment
-NEXT_PUBLIC_SUPABASE_URL
-NEXT_PUBLIC_SUPABASE_ANON_KEY (Supabase publishable key)
+The project uses Next.js static export for deployment. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for enquiry storage. The Supabase `leads` table and insert policy must be configured and tested separately before claiming successful submissions.
 
-Run repository root supabase-schema.sql in Supabase SQL Editor. If Supabase is unavailable, the enquiry page keeps WhatsApp contact available and reports the form issue. Product demos use fictional data. Pricing is indicative and requires a written scope.
+Template pages are original visual concepts. Product dashboards use fictional demo data and are not represented as completed client deployments.
