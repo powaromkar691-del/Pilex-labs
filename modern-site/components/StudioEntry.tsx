@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowRight, ExternalLink, MousePointer2 } from "lucide-react";
+import type { MouseEvent } from "react";
 import { LightBeamButton } from "@/components/LightBeamButton";
 import { TubesBackground } from "@/components/TubesBackground";
 
 export function StudioEntry() {
-  const enterStudio = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const enterStudio = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     window.location.assign("/home");
   };
