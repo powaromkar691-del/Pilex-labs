@@ -1,5 +1,20 @@
 import type {Metadata} from "next";import Link from "next/link";import {ArrowUpRight,CheckCircle2,Layers3,Workflow,PanelTop,ShieldCheck,Store,CarFront,Utensils,Scissors,Truck} from "lucide-react";import {Reveal} from "@/components/Reveal";import {VideoHero} from "@/components/VideoHero";import {SystemsDeck} from "@/components/SystemsDeck";import {HandUnderline} from "@/components/HandUnderline";
-export const metadata:Metadata={title:"Websites, software & business systems",description:"Knotframe Studio designs thoughtful websites and builds useful business software, connected workflows and digital systems for growing businesses."};
+export const metadata:Metadata={
+  title:"Website Design, Custom Software & Workflow Automation",
+  description:"Knotframe Studio designs responsive business websites, custom CRM and inventory software, and workflow automation for businesses in Kolhapur, Maharashtra and across India.",
+  alternates:{canonical:"/home/"},
+  openGraph:{
+    title:"Website Design, Custom Software & Workflow Automation",
+    description:"Business websites, connected software and practical automation built around how your team works.",
+    url:"/home/",
+    type:"website"
+  },
+  twitter:{
+    card:"summary",
+    title:"Website Design, Software & Automation | Knotframe Studio",
+    description:"Responsive websites, custom business software and connected workflows."
+  }
+};
 const services=[{n:"01",icon:PanelTop,title:"Websites that win trust",desc:"A polished, mobile-first website that explains what you do, answers customer questions and turns visits into calls or enquiries.",outcome:"A clearer online presence that helps customers take the next step."},{n:"02",icon:Layers3,title:"Software for daily operations",desc:"Custom CRM, inventory, booking and service-management tools that put customer, stock and job information in one organised workspace.",outcome:"Less scattered information. Better visibility into what needs attention."},{n:"03",icon:Workflow,title:"Automation that follows through",desc:"Connect forms, spreadsheets, email, WhatsApp Business providers and internal tools to reduce repetitive updates and missed follow-ups.",outcome:"Fewer manual handoffs and a more consistent customer experience."}];
 const industries=[{icon:Store,name:"Retail & local stores",need:"Know what is in stock, what needs reordering and which customers need a follow-up."},{icon:CarFront,name:"Garages & service centres",need:"Keep customer vehicles, job cards, parts used and next-service reminders together."},{icon:Scissors,name:"Salons & appointment businesses",need:"Manage bookings, staff schedules, customer preferences and repeat visits."},{icon:Utensils,name:"Restaurants & cafés",need:"Present menus clearly, capture reservations and make it easy to contact your team."},{icon:Truck,name:"Distributors & wholesalers",need:"Track product catalogues, supplier records, orders, deliveries and outstanding payments."},{icon:ShieldCheck,name:"Professional services",need:"Organise leads, quotations, project tasks, files and client communication."}];
 const steps=[["01","Understand the work","Map the people, current tools, bottlenecks and business outcome."],["02","Design the right solution","Agree on pages, screens, roles, features, integrations and what is out of scope."],["03","Build and test","Deliver in reviewable milestones, test real workflows and resolve edge cases."],["04","Launch with clarity","Hand over access and documentation, then support the next improvements."]];
