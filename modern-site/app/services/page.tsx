@@ -7,7 +7,7 @@ import {
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Website Design, Custom Software & Automation Services",
+  title: "Website & Shopify Store Design, Software & Automation Services",
   description:
     "Website design and development, Shopify store builds, custom CRM and inventory software, booking systems, business automation, integrations and ongoing support from Knotframe Studio in Maharashtra, India.",
   alternates: { canonical: "/services/" },
