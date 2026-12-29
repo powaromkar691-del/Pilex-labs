@@ -14,7 +14,7 @@ export function SiteHeader(){
  useEffect(()=>{if(!open)return;const close=(event:KeyboardEvent)=>{if(event.key==="Escape")setOpen(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
  return <header className="site-header"><div className="nav-shell">
   <Link className="brand" href="/home" aria-label="Knotframe Studio home"><BrandMark className="brand-mark"/><span className="brand-lockup"><b>KNOTFRAME</b><small>STUDIO / DIGITAL SYSTEMS</small></span></Link>
-  <nav id="primary-navigation" className={open?"nav-links open":"nav-links"} aria-label="Main navigation" aria-hidden={!open&&typeof window!=="undefined"&&window.matchMedia("(max-width: 1080px)").matches}>
+  <nav id="primary-navigation" className={open?"nav-links open":"nav-links"} aria-label="Main navigation">
    {links.map(([title,url])=><Link key={url} href={url}>{title}</Link>)}
   </nav>
   <div className="nav-actions"><div className="nav-socials"><a href="https://wa.me/919405685018" target="_blank" rel="noreferrer" aria-label="WhatsApp"><WhatsAppIcon/></a><a href="https://linkedin.com/in/omkarpowar1" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/></a><a href="https://github.com/powaromkar691-del" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/></a></div><ThemeToggle/><Link className="nav-contact" href="/contact">Start a project <ArrowUpRight size={14}/></Link><button type="button" className="mobile-toggle" aria-label={open?"Close navigation":"Open navigation"} aria-controls="primary-navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X size={19}/>:<Menu size={19}/>}</button></div>

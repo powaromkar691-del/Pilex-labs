@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {AnimatePresence,motion} from "framer-motion";
+import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
 import {ArrowUpRight,X,ShoppingBag,Wrench,Utensils,Scissors,Store} from "lucide-react";
 type Template={id:string;name:string;category:string;kind:string;description:string;style:string;headline:string;sub:string;cta:string;pages:string[];features:string[];icon:typeof Store;accent:string};
 const items:Template[]=[
@@ -25,17 +25,18 @@ function MiniSite({item,large=false}:{item:Template;large?:boolean}){
  </div>;
 }
 export function TemplateGallery(){
+ const reduceMotion=useReducedMotion();
  const[filter,setFilter]=useState("All"),[active,setActive]=useState<Template|null>(null);
  const visible=useMemo(()=>filter==="All"?items:items.filter(x=>x.category===filter),[filter]);
  useEffect(()=>{if(!active)return;const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape")setActive(null)};window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey)},[active]);
  return <>
   <div className="template-filter" role="group" aria-label="Filter templates">{filters.map(f=><button key={f} type="button" aria-pressed={filter===f} className={filter===f?"active":""} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-  <div className="template-gallery-grid">{visible.map((item,index)=>{const Icon=item.icon;return <motion.article key={item.id} className="template-gallery-card" layout initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.32,delay:index*.04}}>
+  <div className="template-gallery-grid">{visible.map((item,index)=>{const Icon=item.icon;return <motion.article key={item.id} className="template-gallery-card" layout initial={reduceMotion?false:{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={reduceMotion?{duration:0}:{duration:.32,delay:index*.04}}>
    <button type="button" className="template-preview-button" onClick={()=>setActive(item)} aria-label={`Open ${item.name} website concept preview`}><MiniSite item={item}/><span className="preview-overlay">OPEN PREVIEW <ArrowUpRight size={15}/></span></button>
    <div className="template-gallery-meta"><div className="template-kind"><Icon size={14}/>{item.kind}</div><span className="template-style">{item.accent}</span><h3>{item.name}</h3><p>{item.description}</p><button type="button" className="template-open-link" onClick={()=>setActive(item)}>Explore this direction <ArrowUpRight size={14}/></button></div>
   </motion.article>})}</div>
-  <AnimatePresence>{active&&<motion.div className="template-modal-backdrop" role="presentation" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={event=>{if(event.target===event.currentTarget)setActive(null)}}>
-   <motion.section className="template-modal" role="dialog" aria-modal="true" aria-labelledby="template-modal-title" initial={{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:18,scale:.98}} transition={{duration:.24}}>
+  <AnimatePresence>{active&&<motion.div className="template-modal-backdrop" role="presentation" initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={event=>{if(event.target===event.currentTarget)setActive(null)}}>
+   <motion.section className="template-modal" role="dialog" aria-modal="true" aria-labelledby="template-modal-title" initial={{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:18,scale:.98}} transition={reduceMotion?{duration:0}:{duration:.24}}>
     <header className="template-modal-head"><div><span className="section-kicker">TEMPLATE DIRECTION / {active.category.toUpperCase()}</span><h2 id="template-modal-title">{active.name}</h2></div><button type="button" className="template-modal-close" onClick={()=>setActive(null)} aria-label="Close preview"><X/></button></header>
     <div className="template-modal-preview"><MiniSite item={active} large/></div>
     <div className="template-modal-details"><div><span className="mono-label">INCLUDED PAGE STRUCTURE</span><div className="template-pages">{active.pages.map((page,index)=><span key={page}>{String(index+1).padStart(2,"0")} / {page}</span>)}</div></div><div><span className="mono-label">DESIGN & FUNCTIONAL DIRECTION</span><ul>{active.features.map(feature=><li key={feature}>{feature}</li>)}</ul></div></div>
