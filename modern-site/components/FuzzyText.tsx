@@ -220,7 +220,10 @@ export function FuzzyText({
       const updateHover = (event: PointerEvent) => {
         if (!enableHover) return;
         const rect = canvas.getBoundingClientRect();
-        hovering = isInsideText(event.clientX - rect.left, event.clientY - rect.top);
+        hovering = isInsideText(
+          (event.clientX - rect.left) * (logicalWidth / Math.max(1, rect.width)),
+          (event.clientY - rect.top) * (logicalHeight / Math.max(1, rect.height))
+        );
       };
       const clearHover = () => { hovering = false; };
       const handleClick = (event: MouseEvent) => {
