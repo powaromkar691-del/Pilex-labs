@@ -151,7 +151,7 @@ export default function Services() {
           <div className="sv-art-glow" />
           <div className="sv-art-orbit sv-art-orbit-a" /><div className="sv-art-orbit sv-art-orbit-b" />
           <div className="sv-art-back-panel"><div className="sv-art-back-top"><i /> <i /> <i /><span>CONNECTED WORKSPACE</span></div><div className="sv-art-back-lines"><b /><b /><b /><b /></div><div className="sv-art-back-chart"><i /><i /><i /><i /><i /><i /><i /></div></div>
-          <div className="sv-art-front-panel"><div className="sv-art-front-top"><b>K / S</b><span>BUSINESS OVERVIEW</span><i>● LIVE PREVIEW</i></div><div className="sv-art-front-copy"><small>ONE CLEAR PLACE TO START</small><strong>Make your<br /><em>next move.</em></strong><span>Website · Software · Systems</span></div><div className="sv-art-front-bottom"><span>DESIGN / BUILD / IMPROVE</span><b>↗</b></div></div>
+          <div className="sv-art-front-panel"><div className="sv-art-front-top"><b>K / S</b><span>BUSINESS OVERVIEW</span><i>● DESIGN CONCEPT</i></div><div className="sv-art-front-copy"><small>ONE CLEAR PLACE TO START</small><strong>Make your<br /><em>next move.</em></strong><span>Website · Software · Systems</span></div><div className="sv-art-front-bottom"><span>DESIGN / BUILD / IMPROVE</span><b>↗</b></div></div>
           <div className="sv-art-chip sv-art-chip-one"><Globe2 size={15} /> Web presence</div><div className="sv-art-chip sv-art-chip-two"><Database size={15} /> Connected data</div>
           <span className="sv-art-caption">DIGITAL EXPERIENCES / BUSINESS SYSTEMS</span>
         </div>
