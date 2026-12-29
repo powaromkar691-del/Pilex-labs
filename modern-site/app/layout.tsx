@@ -28,8 +28,8 @@ export const metadata:Metadata={
 };
 
 export default function Layout({children}:{children:React.ReactNode}){
- return <html lang="en" suppressHydrationWarning>
-  <head><script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem("knotframe-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`}}/></head>
+ return <html lang="en" data-theme="dark" suppressHydrationWarning>
+  <head><script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem("knotframe-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`}}/></head>
   <body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(studioSchema)}}/><SiteHeader/><main>{children}</main><SiteFooter/></body>
  </html>;
 }

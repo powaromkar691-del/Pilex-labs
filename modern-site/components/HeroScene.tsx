@@ -262,8 +262,8 @@ export function HeroScene() {
     <canvas
       ref={canvasRef}
       className="hero-canvas"
-      aria-label="Interactive 3D tubes. Move the pointer to bend the tubes and click to change their colours."
-      role="img"
+      aria-label="Change the background colour palette. Move the pointer to bend the tubes."
+      role="button"
       tabIndex={0}
     />
   );

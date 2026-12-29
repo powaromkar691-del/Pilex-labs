@@ -22,7 +22,7 @@ export function DemoLab(){
  const filteredStock=useMemo(()=>stock.filter(p=>(stockFilter==="All items"||(stockFilter==="Low stock"&&p.stock<=p.reorder))&&(p.name+" "+p.id+" "+p.supplier).toLowerCase().includes(query.toLowerCase())),[stock,stockFilter,query]);
  const updateStock=(id:string,delta:number)=>{setStock(rows=>rows.map(p=>p.id===id?{...p,stock:Math.max(0,p.stock+delta)}:p));setNotice("Sample stock quantity updated. No external inventory was changed.")};
  const advanceLead=(id:string)=>{setLeadRows(rows=>rows.map(l=>l.id===id?{...l,stage:stages[Math.min(stages.indexOf(l.stage)+1,3)]}:l));setNotice("Sample lead stage moved forward.")};
- const advanceJob=(id:string)=>{const next=["Received","In progress","Ready for collection","Completed"];setJobRows(rows=>rows.map(j=>{if(j.id!==id)return j;const i=next.indexOf(j.status);return {...j,status:next[Math.min(i+1,next.length-1)]}}));setNotice("Sample service job status updated.")};
+ const advanceJob=(id:string)=>{const next=["Received","Awaiting parts","In progress","Ready for collection","Completed"];setJobRows(rows=>rows.map(j=>{if(j.id!==id)return j;const i=next.indexOf(j.status);return {...j,status:next[Math.min(i+1,next.length-1)]}}));setNotice("Sample service job status updated.")};
  const reset=()=>{setStock(products);setLeadRows(leads);setJobRows(jobs);setEnabled([true,true,false,true]);setQuery("");setStockFilter("All items");setNotice("Demo workspace reset to its original sample data.")};
  const current=definitions.find(x=>x.id===active)!;
  return <div className="demo-shell">
