@@ -59,11 +59,8 @@ export function TubesBackground({
 
       try {
         // Load the exact reference build in the browser, not in the Next.js bundle.
-        // @ts-ignore -- this module is intentionally loaded from its CDN URL.
-        const module = await import(
-          /* webpackIgnore: true */
-          "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js"
-        );
+        // @ts-ignore -- this remote module intentionally has no local declaration.
+        const module = await import(/* webpackIgnore: true */ "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js");
 
         if (!mounted) return;
 
