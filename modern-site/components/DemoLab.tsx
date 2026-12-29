@@ -288,40 +288,45 @@ export function DemoLab() {
           {active === "overview" ? (
             <>
               <div className="demo-metric-row">
-                <Metric label="PRODUCT RECORDS" value={String(stock.length).padStart(2, "0")} note={lowStock.length + " need attention"}/>
-                <Metric label="OPEN ENQUIRIES" value={String(leads.filter(l => l.stage !== "Won").length).padStart(2, "0")} note={money(pipelineValue) + " pipeline value"}/>
-                <Metric label="OPEN JOB CARDS" value={String(openJobs).padStart(2, "0")} note={jobs.length + " total job cards"}/>
-                <Metric label="ACTIVE WORKFLOWS" value={String(rules.filter(r => r.enabled).length).padStart(2, "0")} note={rules.length + " rules configured"}/>
+                <Metric label="PRODUCTS" value={String(stock.length).padStart(2, "0")} note={lowStock.length + " below reorder level"}/>
+                <Metric label="OPEN LEADS" value={String(leads.filter(l => l.stage !== "Won").length).padStart(2, "0")} note={money(pipelineValue) + " in pipeline"}/>
+                <Metric label="OPEN JOBS" value={String(openJobs).padStart(2, "0")} note={jobs.length + " job cards in total"}/>
+                <Metric label="RUNNING RULES" value={String(rules.filter(r => r.enabled).length).padStart(2, "0")} note={rules.length + " configured"}/>
               </div>
-              <div className="demo-overview-grid">
-                <section className="demo-overview-card">
-                  <div className="demo-panel-head"><div><span>BUSINESS PULSE / THIS WEEK</span><h4>Work moving through the system</h4></div><span className="demo-chip"><TrendingUp size={12}/> SAMPLE TREND</span></div>
-                  <div className="demo-chart">
-                    {[{day:"MON",v:42},{day:"TUE",v:68},{day:"WED",v:52},{day:"THU",v:86},{day:"FRI",v:61},{day:"SAT",v:95},{day:"SUN",v:36}].map(item => <div key={item.day}><span style={{ height: item.v + "%" }}/><small>{item.day}</small></div>)}
+              <div className="demo-desk-layout">
+                <section className="demo-overview-card demo-desk-main">
+                  <div className="demo-panel-head">
+                    <div><span>THE DAILY LIST</span><h4>Worth a look today</h4></div>
+                    <span className="demo-desk-count">{lowStock.length + jobs.filter(j => j.status === "Awaiting parts").length} items</span>
                   </div>
-                  <p className="demo-chart-note">Illustrative activity pattern. This is not measured business analytics.</p>
-                </section>
-                <section className="demo-overview-card">
-                  <div className="demo-panel-head"><div><span>QUICK ACCESS / CREATE</span><h4>Start with a record</h4></div><span className="demo-chip">SHORTCUTS</span></div>
-                  <div className="demo-quick-actions">
-                    <button type="button" onClick={() => openComposer("inventory")}><Boxes size={16}/><span><b>Add a product</b><small>Catalogue and stock</small></span><ArrowRight size={14}/></button>
-                    <button type="button" onClick={() => openComposer("crm")}><Users size={16}/><span><b>Add a lead</b><small>Customer pipeline</small></span><ArrowRight size={14}/></button>
-                    <button type="button" onClick={() => openComposer("service")}><CarFront size={16}/><span><b>Create a job card</b><small>Service and assignment</small></span><ArrowRight size={14}/></button>
-                    <button type="button" onClick={() => openComposer("automation")}><Workflow size={16}/><span><b>Build a workflow</b><small>Rules and triggers</small></span><ArrowRight size={14}/></button>
-                  </div>
-                </section>
-                <section className="demo-overview-card demo-activity-card">
-                  <div className="demo-panel-head"><div><span>RECENT CHANGES / LOCAL ACTIVITY</span><h4>Activity history</h4></div><span className="demo-chip"><Activity size={12}/> {activity.length} EVENTS</span></div>
-                  <ActivityFeed items={activity.slice(0, 5)}/>
-                </section>
-                <section className="demo-overview-card demo-attention-card">
-                  <div className="demo-panel-head"><div><span>NEEDS ATTENTION / OPEN ITEMS</span><h4>Things to look at</h4></div><span className="demo-chip"><AlertTriangle size={12}/> REVIEW</span></div>
-                  {lowStock.length === 0 && openJobs === 0 ? <p className="demo-all-clear"><CheckCircle2 size={15}/> Nothing urgent in this sample workspace.</p> :
-                    <div className="demo-attention-list">
-                      {lowStock.slice(0, 3).map(p => <button key={p.id} type="button" onClick={() => { setActive("inventory"); setQuery(p.name); }}><AlertTriangle size={14}/><span><b>{p.name}</b><small>{p.stock} in stock · reorder at {p.reorder}</small></span><ArrowUpRight size={13}/></button>)}
-                      {jobs.filter(j => j.status === "Awaiting parts").map(job => <button key={job.id} type="button" onClick={() => { setActive("service"); setQuery(""); }}><Clock3 size={14}/><span><b>{job.id} · {job.customer}</b><small>Waiting for parts</small></span><ArrowUpRight size={13}/></button>)}
+                  {lowStock.length === 0 && !jobs.some(j => j.status === "Awaiting parts") ? <p className="demo-all-clear"><CheckCircle2 size={15}/> Everything in this sample workspace is moving.</p> :
+                    <div className="demo-desk-list">
+                      {lowStock.map(product => <article key={product.id}>
+                        <span className="demo-desk-mark stock"><Boxes size={14}/></span>
+                        <div><b>{product.name}</b><small>Only {product.stock} left · reorder point is {product.reorder}</small></div>
+                        <button type="button" onClick={() => createPurchaseOrder(product)}>Prepare order <ArrowUpRight size={12}/></button>
+                      </article>)}
+                      {jobs.filter(j => j.status === "Awaiting parts").map(job => <article key={job.id}>
+                        <span className="demo-desk-mark job"><CarFront size={14}/></span>
+                        <div><b>{job.id} · {job.customer}</b><small>{job.vehicle} · waiting for parts</small></div>
+                        <button type="button" onClick={() => setActive("service")}>Open job <ArrowUpRight size={12}/></button>
+                      </article>)}
                     </div>}
+                  <div className="demo-desk-foot">Sample data only · review items before taking action</div>
                 </section>
+                <aside className="demo-desk-aside">
+                  <section className="demo-overview-card">
+                    <div className="demo-panel-head"><div><span>RECENT CHANGES</span><h4>What’s been happening</h4></div></div>
+                    <ActivityFeed items={activity.slice(0, 4)}/>
+                  </section>
+                  <section className="demo-overview-card demo-shortcuts">
+                    <div className="demo-panel-head"><div><span>JUMP BACK IN</span><h4>Open a workspace</h4></div></div>
+                    <button type="button" onClick={() => setActive("inventory")}><Boxes size={15}/> Inventory <ArrowRight size={13}/></button>
+                    <button type="button" onClick={() => setActive("crm")}><Users size={15}/> Customer pipeline <ArrowRight size={13}/></button>
+                    <button type="button" onClick={() => setActive("service")}><CarFront size={15}/> Service jobs <ArrowRight size={13}/></button>
+                    <button type="button" onClick={() => setActive("automation")}><Workflow size={15}/> Workflow rules <ArrowRight size={13}/></button>
+                  </section>
+                </aside>
               </div>
             </>
           ) : null}
