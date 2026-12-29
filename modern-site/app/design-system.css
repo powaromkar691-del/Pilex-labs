@@ -611,3 +611,87 @@ body:before{
   .kf-galaxy-stars{transition:none}
 }
 @media(max-width:700px){.kf-galaxy-stars:before,.kf-galaxy-stars:after{inset:0}}
+
+
+/* GALAXY BACKDROP — visible across the dark site, not buried beneath opaque panels. */
+:root[data-theme="dark"] html{
+  background:#050914;
+}
+:root[data-theme="dark"] body{
+  background:#050914!important;
+}
+:root[data-theme="dark"] .kf-galaxy-stars{
+  z-index:0;
+  opacity:1;
+  visibility:visible;
+  background-color:#050914;
+  background-image:
+    linear-gradient(180deg,rgba(4,9,19,.16),rgba(4,9,19,.34)),
+    radial-gradient(ellipse at 18% 28%,rgba(91,107,184,.24),transparent 42%),
+    radial-gradient(ellipse at 76% 68%,rgba(95,66,145,.22),transparent 45%),
+    radial-gradient(ellipse at 53% 7%,rgba(47,112,158,.18),transparent 40%),
+    url("/images/knotframe-galaxy-4k.svg");
+  background-size:cover,cover,cover,cover,cover;
+  background-position:center,center,center,center,center;
+  background-repeat:no-repeat;
+  filter:saturate(1.18) brightness(1.12);
+}
+:root[data-theme="dark"] .kf-galaxy-stars:before{
+  opacity:.88;
+  animation:kf-star-twinkle 5.8s ease-in-out infinite;
+}
+:root[data-theme="dark"] .kf-galaxy-stars:after{
+  opacity:.72;
+  animation:kf-star-twinkle 8.2s ease-in-out -2.8s infinite reverse;
+}
+
+/* Give the background room to show through between content panels. */
+:root[data-theme="dark"] main section:not(.hero){
+  background-color:rgba(6,12,23,.58)!important;
+  background-blend-mode:normal;
+}
+:root[data-theme="dark"] main .page-hero,
+:root[data-theme="dark"] main .section,
+:root[data-theme="dark"] main .intro-section,
+:root[data-theme="dark"] main .capabilities-section,
+:root[data-theme="dark"] main .templates-section,
+:root[data-theme="dark"] main .work-section,
+:root[data-theme="dark"] main .process-section,
+:root[data-theme="dark"] main .contact-layout,
+:root[data-theme="dark"] main .template-library,
+:root[data-theme="dark"] main .kf-workbench-section,
+:root[data-theme="dark"] main .kf-pricing-section,
+:root[data-theme="dark"] main .kf-pricing-faq{
+  background:rgba(6,12,23,.44)!important;
+}
+:root[data-theme="dark"] main .manifesto-section,
+:root[data-theme="dark"] main .dark-section,
+:root[data-theme="dark"] main .kf-pricing-automation,
+:root[data-theme="dark"] main .kf-pricing-running{
+  background:linear-gradient(135deg,rgba(5,11,22,.64),rgba(9,20,36,.60))!important;
+}
+:root[data-theme="dark"] main .closing-section,
+:root[data-theme="dark"] main .template-process-band,
+:root[data-theme="dark"] main .kf-pricing-build-choice{
+  background:linear-gradient(125deg,rgba(8,16,30,.76),rgba(21,24,47,.66))!important;
+}
+:root[data-theme="dark"] .site-footer{
+  background:rgba(5,10,19,.84);
+  backdrop-filter:blur(16px);
+}
+:root[data-theme="dark"] .site-header{
+  background:transparent;
+}
+@media(max-width:700px){
+  :root[data-theme="dark"] .kf-galaxy-stars{
+    background-position:center,center,center,center,58% center;
+    filter:saturate(1.12) brightness(1.08);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-theme="dark"] .kf-galaxy-stars:before,
+  :root[data-theme="dark"] .kf-galaxy-stars:after{
+    animation:none;
+    opacity:.8;
+  }
+}
