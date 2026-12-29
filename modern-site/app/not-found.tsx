@@ -1,0 +1,1 @@
+import Link from "next/link";export default function NotFound(){return <section className="page-hero wrap"><span className="eyebrow">404 / NOT FOUND</span><h1>This page took a <em>wrong turn.</em></h1><p>The page may have moved or the address may be incorrect.</p><Link className="button button-dark" href="/">Back to homepage ↗</Link></section>}
