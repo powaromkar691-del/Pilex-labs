@@ -698,3 +698,49 @@ html[data-theme="dark"]{
     opacity:.8;
   }
 }
+
+
+/* The galaxy remains present when visitors switch to the mineral/light palette. */
+:root:not([data-theme="dark"]) .kf-galaxy-stars{
+  z-index:0;
+  opacity:.78;
+  visibility:visible;
+  background-color:#101a2b;
+  background-image:
+    linear-gradient(180deg,rgba(243,241,236,.58),rgba(243,241,236,.70)),
+    radial-gradient(ellipse at 18% 28%,rgba(91,107,184,.25),transparent 42%),
+    radial-gradient(ellipse at 76% 68%,rgba(95,66,145,.22),transparent 45%),
+    radial-gradient(ellipse at 53% 7%,rgba(47,112,158,.18),transparent 40%),
+    url("/images/knotframe-galaxy-4k.svg");
+  background-size:cover,cover,cover,cover,cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-blend-mode:normal,screen,screen,screen,normal;
+  filter:saturate(.82) brightness(1.16);
+}
+:root:not([data-theme="dark"]) .kf-galaxy-stars:before,
+:root:not([data-theme="dark"]) .kf-galaxy-stars:after{
+  opacity:.38;
+}
+:root:not([data-theme="dark"]) main section:not(.hero){
+  background-color:rgba(243,241,236,.72)!important;
+}
+:root:not([data-theme="dark"]) main .page-hero,
+:root:not([data-theme="dark"]) main .section,
+:root:not([data-theme="dark"]) main .intro-section,
+:root:not([data-theme="dark"]) main .capabilities-section,
+:root:not([data-theme="dark"]) main .templates-section,
+:root:not([data-theme="dark"]) main .work-section,
+:root:not([data-theme="dark"]) main .process-section,
+:root:not([data-theme="dark"]) main .contact-layout,
+:root:not([data-theme="dark"]) main .template-library,
+:root:not([data-theme="dark"]) main .kf-pricing-section,
+:root:not([data-theme="dark"]) main .kf-pricing-faq{
+  background:rgba(243,241,236,.64)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  :root:not([data-theme="dark"]) .kf-galaxy-stars:before,
+  :root:not([data-theme="dark"]) .kf-galaxy-stars:after{
+    animation:none;
+  }
+}
