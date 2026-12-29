@@ -9,10 +9,10 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Website Design, Custom Software & Automation Services",
   description:
-    "Website design and development, e-commerce, custom CRM and inventory software, booking systems, business automation, integrations and ongoing support from Knotframe Studio in Maharashtra, India.",
+    "Website design and development, Shopify store builds, custom CRM and inventory software, booking systems, business automation, integrations and ongoing support from Knotframe Studio in Maharashtra, India.",
   alternates: { canonical: "/services/" },
   openGraph: {
-    title: "Digital Design, Software & Automation Services | Knotframe Studio",
+    title: "Website, Shopify, Software & Automation Services | Knotframe Studio",
     description: "Websites, e-commerce, custom business systems and connected workflows.",
     url: "/services/",
     type: "website",
@@ -33,10 +33,10 @@ const services = [
     number: "02",
     group: "WEBSITES & DESIGN",
     icon: ShoppingBag,
-    title: "E-commerce & online stores",
+    title: "Shopify store design & development",
     description:
-      "Product catalogues and online stores that help customers browse, enquire and place orders with less friction.",
-    scope: "Product pages · Categories · Cart & checkout · Payment integration · Order flows",
+      "Branded Shopify storefronts with a clear product structure, considered theme customisation and a checkout journey your team can manage after handover.",
+    scope: "Shopify theme setup · Theme customisation · Products & collections · Payment and shipping setup · Store launch QA",
   },
   {
     number: "03",
@@ -127,13 +127,13 @@ export default function Services() {
           <h1>Good ideas deserve<br /><em>good digital work.</em></h1>
           <p>
             We design websites and build software for businesses that want to work smarter.
-            From your first website to a custom system, here’s how we can help.
+            From your first website or Shopify store to a custom business system, here’s how we can help.
           </p>
           <div className="kf-services-hero-actions">
             <Link className="kf-services-primary" href="/contact">Talk about your project <ArrowUpRight size={16} /></Link>
             <Link className="kf-services-secondary" href="/pricing">See pricing</Link>
           </div>
-          <div className="kf-services-hero-note">WEBSITE DESIGN <span>·</span> CUSTOM SOFTWARE <span>·</span> BUSINESS AUTOMATION</div>
+          <div className="kf-services-hero-note">WEBSITE DESIGN <span>·</span> SHOPIFY STORES <span>·</span> CUSTOM SOFTWARE <span>·</span> BUSINESS AUTOMATION</div>
         </div>
       </section>
 
