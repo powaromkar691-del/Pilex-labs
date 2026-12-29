@@ -56,6 +56,7 @@ export function FuzzyText({
     let glitchEndTimeoutId: ReturnType<typeof setTimeout> | undefined;
     let clickTimeoutId: ReturnType<typeof setTimeout> | undefined;
     let cancelled = false;
+    let detach = () => {};
 
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -238,7 +239,7 @@ export function FuzzyText({
       canvas.addEventListener("pointerleave", clearHover);
       canvas.addEventListener("click", handleClick);
 
-      const cleanup = () => {
+      detach = () => {
         window.cancelAnimationFrame(animationFrameId);
         if (glitchTimeoutId) clearTimeout(glitchTimeoutId);
         if (glitchEndTimeoutId) clearTimeout(glitchEndTimeoutId);
@@ -247,10 +248,8 @@ export function FuzzyText({
         canvas.removeEventListener("pointerleave", clearHover);
         canvas.removeEventListener("click", handleClick);
       };
-      cleanupRef.current = cleanup;
     };
 
-    const cleanupRef = { current: () => undefined };
     void initialise();
 
     return () => {
@@ -259,7 +258,7 @@ export function FuzzyText({
       if (glitchTimeoutId) clearTimeout(glitchTimeoutId);
       if (glitchEndTimeoutId) clearTimeout(glitchEndTimeoutId);
       if (clickTimeoutId) clearTimeout(clickTimeoutId);
-      cleanupRef.current();
+      detach();
     };
   }, [
     text, fontSize, fontWeight, fontFamily, color, enableHover, baseIntensity,
