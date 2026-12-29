@@ -1,5 +1,5 @@
 import type {Metadata} from "next";import Link from "next/link";import {BrandMark} from "@/components/BrandMark";import {Reveal} from "@/components/Reveal";export const metadata:Metadata={
-  title:"About Knotframe Studio | Independent Design & Engineering",
+  title:"About the Studio",
   description:"Meet Knotframe Studio, an independent design and engineering practice in Kolhapur, Maharashtra, creating useful websites, business software and connected workflows.",
   alternates:{canonical:"/about/"},
   openGraph:{
