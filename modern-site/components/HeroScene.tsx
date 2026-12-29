@@ -22,6 +22,7 @@ export function HeroScene() {
     if (!canvas) return;
 
     let disposed = false;
+    let three: typeof import("three") | undefined;
     let renderer: ThreeTypes.WebGLRenderer | undefined;
     let scene: ThreeTypes.Scene | undefined;
     let camera: ThreeTypes.PerspectiveCamera | undefined;
@@ -108,12 +109,12 @@ export function HeroScene() {
               const detail = Math.sin(u * Math.PI * 4.2 - elapsed * 0.7 + phase) * 0.12;
               const y = (index - 1) * 0.48 + wave + detail + currentPointer.y * 0.68 * bend;
               const z = Math.cos(u * Math.PI * 2.1 + phase + elapsed * 0.72) * 0.48 + bend * 0.8;
-              points.push(new (THREE.Vector3)(x, y, z));
+              points.push(new (three!.Vector3)(x, y, z));
             }
 
-            const curve = new (THREE.CatmullRomCurve3)(points);
-            const coreGeometry = new (THREE.TubeGeometry)(curve, 88, 0.026 + index * 0.004, 8, false);
-            const glowGeometry = new (THREE.TubeGeometry)(curve, 88, 0.085 + index * 0.006, 8, false);
+            const curve = new (three!.CatmullRomCurve3)(points);
+            const coreGeometry = new (three!.TubeGeometry)(curve, 88, 0.026 + index * 0.004, 8, false);
+            const glowGeometry = new (three!.TubeGeometry)(curve, 88, 0.085 + index * 0.006, 8, false);
             strand.core.geometry.dispose();
             strand.glow.geometry.dispose();
             strand.core.geometry = coreGeometry;
@@ -138,8 +139,9 @@ export function HeroScene() {
 
     const init = async () => {
       try {
-        const THREE = await import("three");
+        three = await import("three");
         if (disposed) return;
+        const THREE = three;
 
         renderer = new THREE.WebGLRenderer({
           canvas,
