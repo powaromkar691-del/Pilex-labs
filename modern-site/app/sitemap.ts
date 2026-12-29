@@ -1,4 +1,5 @@
 import type {MetadataRoute} from "next";
+export const dynamic="force-static";
 const base="https://knotframe-studio.onrender.com";
 export default function sitemap():MetadataRoute.Sitemap{
  const routes=["/","/home/","/about/","/services/","/solutions/","/templates/","/work/","/pricing/","/contact/"];
