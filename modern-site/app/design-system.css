@@ -1389,3 +1389,78 @@ main:has(> .cinematic-hero) > section:not(.cinematic-hero) > :first-child {
 @media(prefers-reduced-motion:reduce){
   .kf-coming-soon i,.kf-template-art-sheet--back,.kf-template-art-sheet--front{animation:none!important}
 }
+
+
+/* CONTINUOUS GALAXY CANVAS — one background layer, no stacked section panels. */
+:root[data-theme="dark"] body{
+  background:transparent!important;
+}
+:root[data-theme="dark"] body:before{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+:root[data-theme="dark"] .kf-galaxy-stars{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  opacity:1;
+  visibility:visible;
+  background-color:#050914;
+  background-image:
+    linear-gradient(180deg,rgba(4,9,19,.12),rgba(4,9,19,.22)),
+    radial-gradient(ellipse at 18% 28%,rgba(91,107,184,.20),transparent 42%),
+    radial-gradient(ellipse at 76% 68%,rgba(95,66,145,.18),transparent 45%),
+    radial-gradient(ellipse at 53% 7%,rgba(47,112,158,.15),transparent 40%),
+    url("/images/knotframe-galaxy-4k.svg");
+  background-size:cover,cover,cover,cover,cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-blend-mode:normal,screen,screen,screen,normal;
+  filter:saturate(1.12) brightness(1.08);
+}
+/* All content sections share the same canvas; only cards and content modules retain surfaces. */
+:root[data-theme="dark"] main > section,
+:root[data-theme="dark"] main section,
+:root[data-theme="dark"] main .page-hero,
+:root[data-theme="dark"] main .section,
+:root[data-theme="dark"] main .intro-section,
+:root[data-theme="dark"] main .capabilities-section,
+:root[data-theme="dark"] main .templates-section,
+:root[data-theme="dark"] main .work-section,
+:root[data-theme="dark"] main .process-section,
+:root[data-theme="dark"] main .manifesto-section,
+:root[data-theme="dark"] main .systems-section,
+:root[data-theme="dark"] main .dark-section,
+:root[data-theme="dark"] main .closing-section,
+:root[data-theme="dark"] main .pricing-teaser,
+:root[data-theme="dark"] main .contact-layout,
+:root[data-theme="dark"] main .template-library,
+:root[data-theme="dark"] main .template-process-band,
+:root[data-theme="dark"] main .kf-workbench-section,
+:root[data-theme="dark"] main .kf-pricing-section,
+:root[data-theme="dark"] main .kf-pricing-build-choice,
+:root[data-theme="dark"] main .kf-pricing-automation,
+:root[data-theme="dark"] main .kf-pricing-running,
+:root[data-theme="dark"] main .kf-pricing-faq{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent;
+  box-shadow:none;
+}
+/* Remove the old top/bottom fade strips: they created a second visible layer at every seam. */
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero)::before,
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero)::after{
+  content:none!important;
+  display:none!important;
+  opacity:0!important;
+}
+:root[data-theme="dark"] main,
+:root[data-theme="dark"] main > section{
+  position:relative;
+  z-index:1;
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-theme="dark"] .kf-galaxy-stars{filter:none}
+}
