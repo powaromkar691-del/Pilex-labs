@@ -7,9 +7,16 @@ import {
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Website Design, Custom Software & Automation Services",
   description:
-    "Website design, e-commerce, custom software, CRM, inventory systems, databases, automation, analytics and ongoing support from Knotframe Studio.",
+    "Website design and development, e-commerce, custom CRM and inventory software, booking systems, business automation, integrations and ongoing support from Knotframe Studio in Maharashtra, India.",
+  alternates: { canonical: "/services/" },
+  openGraph: {
+    title: "Digital Design, Software & Automation Services | Knotframe Studio",
+    description: "Websites, e-commerce, custom business systems and connected workflows.",
+    url: "/services/",
+    type: "website",
+  },
 };
 
 const services = [
