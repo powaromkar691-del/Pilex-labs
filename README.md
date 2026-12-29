@@ -9,7 +9,7 @@ Responsive marketing website for practical websites and business software for lo
 ## Enable enquiry submissions
 1. Create a Supabase project on the Free plan.
 2. Run `supabase-schema.sql` in the Supabase SQL Editor.
-3. Copy the Project URL and anon/public key from Project Settings → API.
+3. Copy the Project URL and publishable key from Project Settings → API.
 4. Add them to `supabase-config.js`.
 5. Commit and push; Render auto-deploys from main.
 
