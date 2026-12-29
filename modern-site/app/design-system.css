@@ -427,3 +427,121 @@ body:before{
 @media(prefers-reduced-transparency:reduce){
   body:before{opacity:.16}
 }
+
+
+/* Inline word-flip: a small mechanical turn, kept left-anchored in the sentence. */
+.word-flip{
+  display:inline-block;
+  position:relative;
+  vertical-align:baseline;
+  text-align:left;
+  white-space:nowrap;
+  overflow:visible;
+  perspective:900px;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+.word-flip__stage{
+  display:inline-block;
+  position:relative;
+  vertical-align:baseline;
+  text-align:left;
+  white-space:nowrap;
+  overflow:visible;
+  perspective:900px;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+.word-flip__word{
+  display:inline-block;
+  white-space:inherit;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transform-origin:50% 50%;
+}
+.cinematic-shiny-lead{
+  display:inline-block;
+  color:#dce7f1;
+  font:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+  white-space:nowrap;
+  vertical-align:baseline;
+}
+.cinematic-word-rotor{
+  display:inline-block;
+  overflow:visible;
+  vertical-align:baseline;
+  color:#e9aaa0;
+  font-style:italic;
+}
+@media(max-width:700px){
+  .cinematic-shiny-lead{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  .word-flip__word{transform:none!important}
+}
+
+/* KNOTFRAME 4K galaxy atmosphere — custom vector artwork, visible behind translucent sections. */
+:root[data-theme="dark"] body{
+  background-color:#050a14;
+  background-image:none;
+}
+:root[data-theme="dark"] body:before{
+  z-index:-1;
+  opacity:1;
+  mask-image:none;
+  -webkit-mask-image:none;
+  background-image:
+    linear-gradient(180deg,rgba(4,9,18,.18) 0%,rgba(4,10,20,.04) 34%,rgba(4,9,18,.34) 100%),
+    url("/images/knotframe-galaxy-4k.svg");
+  background-position:center top;
+  background-size:100% 100%,cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+:root[data-theme="dark"] .intro-section,
+:root[data-theme="dark"] .templates-section,
+:root[data-theme="dark"] .process-section{
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(78,112,154,.12),transparent 42%),
+    linear-gradient(135deg,rgba(6,13,24,.79),rgba(8,18,32,.76));
+}
+:root[data-theme="dark"] .capabilities-section,
+:root[data-theme="dark"] .work-section,
+:root[data-theme="dark"] .problem-section,
+:root[data-theme="dark"] .industries-section{
+  background:
+    radial-gradient(ellipse at 5% 100%,rgba(191,112,106,.09),transparent 39%),
+    linear-gradient(145deg,rgba(7,16,29,.83),rgba(8,19,33,.78));
+}
+:root[data-theme="dark"] .manifesto-section,
+:root[data-theme="dark"] .systems-section,
+:root[data-theme="dark"] .dark-section{
+  background:
+    radial-gradient(ellipse at 86% 3%,rgba(89,126,174,.16),transparent 43%),
+    linear-gradient(145deg,rgba(4,11,21,.78),rgba(5,14,26,.72));
+}
+:root[data-theme="dark"] .closing-section,
+:root[data-theme="dark"] .pricing-teaser{
+  background:
+    radial-gradient(ellipse at 86% 18%,rgba(81,119,166,.15),transparent 45%),
+    linear-gradient(135deg,rgba(7,16,29,.80),rgba(9,20,34,.78));
+}
+:root[data-theme="dark"] .site-footer{
+  background:
+    radial-gradient(ellipse at 86% 0%,rgba(80,117,161,.15),transparent 44%),
+    linear-gradient(180deg,rgba(4,10,19,.91),rgba(3,8,15,.96));
+}
+:root[data-theme="dark"] main .page-hero,
+:root[data-theme="dark"] main .section{
+  background-color:transparent;
+}
+@media(max-width:700px){
+  :root[data-theme="dark"] body:before{
+    background-attachment:scroll;
+    background-position:center top;
+  }
+}
