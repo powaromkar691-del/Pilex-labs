@@ -102,7 +102,16 @@ export default function Layout({children}:{children:React.ReactNode}){
       <script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem("knotframe-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`}}/>
     </head>
     <body>
-      <div className="kf-galaxy-stars" aria-hidden="true"/>
+      <div className="kf-galaxy-stars" aria-hidden="true">
+        <span className="kf-bright-star kf-bright-star--a"/>
+        <span className="kf-bright-star kf-bright-star--b"/>
+        <span className="kf-bright-star kf-bright-star--c"/>
+        <span className="kf-bright-star kf-bright-star--d"/>
+        <span className="kf-bright-star kf-bright-star--e"/>
+        <span className="kf-bright-star kf-bright-star--f"/>
+        <span className="kf-bright-star kf-bright-star--g"/>
+        <span className="kf-bright-star kf-bright-star--h"/>
+      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(studioSchema)}}/>
       <SiteHeader/>
       <main>{children}</main>
