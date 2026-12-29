@@ -9,9 +9,9 @@ type Strand = {
 };
 
 const palettes = [
-  { tubes: ["#7895ff", "#e18a69", "#c4d1ff"], lights: ["#819bff", "#e18a69"] },
-  { tubes: ["#4668df", "#ef9b7d", "#9bb5ff"], lights: ["#6d89ff", "#f0a184"] },
-  { tubes: ["#a2b5ff", "#c96d53", "#d8e1ff"], lights: ["#a2b5ff", "#dc8065"] },
+  { tubes: ["#ff4fd8", "#765bff", "#42d9ff", "#ff8a65", "#b28cff"], lights: ["#8c75ff", "#ff65c8"] },
+  { tubes: ["#5e7bff", "#ed5bff", "#4ee6ff", "#ff9b70", "#9e8aff"], lights: ["#5d91ff", "#e75dff"] },
+  { tubes: ["#f45bbd", "#8b6bff", "#55cfff", "#ffad72", "#c0a0ff"], lights: ["#a77aff", "#ff7fba"] },
 ];
 
 export function HeroScene() {
@@ -107,7 +107,7 @@ export function HeroScene() {
               const x = (u - 0.5) * 9.1 + currentPointer.x * 0.18 * bend;
               const wave = Math.sin(u * Math.PI * 2.25 + phase + elapsed) * 0.34;
               const detail = Math.sin(u * Math.PI * 4.2 - elapsed * 0.7 + phase) * 0.12;
-              const y = (index - 1) * 0.48 + wave + detail + currentPointer.y * 0.68 * bend;
+              const y = (index - 2) * 0.38 + wave + detail + currentPointer.y * 0.68 * bend;
               const z = Math.cos(u * Math.PI * 2.1 + phase + elapsed * 0.72) * 0.48 + bend * 0.8;
               points.push(new (three!.Vector3)(x, y, z));
             }
@@ -185,9 +185,9 @@ export function HeroScene() {
             depthWrite: false,
           });
           const initialCurve = new THREE.CatmullRomCurve3([
-            new THREE.Vector3(-4.5, (index - 1) * 0.48, 0),
-            new THREE.Vector3(0, (index - 1) * 0.48, 0),
-            new THREE.Vector3(4.5, (index - 1) * 0.48, 0),
+            new THREE.Vector3(-4.5, (index - 2) * 0.38, 0),
+            new THREE.Vector3(0, (index - 2) * 0.38, 0),
+            new THREE.Vector3(4.5, (index - 2) * 0.38, 0),
           ]);
           const core = new THREE.Mesh(
             new THREE.TubeGeometry(initialCurve, 88, 0.026 + index * 0.004, 8, false),
