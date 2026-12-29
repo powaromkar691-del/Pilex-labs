@@ -1713,10 +1713,8 @@ main{
   position:relative;
   z-index:1;
 }
-.site-header,.site-footer{
-  position:relative;
-  z-index:2;
-}
+.site-header{z-index:90}
+.site-footer{position:relative;z-index:2}
 /* Remove route-sized colour plates; retain the cinematic hero and intentional dark feature chapters. */
 main section:not(.cinematic-hero):not(.systems-section):not(.dark-section):not(.kf-pricing-automation):not(.kf-pricing-running){
   background:transparent!important;
