@@ -7,6 +7,10 @@ const REVEAL_SELECTORS = [
   ".page-hero > *",
   ".section-heading-row > *",
   ".grid-3 > *",
+  ".problem-grid > *",
+  ".capability-grid > *",
+  ".home-template-grid > *",
+  ".industry-grid > *",
   ".price-grid > *",
   ".template-gallery-grid > *",
   ".template-process-grid > *",
@@ -45,7 +49,7 @@ export function ScrollEffects() {
     const observed: Element[] = [];
     targets.forEach((element, index) => {
       // Leave elements controlled by the existing Framer Motion Reveal component alone.
-      if (element.closest("[data-framer-motion]")) return;
+      if (element.matches("[data-framer-reveal]") || element.querySelector("[data-framer-reveal]")) return;
       element.classList.add("scroll-reveal");
       element.classList.remove("is-visible");
       (element as HTMLElement).style.setProperty(
