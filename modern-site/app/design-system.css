@@ -744,3 +744,80 @@ html[data-theme="dark"]{
     animation:none;
   }
 }
+
+
+/* Home-page section flow: fade each surface into the same ambient canvas. */
+main:has(> .cinematic-hero) > section:not(.cinematic-hero) {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 104px;
+}
+main:has(> .cinematic-hero) > section:not(.cinematic-hero)::before,
+main:has(> .cinematic-hero) > section:not(.cinematic-hero)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  height: clamp(88px, 10vw, 148px);
+  pointer-events: none;
+  opacity: .56;
+  transition: opacity 1s cubic-bezier(.16,1,.3,1);
+}
+main:has(> .cinematic-hero) > section:not(.cinematic-hero)::before {
+  top: 0;
+  background: linear-gradient(180deg, #050914 0%, rgba(5,9,20,.78) 22%, rgba(5,9,20,0) 100%);
+}
+main:has(> .cinematic-hero) > section:not(.cinematic-hero)::after {
+  bottom: 0;
+  background: linear-gradient(0deg, #050914 0%, rgba(5,9,20,.78) 22%, rgba(5,9,20,0) 100%);
+}
+main:has(> .cinematic-hero) > section:not(.cinematic-hero).kf-flow-current::before,
+main:has(> .cinematic-hero) > section:not(.cinematic-hero).kf-flow-current::after {
+  opacity: .9;
+}
+main:has(> .cinematic-hero) > section:not(.cinematic-hero) > :first-child {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lighter page palette uses the same gentle blend without dark edge bands. */
+:root:not([data-theme="dark"]) main:has(> .cinematic-hero) > section:not(.cinematic-hero)::before {
+  background: linear-gradient(180deg, #f3f1ec 0%, rgba(243,241,236,.78) 22%, rgba(243,241,236,0) 100%);
+}
+:root:not([data-theme="dark"]) main:has(> .cinematic-hero) > section:not(.cinematic-hero)::after {
+  background: linear-gradient(0deg, #f3f1ec 0%, rgba(243,241,236,.78) 22%, rgba(243,241,236,0) 100%);
+}
+
+/* Slightly slower, lower-distance reveals feel connected to the scroll. */
+.scroll-reveal {
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity .78s cubic-bezier(.16,1,.3,1) var(--reveal-delay,0ms),
+    transform .78s cubic-bezier(.16,1,.3,1) var(--reveal-delay,0ms);
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+@media(max-width:700px) {
+  main:has(> .cinematic-hero) > section:not(.cinematic-hero)::before,
+  main:has(> .cinematic-hero) > section:not(.cinematic-hero)::after {
+    height: 84px;
+  }
+  .scroll-reveal {
+    transform: translate3d(0, 12px, 0);
+    transition-duration: .7s;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  main:has(> .cinematic-hero) > section:not(.cinematic-hero)::before,
+  main:has(> .cinematic-hero) > section:not(.cinematic-hero)::after {
+    opacity: .6;
+    transition: none;
+  }
+  .scroll-reveal,.scroll-reveal.is-visible {
+    transform: none!important;
+    transition: none!important;
+  }
+}
