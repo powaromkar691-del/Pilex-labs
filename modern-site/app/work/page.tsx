@@ -3,7 +3,17 @@ import Link from "next/link";
 import {ArrowUpRight} from "lucide-react";
 import {DemoLab} from "@/components/DemoLab";
 
-export const metadata:Metadata={title:"Selected work & software previews",description:"A hands-on look at the business tools Knotframe Studio designs: inventory, customer work, service operations and everyday automation."};
+export const metadata:Metadata={
+  title:"Business Software & Automation Previews",
+  description:"Explore interactive previews of CRM, inventory management, service operations and workflow automation concepts designed by Knotframe Studio.",
+  alternates:{canonical:"/work/"},
+  openGraph:{
+    title:"Business Software & Automation Previews | Knotframe Studio",
+    description:"Try sample CRM, inventory and service workflows in the Knotframe workbench.",
+    url:"/work/",
+    type:"website"
+  }
+};
 
 export default function Work(){
  return <div className="kf-work-page">
