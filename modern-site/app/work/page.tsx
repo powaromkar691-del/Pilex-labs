@@ -1,1 +1,23 @@
-import type {Metadata} from "next";import Link from "next/link";export const metadata:Metadata={title:"Product demos"};const demos=[["01 / RETAIL OPERATIONS","Inventory control","1,248","12","₹18.6k","Product catalogue, stock levels, supplier records, low-stock alerts and daily sales summaries."],["02 / CUSTOMER MANAGEMENT","CRM workspace","36","12","24","Lead capture, customer records, follow-up tasks, status stages and conversion visibility."],["03 / AUTOMOTIVE SERVICES","Garage service desk","18","04","09:15","Vehicle profiles, job cards, inspection progress, parts used and service reminders."],["04 / WORKFLOW AUTOMATION","Automation desk","03","12","Daily","New lead assignment, notifications, scheduled follow-ups and recurring reports."]];export default function Work(){return <><section className="page-hero wrap"><span className="eyebrow">PRODUCT THINKING / CONCEPT DEMOS</span><h1>Interfaces shaped around <em>real work.</em></h1><p>Illustrative product screens showing how a business system could organise daily operations. These are concept demonstrations with fictional data—not completed client deployments.</p></section><section className="section wrap"><div className="demo-grid">{demos.map(([tag,title,a,b,c,desc])=><article className="demo-card" key={tag}><div className="demo-screen"><small>{tag} · FICTIONAL DATA</small><h4>{title}</h4><div className="demo-kpis"><div><b>{a}</b><span>RECORDS</span></div><div><b>{b}</b><span>ATTENTION</span></div><div><b>{c}</b><span>OVERVIEW</span></div></div></div><h3>{title}</h3><p>{desc}</p></article>)}</div><p className="price-note">All names, values, quantities and workflow states shown are fictional. Final modules, integrations and permissions are agreed during project scoping.</p></section><section className="dark-section"><div className="wrap"><h2 className="section-title">A useful system starts with <em>your workflow.</em></h2><Link className="button button-primary" href="/contact">Plan a custom system ↗</Link></div></section></>}
+import type {Metadata} from "next";
+import Link from "next/link";
+import {ArrowUpRight, CheckCircle2} from "lucide-react";
+import {DemoLab} from "@/components/DemoLab";
+
+export const metadata:Metadata={title:"Interactive product demos",description:"Explore interactive sample workspaces for inventory, CRM, service management and business automation. All sample data is fictional."};
+
+export default function Work(){
+ return <>
+  <section className="page-hero wrap">
+   <span className="eyebrow">PRODUCT THINKING / INTERACTIVE CONCEPTS</span>
+   <h1>See the system.<br/><em>Try the workflow.</em></h1>
+   <p>Explore working interface concepts for the everyday operations businesses ask us to improve. Change stock, move a lead through its pipeline, update a service job and switch automations on or off. These demos run locally in your browser and use fictional sample data—not live client systems.</p>
+   <div className="demo-hero-proof"><span><CheckCircle2 size={14}/> INTERACTIVE SAMPLE DATA</span><span><CheckCircle2 size={14}/> FOUR BUSINESS WORKFLOWS</span><span><CheckCircle2 size={14}/> NO SIGN-IN REQUIRED</span></div>
+  </section>
+  <section className="section wrap demo-lab-section">
+   <div className="section-heading-row"><div><span className="section-kicker">01 / EXPLORE THE WORKSPACE</span><h2 className="display-heading">A clearer view of<br/><em>what needs attention.</em></h2></div><p>Switch between modules and interact with the controls. The interface is a concept demonstration of how a custom system can be shaped around your team's real process.</p></div>
+   <DemoLab/>
+  </section>
+  <section className="dark-section"><div className="wrap"><span className="section-kicker">02 / FROM DEMO TO YOUR PROCESS</span><h2 className="section-title">Useful software starts with <em>the way you work.</em></h2><p className="section-intro">A real implementation begins with discovery: who uses it, which records matter, what triggers the next action, and what needs to be reported. We define permissions, integrations, edge cases and handover before building.</p><Link className="button button-primary" href="/contact">Plan a system for your business <ArrowUpRight size={15}/></Link></div></section>
+  <section className="section wrap"><h2 className="section-title">Want to see a different workflow?</h2><p className="section-intro">Tell us about your business and the process you want to simplify. We can shape a demo around your actual use case.</p><Link className="button button-dark" href="/contact">Describe your workflow <ArrowUpRight size={15}/></Link></section>
+ </>
+}
