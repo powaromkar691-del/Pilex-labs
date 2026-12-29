@@ -47,7 +47,7 @@ export function ScrollEffects() {
     });
 
     const observed: Element[] = [];
-    targets.forEach((element, index) => {
+    Array.from(targets).forEach((element, index) => {
       // Leave elements controlled by the existing Framer Motion Reveal component alone.
       if (element.matches("[data-framer-reveal]") || element.querySelector("[data-framer-reveal]")) return;
       element.classList.add("scroll-reveal");
