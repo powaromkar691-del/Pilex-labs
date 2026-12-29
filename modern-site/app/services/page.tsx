@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, BarChart3, Check, Code2, Database, Globe2,
-  Layers3, LifeBuoy, MessageCircle, PanelsTopLeft, ShieldCheck, ShoppingBag,
-  Workflow, Wrench,
+  ArrowRight, ArrowUpRight, BarChart3, Check, Database, Globe2,
+  Layers3, LifeBuoy, MessageCircle, ShieldCheck, ShoppingBag, Workflow,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
