@@ -1,1 +1,268 @@
-"use client"; import {useEffect,useRef} from "react"; export function HeroScene(){const ref=useRef<HTMLCanvasElement>(null);useEffect(()=>{let renderer:any,raf=0,disposed=false;const canvas=ref.current;if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;let observer:ResizeObserver|undefined;(async()=>{try{const T=await import("three");if(disposed)return;renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.1,100);camera.position.z=7;const group=new T.Group();scene.add(group);const core=new T.Mesh(new T.IcosahedronGeometry(1.35,2),new T.MeshStandardMaterial({color:0x9bb1ff,wireframe:true,metalness:.45,roughness:.35,transparent:true,opacity:.82}));group.add(core);for(let i=0;i<3;i++){const ring=new T.Mesh(new T.TorusGeometry(2+i*.34,.009,8,160),new T.MeshBasicMaterial({color:i===1?0xe18a69:0x8da8ff,transparent:true,opacity:.65}));ring.rotation.set(.45+i*.45,.2+i*.55,.4);group.add(ring)}scene.add(new T.HemisphereLight(0xdce5ff,0x26324d,2));const light=new T.PointLight(0x6e8fff,32);light.position.set(3,3,5);scene.add(light);const resize=()=>{if(!canvas.clientWidth||!canvas.clientHeight)return;renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix()};observer=new ResizeObserver(resize);observer.observe(canvas);resize();let tick=0;const animate=()=>{tick+=.0025;group.rotation.y=tick*.55;group.rotation.x=Math.sin(tick)*.13;core.rotation.z=tick*.2;renderer.render(scene,camera);raf=requestAnimationFrame(animate)};animate()}catch(e){console.warn("3D hero fallback active",e)}})();return()=>{disposed=true;cancelAnimationFrame(raf);observer?.disconnect();renderer?.dispose()};},[]);return <canvas ref={ref} className="hero-canvas" aria-label="Abstract 3D orbital system illustration" role="img"/>}
+"use client";
+
+import { useEffect, useRef } from "react";
+import type * as ThreeTypes from "three";
+
+type Strand = {
+  core: ThreeTypes.Mesh<ThreeTypes.TubeGeometry, ThreeTypes.MeshStandardMaterial>;
+  glow: ThreeTypes.Mesh<ThreeTypes.TubeGeometry, ThreeTypes.MeshBasicMaterial>;
+};
+
+const palettes = [
+  { tubes: ["#7895ff", "#e18a69", "#c4d1ff"], lights: ["#819bff", "#e18a69"] },
+  { tubes: ["#4668df", "#ef9b7d", "#9bb5ff"], lights: ["#6d89ff", "#f0a184"] },
+  { tubes: ["#a2b5ff", "#c96d53", "#d8e1ff"], lights: ["#a2b5ff", "#dc8065"] },
+];
+
+export function HeroScene() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let disposed = false;
+    let renderer: ThreeTypes.WebGLRenderer | undefined;
+    let scene: ThreeTypes.Scene | undefined;
+    let camera: ThreeTypes.PerspectiveCamera | undefined;
+    let group: ThreeTypes.Group | undefined;
+    let resizeObserver: ResizeObserver | undefined;
+    let intersectionObserver: IntersectionObserver | undefined;
+    let animationFrame = 0;
+    let lastFrame = 0;
+    let elapsed = 0;
+    let inView = true;
+    let paletteIndex = 0;
+    let renderFrame: (() => void) | undefined;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frameInterval = window.innerWidth < 680 ? 50 : 34;
+    const targetPointer = { x: 0, y: 0 };
+    const currentPointer = { x: 0, y: 0 };
+    const strands: Strand[] = [];
+    const pointLights: ThreeTypes.PointLight[] = [];
+
+    const updatePalette = () => {
+      const palette = palettes[paletteIndex];
+      strands.forEach((strand, index) => {
+        const color = palette.tubes[index];
+        strand.core.material.color.set(color);
+        strand.core.material.emissive.set(color);
+        strand.glow.material.color.set(color);
+      });
+      pointLights.forEach((light, index) => light.color.set(palette.lights[index]));
+      renderFrame?.();
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      const bounds = canvas.getBoundingClientRect();
+      targetPointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+      targetPointer.y = -(((event.clientY - bounds.top) / bounds.height) * 2 - 1);
+    };
+
+    const onPointerLeave = () => {
+      targetPointer.x = 0;
+      targetPointer.y = 0;
+    };
+
+    const onActivate = () => {
+      paletteIndex = (paletteIndex + 1) % palettes.length;
+      updatePalette();
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        onActivate();
+      }
+    };
+
+    const stop = () => {
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    };
+
+    const start = () => {
+      if (disposed || reduceMotion || !inView || document.hidden || animationFrame) return;
+      const animate = (time: number) => {
+        if (disposed || !inView || document.hidden) {
+          animationFrame = 0;
+          return;
+        }
+        if (time - lastFrame >= frameInterval) {
+          lastFrame = time;
+          currentPointer.x += (targetPointer.x - currentPointer.x) * 0.075;
+          currentPointer.y += (targetPointer.y - currentPointer.y) * 0.075;
+          elapsed = time * 0.00032;
+
+          strands.forEach((strand, index) => {
+            const points: ThreeTypes.Vector3[] = [];
+            const phase = index * 2.05;
+            const pointerU = (currentPointer.x + 1) * 0.5;
+
+            for (let step = 0; step <= 40; step += 1) {
+              const u = step / 40;
+              const bend = Math.exp(-Math.pow((u - pointerU) / 0.15, 2));
+              const x = (u - 0.5) * 9.1 + currentPointer.x * 0.18 * bend;
+              const wave = Math.sin(u * Math.PI * 2.25 + phase + elapsed) * 0.34;
+              const detail = Math.sin(u * Math.PI * 4.2 - elapsed * 0.7 + phase) * 0.12;
+              const y = (index - 1) * 0.48 + wave + detail + currentPointer.y * 0.68 * bend;
+              const z = Math.cos(u * Math.PI * 2.1 + phase + elapsed * 0.72) * 0.48 + bend * 0.8;
+              points.push(new (THREE.Vector3)(x, y, z));
+            }
+
+            const curve = new (THREE.CatmullRomCurve3)(points);
+            const coreGeometry = new (THREE.TubeGeometry)(curve, 88, 0.026 + index * 0.004, 8, false);
+            const glowGeometry = new (THREE.TubeGeometry)(curve, 88, 0.085 + index * 0.006, 8, false);
+            strand.core.geometry.dispose();
+            strand.glow.geometry.dispose();
+            strand.core.geometry = coreGeometry;
+            strand.glow.geometry = glowGeometry;
+          });
+
+          if (group) {
+            group.rotation.y = currentPointer.x * 0.055 + Math.sin(elapsed * 0.45) * 0.035;
+            group.rotation.x = currentPointer.y * -0.035 + Math.cos(elapsed * 0.35) * 0.025;
+          }
+          renderer?.render(scene!, camera!);
+        }
+        animationFrame = requestAnimationFrame(animate);
+      };
+      animationFrame = requestAnimationFrame(animate);
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+
+    const init = async () => {
+      try {
+        const THREE = await import("three");
+        if (disposed) return;
+
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: window.innerWidth > 680,
+          powerPreference: "low-power",
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.4));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
+        camera.position.z = 10;
+        group = new THREE.Group();
+        scene.add(group);
+
+        scene.add(new THREE.HemisphereLight(0xcbd8ff, 0x17233d, 2.1));
+        const blueLight = new THREE.PointLight(0x819bff, 22, 18);
+        blueLight.position.set(-3.5, 2.5, 4);
+        const coralLight = new THREE.PointLight(0xe18a69, 16, 16);
+        coralLight.position.set(3.5, -1.5, 3);
+        scene.add(blueLight, coralLight);
+        pointLights.push(blueLight, coralLight);
+
+        const initialPalette = palettes[paletteIndex];
+        initialPalette.tubes.forEach((color, index) => {
+          const coreMaterial = new THREE.MeshStandardMaterial({
+            color,
+            emissive: color,
+            emissiveIntensity: 1.1,
+            metalness: 0.28,
+            roughness: 0.3,
+          });
+          const glowMaterial = new THREE.MeshBasicMaterial({
+            color,
+            transparent: true,
+            opacity: 0.13,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          const initialCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-4.5, (index - 1) * 0.48, 0),
+            new THREE.Vector3(0, (index - 1) * 0.48, 0),
+            new THREE.Vector3(4.5, (index - 1) * 0.48, 0),
+          ]);
+          const core = new THREE.Mesh(
+            new THREE.TubeGeometry(initialCurve, 88, 0.026 + index * 0.004, 8, false),
+            coreMaterial,
+          );
+          const glow = new THREE.Mesh(
+            new THREE.TubeGeometry(initialCurve, 88, 0.085 + index * 0.006, 8, false),
+            glowMaterial,
+          );
+          group!.add(glow, core);
+          strands.push({ core, glow });
+        });
+
+        const resize = () => {
+          if (!renderer || !camera) return;
+          const width = Math.max(canvas.clientWidth, 1);
+          const height = Math.max(canvas.clientHeight, 1);
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          if (reduceMotion) renderer.render(scene!, camera);
+        };
+        resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(canvas);
+        resize();
+
+        renderFrame = () => renderer?.render(scene!, camera!);
+        canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+        canvas.addEventListener("pointerleave", onPointerLeave, { passive: true });
+        canvas.addEventListener("click", onActivate);
+        canvas.addEventListener("keydown", onKeyDown);
+
+        intersectionObserver = new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView) start();
+          else stop();
+        });
+        intersectionObserver.observe(canvas);
+        document.addEventListener("visibilitychange", onVisibilityChange);
+
+        if (reduceMotion) renderer.render(scene, camera);
+        else start();
+      } catch (error) {
+        console.warn("Interactive tube background unavailable; using the static hero background.", error);
+      }
+    };
+
+    void init();
+
+    return () => {
+      disposed = true;
+      stop();
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
+      canvas.removeEventListener("click", onActivate);
+      canvas.removeEventListener("keydown", onKeyDown);
+      strands.forEach(({ core, glow }) => {
+        core.geometry.dispose();
+        core.material.dispose();
+        glow.geometry.dispose();
+        glow.material.dispose();
+      });
+      renderer?.dispose();
+      renderer?.forceContextLoss();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="hero-canvas"
+      aria-label="Interactive 3D tubes. Move the pointer to bend the tubes and click to change their colours."
+      role="img"
+      tabIndex={0}
+    />
+  );
+}
