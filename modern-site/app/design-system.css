@@ -614,10 +614,12 @@ body:before{
 
 
 /* GALAXY BACKDROP — visible across the dark site, not buried beneath opaque panels. */
-:root[data-theme="dark"] html{
+html[data-theme="dark"]{
   background:#050914;
 }
 :root[data-theme="dark"] body{
+  position:relative;
+  isolation:isolate;
   background:#050914!important;
 }
 :root[data-theme="dark"] .kf-galaxy-stars{
@@ -634,7 +636,8 @@ body:before{
   background-size:cover,cover,cover,cover,cover;
   background-position:center,center,center,center,center;
   background-repeat:no-repeat;
-  filter:saturate(1.18) brightness(1.12);
+  background-blend-mode:normal,screen,screen,screen,normal;
+  filter:saturate(1.2) brightness(1.16);
 }
 :root[data-theme="dark"] .kf-galaxy-stars:before{
   opacity:.88;
