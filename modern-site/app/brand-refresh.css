@@ -1404,3 +1404,22 @@ body:has(.entry-screen) .site-header,body:has(.entry-screen) .site-footer{displa
 @media(prefers-reduced-motion:reduce){
   .demo-desk-list article button{transition:none}
 }
+
+
+/* One hand-drawn accent on the approach statement. */
+.intro-grid h2 .approach-keyword{
+  position:relative;
+  display:inline-block;
+  white-space:nowrap;
+  padding-bottom:.13em;
+}
+.intro-grid h2 .hand-drawn-underline{
+  position:absolute;
+  left:-.035em;
+  bottom:-.015em;
+  width:calc(100% + .07em);
+  height:.19em;
+  overflow:visible;
+  color:var(--coral);
+  pointer-events:none;
+}
