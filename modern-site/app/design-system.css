@@ -545,3 +545,69 @@ body:before{
     background-position:center top;
   }
 }
+
+
+/* Galaxy depth layer — small stars with restrained, asynchronous twinkle. */
+.kf-galaxy-stars{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s ease;
+}
+:root[data-theme="dark"] .kf-galaxy-stars{opacity:.9;visibility:visible}
+.kf-galaxy-stars:before,.kf-galaxy-stars:after{
+  content:"";position:absolute;inset:-4%;pointer-events:none;
+  background-repeat:no-repeat;will-change:opacity,transform;
+}
+.kf-galaxy-stars:before{
+  opacity:.55;
+  background-image:
+    radial-gradient(1px 1px at 5% 12%,rgba(241,247,255,.88) 98%,transparent),
+    radial-gradient(1px 1px at 12% 63%,rgba(190,215,244,.72) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 18% 29%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 25% 82%,rgba(200,220,244,.68) 98%,transparent),
+    radial-gradient(1px 1px at 33% 17%,rgba(255,255,255,.82) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 39% 56%,rgba(205,225,249,.8) 98%,transparent),
+    radial-gradient(1px 1px at 46% 8%,rgba(255,255,255,.72) 98%,transparent),
+    radial-gradient(1px 1px at 52% 73%,rgba(188,211,239,.72) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 59% 35%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 66% 88%,rgba(213,225,245,.72) 98%,transparent),
+    radial-gradient(1px 1px at 72% 14%,rgba(255,255,255,.82) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 79% 59%,rgba(199,218,242,.82) 98%,transparent),
+    radial-gradient(1px 1px at 86% 24%,rgba(255,255,255,.86) 98%,transparent),
+    radial-gradient(1px 1px at 93% 78%,rgba(200,222,247,.68) 98%,transparent);
+  animation:kf-star-twinkle 7.5s ease-in-out infinite;
+}
+.kf-galaxy-stars:after{
+  opacity:.32;
+  background-image:
+    radial-gradient(1px 1px at 8% 42%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 16% 91%,rgba(183,211,246,.78) 98%,transparent),
+    radial-gradient(1.4px 1.4px at 29% 67%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 36% 39%,rgba(196,220,248,.78) 98%,transparent),
+    radial-gradient(1px 1px at 43% 94%,rgba(255,255,255,.8) 98%,transparent),
+    radial-gradient(1px 1px at 57% 21%,rgba(198,220,247,.8) 98%,transparent),
+    radial-gradient(1.4px 1.4px at 63% 61%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 75% 43%,rgba(187,213,243,.8) 98%,transparent),
+    radial-gradient(1px 1px at 83% 94%,rgba(255,255,255,.85) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 96% 9%,rgba(207,228,249,.9) 98%,transparent);
+  animation:kf-star-twinkle 11s ease-in-out -3.7s infinite reverse;
+}
+:root[data-theme="dark"] main{position:relative;z-index:1}
+:root[data-theme="dark"] .site-footer{position:relative;z-index:1}
+:root[data-theme="dark"] .site-header{z-index:90}
+@keyframes kf-star-twinkle{
+  0%,100%{opacity:.2;transform:translate3d(0,0,0)}
+  28%{opacity:.75}
+  53%{opacity:.34;transform:translate3d(0,-3px,0)}
+  78%{opacity:.9}
+}
+.wizard-review-button{margin-top:12px}
+.wizard-copy-link{
+  display:block;margin:15px auto 0;padding:7px 10px;border:0;background:transparent;
+  color:var(--muted);font:600 9px var(--sans);cursor:pointer;
+}
+.wizard-copy-link:hover{color:var(--coral)}
+@media(prefers-reduced-motion:reduce){
+  .kf-galaxy-stars:before,.kf-galaxy-stars:after{animation:none;transform:none}
+  .kf-galaxy-stars{transition:none}
+}
+@media(max-width:700px){.kf-galaxy-stars:before,.kf-galaxy-stars:after{inset:0}}
