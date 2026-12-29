@@ -9,9 +9,9 @@ type Strand = {
 };
 
 const palettes = [
-  { tubes: ["#ff4fd8", "#765bff", "#42d9ff", "#ff8a65", "#b28cff"], lights: ["#8c75ff", "#ff65c8"] },
-  { tubes: ["#5e7bff", "#ed5bff", "#4ee6ff", "#ff9b70", "#9e8aff"], lights: ["#5d91ff", "#e75dff"] },
-  { tubes: ["#f45bbd", "#8b6bff", "#55cfff", "#ffad72", "#c0a0ff"], lights: ["#a77aff", "#ff7fba"] },
+  { tubes: ["#e46d4d", "#8b83d5", "#c5b7a2", "#f09a7b", "#6674c7"], lights: ["#e46d4d", "#8b83d5"] },
+  { tubes: ["#f28b69", "#a79bdc", "#e2d7c6", "#6f82ce", "#d7a18d"], lights: ["#f28b69", "#8d83d5"] },
+  { tubes: ["#c35f4c", "#727fc0", "#e7c8b0", "#9d8bd6", "#f0a17e"], lights: ["#d76b53", "#727fc0"] },
 ];
 
 export function HeroScene() {
