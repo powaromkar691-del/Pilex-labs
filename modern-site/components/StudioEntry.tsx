@@ -1,2 +1,53 @@
-"use client";import {ArrowRight,MousePointer2} from "lucide-react";import {BrandMark} from "@/components/BrandMark";import {HeroScene} from "@/components/HeroScene";import {LightBeamButton} from "@/components/LightBeamButton";
-export function StudioEntry(){return <section className="entry-screen"><div className="entry-backdrop"><HeroScene/><div className="entry-vignette"/><div className="entry-grid"/></div><div className="entry-top"><div className="entry-brand"><BrandMark className="entry-brand-mark"/><span><b>KNOTFRAME</b><small>STUDIO</small></span></div><span className="entry-location">INDEPENDENT DIGITAL STUDIO <i/> KOLHAPUR / INDIA</span></div><div className="entry-center"><span className="entry-kicker"><i/> DESIGN · ENGINEERING · DIGITAL SYSTEMS</span><h1>Make the complex<br/><em>feel connected.</em></h1><p>Thoughtful websites and useful software for businesses moving forward.</p><LightBeamButton type="button" onClick={()=>window.location.assign("/home")}><span>Let’s go</span><ArrowRight size={17}/></LightBeamButton><small className="entry-note">ENTER THE STUDIO</small></div><div className="entry-bottom"><span>INDEPENDENT BY DESIGN. BUILT TO BE USEFUL.</span><span><MousePointer2 size={13}/> MOVE TO INTERACT · CLICK TO SHIFT THE COLOUR</span><span>© KNOTFRAME STUDIO</span></div></section>}
+"use client";
+
+import { ArrowRight, ExternalLink, MousePointer2 } from "lucide-react";
+import { LightBeamButton } from "@/components/LightBeamButton";
+import { TubesBackground } from "@/components/TubesBackground";
+
+export function StudioEntry() {
+  const enterStudio = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    window.location.assign("/home");
+  };
+
+  return (
+    <TubesBackground className="entry-screen tubes-entry">
+      <div className="tubes-entry-content">
+        <div className="tubes-entry-heading">
+          <h1>Tubes</h1>
+          <h2>Cursor</h2>
+        </div>
+
+        <div className="tubes-entry-actions">
+          <p>
+            Move your cursor to interact with the 3D tubes. Click anywhere to
+            randomize the neon colours.
+          </p>
+
+          <div className="tubes-entry-links">
+            <LightBeamButton type="button" onClick={enterStudio}>
+              <span>Let’s go</span>
+              <ArrowRight size={17} />
+            </LightBeamButton>
+
+            <a
+              href="https://www.framer.com/@kevin-levron/"
+              target="_blank"
+              rel="noreferrer"
+              className="tubes-entry-original"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <span>Original Concept</span>
+              <ExternalLink size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div className="tubes-entry-hint">
+          <MousePointer2 size={22} />
+          <span>CLICK TO RANDOMIZE</span>
+        </div>
+      </div>
+    </TubesBackground>
+  );
+}
