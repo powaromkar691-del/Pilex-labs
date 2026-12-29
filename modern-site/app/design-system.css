@@ -307,3 +307,81 @@ section{scroll-margin-top:110px}
   }
   .nav-shell,.nav-links{transition:none}
 }
+
+
+/* Cinematic colour grading and clearer content composition. */
+.cinematic-hero{
+  background:
+    radial-gradient(ellipse at 72% 35%,rgba(72,105,145,.22),transparent 48%),
+    #071321;
+}
+.cinematic-overlay{
+  background:
+    linear-gradient(90deg,rgba(4,12,23,.93) 0%,rgba(5,15,27,.78) 43%,rgba(5,15,27,.24) 100%),
+    linear-gradient(0deg,rgba(3,10,19,.62) 0%,transparent 28%,rgba(3,10,19,.18) 100%),
+    radial-gradient(ellipse at 76% 45%,rgba(73,112,153,.12),transparent 48%),
+    radial-gradient(ellipse at 96% 86%,rgba(210,112,96,.10),transparent 35%);
+}
+.cinematic-content{max-width:1440px}
+.cinematic-content>p{max-width:590px;text-wrap:pretty}
+.cinematic-eyebrow,.section-kicker,.eyebrow{letter-spacing:.16em}
+.cinematic-actions{gap:22px}
+.pill-action{box-shadow:0 8px 25px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.16)}
+.cinematic-scroll{color:rgba(239,245,251,.7)}
+.cinematic-coordinate{color:rgba(239,245,251,.48)}
+
+/* More deliberate card rhythm: separated surfaces instead of dense grid lines. */
+.capability-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  border:0;
+  background:transparent;
+}
+.capability-card,.problem-grid article,.industry-card,.feature-card,.price-card,.template-gallery-card{
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+}
+.capability-card{
+  min-height:320px;
+  padding:clamp(22px,2.7vw,32px);
+  background:
+    linear-gradient(145deg,var(--surface-raised),var(--surface) 65%);
+  box-shadow:0 12px 34px rgba(3,13,24,.045),inset 0 1px 0 rgba(255,255,255,.32);
+}
+.capability-card h3{margin-top:48px}
+.problem-grid article{
+  background:linear-gradient(145deg,var(--surface-raised),var(--surface));
+  box-shadow:0 12px 34px rgba(3,13,24,.035);
+}
+.industry-card{
+  background:linear-gradient(145deg,var(--surface-raised),var(--surface));
+}
+.feature-card,.price-card{
+  background:linear-gradient(145deg,var(--surface-raised),var(--surface));
+}
+.template-gallery-card{
+  background:var(--surface);
+  box-shadow:0 15px 38px rgba(3,13,24,.055);
+}
+.template-gallery-meta{background:var(--surface)}
+.price-card{border-radius:18px}
+.price-card.featured{box-shadow:0 18px 48px rgba(3,13,24,.11)}
+.systems-detail{border-radius:18px;box-shadow:0 28px 70px rgba(0,0,0,.24)}
+.wizard-card{border-radius:18px}
+@media(max-width:950px){
+  .capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .capability-grid{grid-template-columns:1fr;gap:11px}
+  .capability-card{min-height:0;padding:24px}
+  .capability-card h3{margin-top:38px}
+  .cinematic-content{padding-left:22px;padding-right:22px}
+  .cinematic-overlay{
+    background:
+      linear-gradient(90deg,rgba(4,12,23,.88),rgba(5,15,27,.48)),
+      linear-gradient(0deg,rgba(3,10,19,.62),transparent 55%),
+      radial-gradient(ellipse at 76% 45%,rgba(73,112,153,.12),transparent 48%);
+  }
+}
