@@ -41,8 +41,9 @@ export function StudioEntry() {
 
         <div className="tubes-entry-actions">
           <p>
-            Move your cursor or touch the screen to interact with the 3D tubes. Tap
-            the background to randomize the neon colours.
+            Knotframe Studio designs business websites, custom software and workflow
+            automation for businesses across Maharashtra and India. Move your cursor
+            to explore the 3D tubes.
           </p>
 
           <div className="tubes-entry-links">
