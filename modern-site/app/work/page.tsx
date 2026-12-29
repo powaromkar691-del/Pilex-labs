@@ -63,7 +63,7 @@ export default function Work(){
      <article className="kf-web-demo">
       <div className="kf-web-demo-preview">
        <div className="kf-web-demo-bar"><span className="kf-web-demo-lights"><i/><i/><i/></span><span>ORRIS / NATURAL PERFUMERY</span><a href="https://shiny-gnome-ad79ca.netlify.app/" target="_blank" rel="noreferrer">OPEN LIVE ↗</a></div>
-       <iframe title="Orris natural perfumery animated website concept" src="https://shiny-gnome-ad79ca.netlify.app/" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"/>
+       <iframe title="Orris natural perfumery animated website concept" src="https://shiny-gnome-ad79ca.netlify.app/" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"/>
       </div>
       <div className="kf-web-demo-copy">
        <span>01 / EDITORIAL COMMERCE CONCEPT</span>
@@ -77,7 +77,7 @@ export default function Work(){
      <article className="kf-web-demo">
       <div className="kf-web-demo-preview">
        <div className="kf-web-demo-bar"><span className="kf-web-demo-lights"><i/><i/><i/></span><span>NINTH MERIDIAN / DESERT STAY</span><a href="https://funny-druid-60d877.netlify.app/" target="_blank" rel="noreferrer">OPEN LIVE ↗</a></div>
-       <iframe title="Ninth Meridian desert observatory animated website concept" src="https://funny-druid-60d877.netlify.app/" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"/>
+       <iframe title="Ninth Meridian desert observatory animated website concept" src="https://funny-druid-60d877.netlify.app/" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"/>
       </div>
       <div className="kf-web-demo-copy">
        <span>02 / HOSPITALITY & DESTINATION CONCEPT</span>
