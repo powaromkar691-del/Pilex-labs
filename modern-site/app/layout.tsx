@@ -1,8 +1,10 @@
 import type {Metadata} from "next";
 import "./globals.css";
 import "./brand-refresh.css";
+import "./design-system.css";
 import {SiteHeader} from "@/components/SiteHeader";
 import {SiteFooter} from "@/components/SiteFooter";
+import {ScrollEffects} from "@/components/ScrollEffects";
 
 const studioSchema={
  "@context":"https://schema.org",
@@ -30,6 +32,6 @@ export const metadata:Metadata={
 export default function Layout({children}:{children:React.ReactNode}){
  return <html lang="en" data-theme="dark" suppressHydrationWarning>
   <head><script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem("knotframe-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`}}/></head>
-  <body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(studioSchema)}}/><SiteHeader/><main>{children}</main><SiteFooter/></body>
+  <body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(studioSchema)}}/><SiteHeader/><main>{children}</main><SiteFooter/><ScrollEffects/></body>
  </html>;
 }
