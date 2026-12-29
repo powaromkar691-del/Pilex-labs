@@ -57,28 +57,28 @@ const softwareBands = [
   {
     level:"01 / DISCOVER",
     name:"Workflow discovery & technical plan",
-    price:"₹2,000 – ₹5,000",
+    price:"₹1,800 – ₹4,500",
     detail:"A structured starting point before code: process mapping, user roles, requirements, data fields, edge cases, integrations and a phased delivery plan.",
     outcome:"A written scope, prioritised feature list and implementation estimate."
   },
   {
     level:"02 / FOCUSED MVP",
     name:"Single-purpose business tool",
-    price:"₹12,000 – ₹30,000",
+    price:"₹10,000 – ₹25,000",
     detail:"One core workflow with authentication, basic records, create/edit/search actions, a focused dashboard and a small set of agreed reports.",
     outcome:"A usable first version for one clearly defined operational problem."
   },
   {
     level:"03 / OPERATIONS APP",
     name:"CRM, inventory or service management",
-    price:"₹25,000 – ₹60,000",
+    price:"₹22,000 – ₹55,000",
     detail:"Multiple connected modules, staff roles, status pipelines, filters, notifications, exports and management views built around the way your team works.",
     outcome:"A coordinated internal application rather than disconnected spreadsheets."
   },
   {
     level:"04 / MULTI-TEAM",
     name:"Multi-role business platform",
-    price:"₹60,000+",
+    price:"₹55,000+",
     detail:"Larger systems with granular permissions, audit history, data imports, integrations, multiple departments and more involved business rules.",
     outcome:"Scoped and delivered in milestones with explicit acceptance criteria."
   }
@@ -144,7 +144,11 @@ const faqs = [
   },
   {
     q:"How is custom software priced?",
-    a:"The estimate is based on workflows, user roles, screens, data structure, permissions, integrations, reports, migration and testing—not just the number of pages. A written scope defines what is being built, what is excluded, milestones, acceptance criteria and the payment schedule before development starts."
+    a:"Our current entry rates are designed for clearly bounded first releases and are kept accessible while the studio builds its software portfolio. The estimate is based on workflows, user roles, screens, data structure, permissions, integrations, reports, migration and testing—not just the number of pages. Larger systems are scoped and delivered in milestones, with exclusions and acceptance criteria written down before development starts."
+  },
+  {
+    q:"What is included in a Shopify store build?",
+    a:"The introductory build covers theme setup and brand customisation, up to 25 products supplied by you, collections and navigation, core store pages, supported payment and shipping configuration, mobile checks, basic SEO fields and a handover. Shopify subscriptions, paid themes or apps, gateway and courier charges, photography and custom app integrations are separate."
   },
   {
     q:"What can you automate?",
@@ -152,7 +156,7 @@ const faqs = [
   },
   {
     q:"Are automation platforms and API charges included?",
-    a:"No. The build estimate covers designing and implementing the agreed workflow. Subscriptions for automation platforms, WhatsApp or email providers, cloud services, AI models and other third-party tools are paid separately by the business. We identify those dependencies before implementation."
+    a:"No. The build estimate covers designing and implementing the agreed workflow. Subscriptions for automation platforms, Shopify, paid themes or apps, WhatsApp or email providers, cloud services, AI models and other third-party tools are paid separately by the business. Payment gateway and courier charges also remain with their providers. We identify those dependencies before implementation."
   },
   {
     q:"Who owns the domain, code, data and accounts?",
@@ -170,18 +174,18 @@ const faqs = [
 
 export const metadata:Metadata = {
   title:"Website, Software & Automation Pricing",
-  description:"Transparent starting prices for website design and development, custom business software, CRM and inventory systems, and workflow automation in India. Domain, hosting and ongoing SEO are optional.",
+  description:"Transparent starting prices for website design and development, Shopify store builds, custom business software, CRM and inventory systems, and workflow automation in India. Domain, hosting and ongoing SEO are optional.",
   alternates:{canonical:"/pricing/"},
   openGraph:{
     title:"Website, Software & Automation Pricing | Knotframe Studio",
-    description:"Compare website packages, custom software and automation project bands. Understand SEO, domain and hosting costs before starting.",
+    description:"Compare website packages, Shopify store builds, custom software and automation project bands. Understand SEO, domain and hosting costs before starting.",
     url:"/pricing/",
     type:"website"
   },
   twitter:{
     card:"summary",
     title:"Website, Software & Automation Pricing | Knotframe Studio",
-    description:"Clear build prices, optional SEO, domain and hosting, and detailed software and automation scopes."
+    description:"Clear website and Shopify build prices, accessible software rates, optional SEO, domain and hosting, and detailed automation scopes."
   }
 };
 
@@ -216,6 +220,27 @@ export default function Pricing(){
           <Link className="kf-pricing-link" href={"/contact?service="+encodeURIComponent(item.name)}>Discuss {item.name} <span>↗</span></Link>
         </article>)}
       </div>
+      <div className="kf-shopify-pricing">
+        <div className="kf-shopify-pricing-copy">
+          <span className="kf-pricing-eyebrow">SHOPIFY STORE BUILD / DIRECT-TO-CONSUMER</span>
+          <h3>A storefront your team can <em>run with confidence.</em></h3>
+          <p>We set up and customise a Shopify theme around your brand, organise the catalogue and configure the core buying journey so your team can manage products and orders after handover.</p>
+          <ul>
+            <li>Theme setup and brand-led customisation</li>
+            <li>Up to 25 products supplied by your team, with collections and navigation</li>
+            <li>Core store pages, contact details and policy-page structure</li>
+            <li>Payment provider, shipping zones and tax settings configured where supported</li>
+            <li>Mobile QA, basic on-page SEO and store-owner handover</li>
+          </ul>
+          <p className="kf-shopify-exclusions">Shopify plan charges, paid themes and apps, gateway and courier fees, product photography, bulk catalogue entry and custom app integrations are separate.</p>
+        </div>
+        <div className="kf-shopify-pricing-quote">
+          <span>INTRODUCTORY BUILD PRICE</span>
+          <strong>₹34,999</strong>
+          <small>starting project price · one time</small>
+          <Link className="kf-pricing-link" href="/contact?service=Shopify%20store%20build">Discuss a Shopify store <span>↗</span></Link>
+        </div>
+      </div>
       <p className="kf-pricing-disclaimer">All figures are indicative starting prices in INR, not fixed quotations. Taxes, if applicable, and paid third-party services are additional. Final pricing depends on content, page count, integrations and approved scope.</p>
     </section>
 
@@ -240,6 +265,10 @@ export default function Pricing(){
           <div className="kf-pricing-band-main"><h3>{item.name}</h3><p>{item.detail}</p><small>{item.outcome}</small></div>
           <div className="kf-pricing-band-price">{item.price}<span> indicative project range</span></div>
         </article>)}
+      </div>
+      <div className="kf-software-intro-note">
+        <span>EARLY-STAGE SOFTWARE RATES</span>
+        <p>These are accessible starting bands for focused, clearly defined first releases. We keep the first phase lean, agree what is included and expand in milestones when the business is ready. Advanced integrations, complex permissions, migration and production infrastructure are scoped separately.</p>
       </div>
       <div className="kf-pricing-scope-note">
         <span>HOW A SOFTWARE SCOPE IS BUILT</span>
