@@ -27,5 +27,33 @@ export default function Home(){return <><VideoHero/>
 <section className="templates-section"><div className="wrap"><div className="section-heading-row"><div><span className="section-kicker">04 / WEBSITE DESIGN DIRECTIONS</span><h2 className="display-heading">Start with a direction.<br/><em>Make it yours.</em></h2></div><p>These original template concepts are starting points for your business. You can share screenshots and references later; we will add more designs to this collection.</p></div><div className="home-template-grid">{templates.map(t=><Reveal key={t.no}><Link href="/templates" className="home-template-card"><div className={"template-art "+t.style}><div className="mini-browser"><span/><span/><span/></div><div className="mini-template-content"><small>{t.sub}</small><strong>{t.headline}</strong><i>{t.cta} ↗</i></div><span className="mini-template-index">{t.no}</span></div><div className="template-card-meta"><div><small>{t.type}</small><h3>{t.name}</h3></div><span>{t.label}</span></div></Link></Reveal>)}</div><div className="section-bottom-link"><span>ORIGINAL CONCEPTS · READY TO CUSTOMISE</span><Link className="under-link" href="/templates">Browse the template library <ArrowUpRight size={15}/></Link></div></div></section>
 <section className="industries-section"><div className="wrap"><div className="section-heading-row"><div><span className="section-kicker">05 / WHO WE HELP</span><h2 className="display-heading">Built around the way<br/><em>your industry works.</em></h2></div><p>We start with the real workflow—not a generic feature list. Here are examples of what that can look like.</p></div><div className="industry-grid">{industries.map((x,i)=>{const Icon=x.icon;return <Reveal key={x.name}><Link className="industry-card" href="/solutions"><span>0{i+1} / INDUSTRY</span><Icon size={22}/><b>{x.name}</b><p>{x.need}</p><i>Explore solution <ArrowUpRight size={13}/></i></Link></Reveal>})}</div></div></section>
 <section className="process-section"><div className="wrap"><span className="section-kicker">06 / HOW A PROJECT MOVES</span><div className="section-heading-row"><h2 className="display-heading">Thoughtful from<br/><em>first sketch to handover.</em></h2><p>Clear scope, visible milestones and no mystery about what is being built or what is included.</p></div><div className="process-grid">{steps.map(([n,t,d])=><div key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div></div></section>
-<section className="pricing-teaser"><div className="wrap pricing-teaser-inner"><div><span className="section-kicker">07 / PROJECT PRICING</span><h2 className="display-heading">Clear starting points.<br/><em>Scope before commitment.</em></h2><p>Website packages start at ₹1,999. Shopify store builds start at ₹34,999. Custom software is priced around a clearly agreed scope.</p><Link className="button-black" href="/pricing">Compare packages <ArrowUpRight size={16}/></Link></div><div className="price-teaser-card"><small>WEBSITE PROJECTS</small><div><span>Launch</span><b>₹1,999+</b></div><div><span>Business site</span><b>₹4,999+</b></div><div><span>Online store</span><b>₹14,999+</b></div><div><span>Shopify store</span><b>₹34,999+</b></div><p>Indicative estimates. Hosting, domains, paid services and taxes (if applicable) are separate.</p></div></div></section>
+<section className="pricing-teaser kf-home-offer" aria-labelledby="kf-home-offer-title">
+  <div className="wrap kf-home-offer-inner">
+    <div className="kf-home-offer-delivery">
+      <span className="section-kicker">07 / WHAT YOU GET & WHAT IT COSTS</span>
+      <h2 className="display-heading" id="kf-home-offer-title">Good work, clearly<br/><em>defined from the start.</em></h2>
+      <p className="kf-home-offer-lead">We agree on the scope before building. Your exact checklist depends on the project, but the work is designed to leave you with something useful—not just a polished screen.</p>
+      <div className="kf-home-deliverable-list">
+        <article><span>01</span><div><h3>Design shaped around your business</h3><p>Visual direction, page or screen structure, responsive layouts and clear journeys for customers or your team.</p></div></article>
+        <article><span>02</span><div><h3>Working features, not just mock-ups</h3><p>Enquiry flows, product journeys, dashboards, records, reports, integrations or automations agreed in the scope.</p></div></article>
+        <article><span>03</span><div><h3>Testing, launch and handover</h3><p>Checks across key devices and workflows, deployment to an account you provide where compatible, plus a practical walkthrough.</p></div></article>
+      </div>
+      <Link className="under-link kf-home-offer-services-link" href="/services">See everything we deliver <ArrowUpRight size={15}/></Link>
+    </div>
+    <aside className="kf-home-offer-prices" aria-label="Starting project prices">
+      <div className="kf-home-offer-prices-head"><span>STARTING PROJECT PRICES</span><small>INR / ONE-TIME BUILD</small></div>
+      <div className="kf-home-offer-price-list">
+        <div><span><b>Landing page</b><small>Focused website</small></span><strong>₹1,999+</strong></div>
+        <div><span><b>Business website</b><small>Up to five pages</small></span><strong>₹4,999+</strong></div>
+        <div><span><b>Online store</b><small>Starter e-commerce</small></span><strong>₹14,999+</strong></div>
+        <div><span><b>Shopify store</b><small>Introductory build</small></span><strong>₹34,999+</strong></div>
+        <div className="kf-home-offer-price-divider"/>
+        <div><span><b>Custom software</b><small>Focused MVP</small></span><strong>₹10,000+</strong></div>
+        <div><span><b>Workflow automation</b><small>One simple workflow</small></span><strong>₹3,000+</strong></div>
+      </div>
+      <p className="kf-home-offer-price-note">Indicative starting prices. Discovery for software projects starts at ₹1,800. Hosting, domain registration, subscriptions, paid apps and third-party charges are separate.</p>
+      <Link className="kf-home-offer-pricing-link" href="/pricing">View full pricing <ArrowUpRight size={15}/></Link>
+    </aside>
+  </div>
+</section>
 <section className="closing-section"><div className="wrap closing-inner"><span className="section-kicker">08 / START WITH A CONVERSATION</span><h2>Let's make the work<br/><em>work better.</em></h2><p>Tell us what you want to launch or what is slowing your team down. We will help define a practical next step.</p><Link className="button-black" href="/contact">Tell us about your project <ArrowUpRight size={16}/></Link><span className="closing-mark">K<span>F</span></span></div></section></>}
