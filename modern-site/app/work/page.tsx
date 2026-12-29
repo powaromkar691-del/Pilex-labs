@@ -1,23 +1,38 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {ArrowUpRight, CheckCircle2} from "lucide-react";
+import {ArrowUpRight} from "lucide-react";
 import {DemoLab} from "@/components/DemoLab";
 
-export const metadata:Metadata={title:"Interactive software demos",description:"Explore interactive business software prototypes for inventory, CRM, service operations and workflow automation. Fictional sample data, saved locally in your browser."};
+export const metadata:Metadata={title:"Selected work & software previews",description:"A hands-on look at the business tools Knotframe Studio designs: inventory, customer work, service operations and everyday automation."};
 
 export default function Work(){
- return <>
-  <section className="page-hero wrap">
-   <span className="eyebrow">KNOTFRAME / INTERACTIVE SOFTWARE</span>
-   <h1>Not just a screen.<br/><em>Try the system.</em></h1>
-   <p>Explore working previews of the business software we build. Add products, create customer leads, manage service jobs, draft purchase orders and test workflow rules. These prototypes run in your browser with fictional sample records—your changes stay on this device and never touch a live business.</p>
-   <div className="demo-hero-proof"><span><CheckCircle2 size={14}/> CREATE & EDIT RECORDS</span><span><CheckCircle2 size={14}/> CHANGES SAVE LOCALLY</span><span><CheckCircle2 size={14}/> NO SIGN-IN REQUIRED</span></div>
+ return <div className="kf-work-page">
+  <section className="kf-work-intro wrap">
+   <div className="kf-work-intro-copy">
+    <span className="kf-work-eyebrow"><i/> A LOOK INSIDE KNOTFRAME</span>
+    <h1>Good software should feel<br/><em>natural to work in.</em></h1>
+    <p>These are small working studies of the systems we make for real businesses. Add a record, move a job along, check what is running low. The details are made up; the way the software behaves is the point.</p>
+    <div className="kf-work-legend"><span>Try the workflows</span><i/><span>Make a few changes</span><i/><span>Pick up where you left off</span></div>
+   </div>
+   <div className="kf-work-side-note" aria-hidden="true">
+    <span>INDEPENDENT DESIGN & ENGINEERING</span>
+    <b>Useful by<br/>design.</b>
+    <small>WEB / SYSTEMS / AUTOMATION</small>
+   </div>
   </section>
-  <section className="section wrap demo-lab-section">
-   <div className="section-heading-row"><div><span className="section-kicker">01 / EXPLORE THE WORKSPACE</span><h2 className="display-heading">A working feel for<br/><em>the software itself.</em></h2></div><p>Switch between the business modules and try the workflows. This is a front-end prototype of the experience; a production build can connect to your team's database, user roles, notifications and existing tools.</p></div>
+
+  <section className="kf-workbench-section wrap">
+   <div className="kf-workbench-heading">
+    <div><span className="kf-work-eyebrow"><i/> THE WORKBENCH</span><h2>Have a look around.</h2></div>
+    <p>Everything below is editable in this browser. It is a prototype, not a live client account; no real orders, messages or business records are changed.</p>
+   </div>
    <DemoLab/>
+   <p className="kf-workbench-caption">A practical preview, with sample records. Your team’s real system would be built around its own process, data and access roles.</p>
   </section>
-  <section className="dark-section"><div className="wrap"><span className="section-kicker">02 / FROM PROTOTYPE TO YOUR PROCESS</span><h2 className="section-title">Useful software starts with <em>the way you work.</em></h2><p className="section-intro">A real implementation begins with discovery: who uses it, which records matter, what triggers the next action, and what needs to be reported. We then build the database, permissions, integrations, edge cases and handover around that process.</p><Link className="button button-primary" href="/contact">Plan a system for your business <ArrowUpRight size={15}/></Link></div></section>
-  <section className="section wrap"><h2 className="section-title">Need a different workflow?</h2><p className="section-intro">Tell us about the process you want to improve. We can shape a software prototype around your actual use case.</p><Link className="button button-dark" href="/contact">Describe your workflow <ArrowUpRight size={15}/></Link></section>
- </>
+
+  <section className="kf-work-contact wrap">
+   <div><span className="kf-work-eyebrow"><i/> HAVE A PROCESS IN MIND?</span><h2>Let’s make the work<br/><em>easier to get through.</em></h2></div>
+   <div className="kf-work-contact-copy"><p>Show us the way your business works today. We’ll help map out a useful system—not add software for the sake of it.</p><Link className="button button-primary" href="/contact">Talk through an idea <ArrowUpRight size={15}/></Link></div>
+  </section>
+ </div>
 }
