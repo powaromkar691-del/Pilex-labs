@@ -1574,3 +1574,80 @@ main:has(> .cinematic-hero) > section:not(.cinematic-hero) > :first-child {
   .demo-sidebar nav{grid-template-columns:repeat(3,minmax(0,1fr))}
   .demo-sidebar nav button{min-height:46px}
 }
+
+
+/* HOME PAGE — remove every section-sized background plate. The galaxy is the single canvas. */
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero),
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero):before,
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero):after{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero)::before,
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero)::after{
+  content:none!important;
+  display:none!important;
+}
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero) .section-heading-row h2,
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero) .display-heading{
+  color:#f0f4f8;
+}
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero) .display-heading em,
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero) h2 em{
+  color:#b9cde0;
+}
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero) .section-kicker{
+  color:#d2a49b;
+}
+:root[data-theme="dark"] main:has(> .cinematic-hero) > section:not(.cinematic-hero) p{
+  color:#b8c4d1;
+}
+/* Retain intentional foreground modules, while the sections behind them stay continuous. */
+:root[data-theme="dark"] main:has(> .cinematic-hero) .capability-card,
+:root[data-theme="dark"] main:has(> .cinematic-hero) .problem-grid article,
+:root[data-theme="dark"] main:has(> .cinematic-hero) .industry-card,
+:root[data-theme="dark"] main:has(> .cinematic-hero) .price-teaser-card{
+  background:rgba(11,24,40,.78)!important;
+  border-color:rgba(183,204,225,.16)!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.18);
+}
+:root[data-theme="dark"] main:has(> .cinematic-hero) .systems-detail{
+  background:rgba(9,20,34,.82)!important;
+  border-color:rgba(183,204,225,.18)!important;
+}
+:root[data-theme="dark"] main:has(> .cinematic-hero) .closing-mark{
+  color:rgba(183,204,225,.09);
+}
+
+/* Mobile-wide quality pass: protect the viewport and make section rhythm deliberate. */
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:clip}
+  main{min-width:0;overflow-x:clip}
+  img,video,canvas,svg{max-width:100%}
+  .wrap{width:min(100% - 36px,100%);margin-inline:auto}
+  .intro-section,.problem-section,.capabilities-section,.systems-section,
+  .templates-section,.industries-section,.process-section,.pricing-teaser,
+  .closing-section{padding-top:64px;padding-bottom:66px}
+  .section-heading-row{gap:15px;margin-bottom:25px}
+  .section-heading-row>p{font-size:11px;line-height:1.75}
+  .display-heading,.section-title{font-size:clamp(35px,9vw,49px);line-height:1.02}
+  .intro-grid{gap:20px}
+  .intro-grid h2{font-size:clamp(36px,9.5vw,49px);line-height:1.05}
+  .capability-grid,.industry-grid,.home-template-grid,.process-grid{grid-template-columns:1fr}
+  .capability-card,.industry-card{min-height:0}
+  .systems-layout{grid-template-columns:1fr;gap:25px}
+  .home-template-card{min-width:0}
+  .template-art{height:260px}
+  .price-teaser-card{width:100%;min-width:0}
+  .closing-inner h2{font-size:clamp(52px,13vw,76px)}
+}
+@media(max-width:390px){
+  .wrap{width:calc(100% - 28px)}
+  .display-heading,.section-title{font-size:35px}
+  .intro-grid h2{font-size:35px}
+  .template-art{height:230px}
+  .price-teaser-card{padding:18px}
+}
