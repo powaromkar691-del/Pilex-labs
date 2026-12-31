@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Closing } from "@/components/Closing";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { industries } from "@/lib/industries";
 import { product } from "@/lib/products";
 
@@ -26,7 +27,8 @@ export default function Solutions() {
       <div className="wrap solutions">
         {industries.map((item) => (
           <section key={item.id} id={item.id} className="solution" data-cord={item.cord}>
-            <div><h2>{item.name}</h2><p>{item.need}</p></div>
+            <div className="solution-photo"><Photo name={item.photo} sizes="(min-width: 900px) 38vw, 94vw" /></div>
+            <div className="solution-need"><h2>{item.name}</h2><p>{item.need}</p></div>
             <div><h3>Can include</h3><ul>{item.modules.map((m) => <li key={m}>{m}</li>)}</ul></div>
             <div className="solution-start"><h3>Start with</h3>{item.start.map((slug) => { const p = product(slug); return <Link key={slug} href={"/products/" + slug} data-cord={p.cord}><b>{p.name}</b><span>From {p.price}</span></Link>; })}</div>
           </section>

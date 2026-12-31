@@ -60,39 +60,56 @@
 .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 3.4cqw 4.4cqw; font-size: 2.1cqw; line-height: 1.2; }
 .mini-nav b { font-size: 2.9cqw; font-weight: 700; }
 .mini-nav span { display: flex; gap: 3cqw; }
-.mini-hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: 62cqw; padding: 0 4.4cqw 4cqw; }
-.mini-hero > div:first-child { position: relative; z-index: 1; }
+.mini-nav, .mini-copy { position: relative; z-index: 1; }
+.mini-hero { position: relative; display: grid; align-items: center; height: 65.4cqw; padding: 0 4.4cqw 4cqw; }
+.mini-art { position: absolute; overflow: hidden; }
+.mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mini-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--m-gap, 0); padding: var(--m-pad, 0); }
+.mini-strip > div { overflow: hidden; aspect-ratio: 1; border-radius: var(--m-photo, 0); }
 .mini-title { font-size: 8.6cqw; line-height: 0.96; text-wrap: balance; }
 .mini-sub { padding-top: 2.4cqw; font-size: 2.5cqw; line-height: 1.35; opacity: 0.8; }
 .mini-cta { display: inline-block; margin-top: 4cqw !important; padding: 1.9cqw 3.2cqw 1.7cqw; background: var(--m-accent); color: var(--m-on) !important; font-size: 2.3cqw; font-weight: 600; line-height: 1.1; border-radius: var(--m-r, 0); }
-.mini-art svg { width: 100%; height: auto; overflow: visible; }
 .mini-more { display: grid; grid-template-columns: 1fr 1fr; background: var(--m-alt); color: var(--m-alt-ink); }
 .mini-more span { min-height: 17cqw; padding: 3.4cqw 4.4cqw; font-size: 3.3cqw; font-weight: 560; line-height: 1.15; border: solid color-mix(in srgb, currentColor 22%, transparent); border-width: 0 1px 1px 0; }
 .mini-foot { display: flex; justify-content: space-between; align-items: end; height: 20cqw; padding: 4.4cqw; font-size: 2.3cqw; }
 .mini-foot b { font-size: 6cqw; line-height: 0.9; }
 @media (hover: hover) { :is(a, button):hover > .mini .mini-page { transform: translateY(calc(-100% + 75cqw)); } }
 :is(a, button):focus-visible > .mini .mini-page { transform: translateY(calc(-100% + 75cqw)); }
+/* Serein: the table fills the right side, from the very top of the page. */
 .mini-serein { --m-bg: #2c3a25; --m-ink: #f3ead6; --m-accent: #f3ead6; --m-on: #2c3a25; --m-alt: #f3ead6; --m-alt-ink: #2c3a25; --m-r: 9cqw; }
 .mini-serein .mini-title, .mini-serein b { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; }
-.mini-serein .mini-hero { grid-template-columns: 1.05fr 1fr; }
-.mini-serein .mini-art { width: 58cqw; margin-right: -12cqw; }
-.mini-torque { --m-bg: #d9dbde; --m-ink: #141517; --m-accent: #ff5a1f; --m-on: #141517; --m-alt: #141517; --m-alt-ink: #eceef0; }
-.mini-torque .mini-title { font-weight: 800; font-stretch: 75%; font-size: 13cqw; line-height: 0.82; }
+.mini-serein .mini-copy { width: 38cqw; }
+.mini-serein .mini-art { inset: -12.2cqw 0 0 46cqw; }
+.mini-serein .mini-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(20 26 16 / 0.6), transparent 26%); }
+.mini-serein .mini-art img { object-position: 54% 50%; }
+/* Torque: hands at work, edge to edge. */
+.mini-torque { --m-bg: #141210; --m-ink: #fff; --m-accent: #ff5a1f; --m-on: #141517; --m-alt: #d9dbde; --m-alt-ink: #141517; }
+.mini-torque .mini-title { font-weight: 800; font-stretch: 75%; font-size: 14cqw; line-height: 0.82; }
 .mini-torque .mini-nav b, .mini-torque .mini-foot b { font-stretch: 75%; font-weight: 800; font-size: 4.4cqw; }
-.mini-torque .mini-sub { max-width: 27cqw; }
-.mini-torque .mini-art { width: 66cqw; margin: 9cqw 0 0 -7cqw; }
-.mini-formfield { --m-bg: #fbfbf6; --m-ink: #16204a; --m-accent: #16204a; --m-on: #fff; --m-alt: #ffd34e; --m-alt-ink: #16204a; }
-.mini-formfield .mini-hero { grid-template-columns: 1fr 1.15fr; }
+.mini-torque .mini-copy { align-self: end; width: 62cqw; padding-bottom: 2cqw; }
+.mini-torque .mini-art { inset: -12.2cqw 0 0; }
+.mini-torque .mini-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(75deg, rgb(20 18 16 / 0.86) 12%, rgb(20 18 16 / 0.1) 68%); }
+/* Form & Field: the photo's own white wall becomes the page. */
+.mini-formfield { --m-bg: #f1f0ec; --m-ink: #16204a; --m-accent: #16204a; --m-on: #fff; --m-alt: #ffd34e; --m-alt-ink: #16204a; --m-gap: 2cqw; --m-pad: 2cqw; }
 .mini-formfield .mini-title { font-weight: 420; font-size: 8cqw; }
-.mini-formfield .mini-art { align-self: end; margin-right: -4.4cqw; }
-.mini-morrow { --m-bg: #fbe9e2; --m-ink: #5b1f38; --m-accent: #5b1f38; --m-on: #fbe9e2; --m-alt: #5b1f38; --m-alt-ink: #fbe3da; --m-r: 9cqw; }
-.mini-morrow .mini-title { font-weight: 250; font-stretch: 112%; font-size: 8.6cqw; line-height: 1; }
-.mini-morrow .mini-hero { grid-template-columns: 0.9fr 1fr; direction: rtl; }
-.mini-morrow .mini-hero > * { direction: ltr; }
-.mini-morrow .mini-art { align-self: end; margin: 0 0 -4cqw -6cqw; }
+.mini-formfield .mini-copy { width: 40cqw; }
+.mini-formfield .mini-art { inset: -12.2cqw 0 0 42cqw; mask-image: linear-gradient(90deg, transparent, #000 24%); }
+.mini-formfield .mini-art img { object-position: 22% 50%; }
+/* Morrow: an arch, like a dressing mirror. */
+.mini-morrow { --m-bg: #fbe9e2; --m-ink: #5b1f38; --m-accent: #5b1f38; --m-on: #fbe9e2; --m-alt: #5b1f38; --m-alt-ink: #fbe3da; --m-r: 9cqw; --m-gap: 3cqw; --m-pad: 4.4cqw; --m-photo: 50cqw 50cqw 0 0; }
+.mini-morrow .mini-title { font-weight: 250; font-stretch: 112%; font-size: 8.4cqw; line-height: 1; }
+.mini-morrow .mini-copy { width: 44cqw; margin-left: auto; }
+.mini-morrow .mini-art { inset: 0 auto 0 4.4cqw; width: 41cqw; border-radius: 21cqw 21cqw 0 0; }
+.mini-morrow .mini-art img { object-position: 56% 50%; }
+.mini-morrow .mini-strip > div { aspect-ratio: 3 / 4; }
+/* Northline: the order floor across the top, the offer underneath. */
 .mini-northline { --m-bg: #0c5a6b; --m-ink: #fff; --m-accent: #ffcb2e; --m-on: #0b3540; --m-alt: #fff; --m-alt-ink: #0b3540; --m-r: 1cqw; }
-.mini-northline .mini-title { font-weight: 700; font-stretch: 100%; font-size: 8.2cqw; }
-.mini-northline .mini-art { width: 52cqw; margin-left: -3cqw; }
+.mini-northline .mini-title { font-weight: 700; font-stretch: 100%; font-size: 7.4cqw; }
+.mini-northline .mini-art { inset: 0 0 auto; height: 35cqw; }
+.mini-northline .mini-copy { align-self: end; display: grid; grid-template-columns: 1fr auto; column-gap: 4cqw; align-items: end; }
+.mini-northline .mini-copy .mini-title { max-width: 60cqw; grid-column: 1; }
+.mini-northline .mini-copy .mini-sub { grid-column: 1; }
+.mini-northline .mini-copy .mini-cta { grid-area: 1 / 2 / 3 / 3; }
 
 /* Home: industries */
 .industries-home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px clamp(32px, 7vw, 130px); align-items: start; }
@@ -151,4 +168,22 @@
   .process-cord { display: none; }
   .process::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 7px; border-radius: 7px; background: var(--marigold) repeating-linear-gradient(35deg, rgb(0 0 0 / 0.28) 0 2px, transparent 2px 8px); }
   .process ol { grid-template-columns: 1fr; gap: 34px; margin-top: 0; }
+}
+
+/* Photos beside the kinds of business. */
+.industries-photo { position: relative; aspect-ratio: 4 / 3; margin-top: 36px; overflow: hidden; border-radius: 18px; background: var(--raise-2); }
+.industries-photo > div { position: absolute; inset: 0; }
+.industries-photo img, .picker-photo img, .solution-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.picker-photo { display: none; aspect-ratio: 3 / 2; margin: 4px 0 18px; overflow: hidden; border-radius: 14px; }
+@media (max-width: 899px) { .industries-photo { display: none; } .picker-photo { display: block; } }
+
+/* Slow camera moves on the photos. All of it stops for people who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .mini-art img, .shot-photo img { animation: drift 15s ease-in-out infinite alternate; }
+  .industries-photo img { animation: drift 9s ease-out both; }
+  @keyframes drift { from { transform: scale(1.01); } to { transform: scale(1.12) translate(-1.6%, 1.2%); } }
+  @supports (animation-timeline: view()) {
+    .solution-photo img { animation: pull-back linear both; animation-timeline: view(); }
+    @keyframes pull-back { from { transform: scale(1.3); } to { transform: scale(1); } }
+  }
 }

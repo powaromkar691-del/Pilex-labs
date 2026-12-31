@@ -33,15 +33,12 @@ export default function Home() {
       <section className="section templates-home" aria-labelledby="templates-title">
         <div className="wrap section-head"><h2 id="templates-title">Every website starts from a design.</h2><p>Five to choose from, each drawn for a different kind of business. Pick one and we’ll make it yours.</p></div>
         <div className="template-strip" tabIndex={0} role="region" aria-label="Website designs, scrolls sideways">
-          {templates.map((item) => <Link key={item.id} href={"/templates#" + item.id} className="template-tile"><MiniSite item={item} /><span><b>{item.name}</b> {item.kind}</span></Link>)}
+          {templates.map((item) => <Link key={item.id} href={"/templates#" + item.id} className="template-tile"><MiniSite item={item} sizes="(min-width: 900px) 40vw, 84vw" /><span><b>{item.name}</b> {item.kind}</span></Link>)}
         </div>
       </section>
 
       <section className="section" aria-labelledby="industries-title">
-        <div className="wrap industries-home">
-          <div className="industries-copy"><h2 id="industries-title">Which one is for you?</h2><p>Find your kind of business and we’ll show you where most would start.</p></div>
-          <IndustryPicker />
-        </div>
+        <IndustryPicker />
       </section>
 
       <section className="section" aria-labelledby="process-title">
