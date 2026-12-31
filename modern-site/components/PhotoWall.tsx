@@ -2,11 +2,11 @@ import { Photo } from "@/components/Photo";
 import type { PhotoName } from "@/lib/photos";
 
 const rows: PhotoName[][] = [
-  ["loft-cafe", "portrait", "sparks", "yellow-chair", "spices", "mountain-truck"],
-  ["clothes-rail", "coffee-plants", "machinist", "dropper", "cargo-ship", "fish-plate", "red-sofa"],
+  ["open-sign", "sari", "wheel", "pav-bhaji", "barbershop", "yellow-bins"],
+  ["clothes-window", "coffee-plants", "mechanic", "hair-wash", "spices", "pallet-racks", "loft-cafe"],
 ];
 
-/** Two rows of photos that slide past each other as the page scrolls. */
+/** The kinds of business we build for: two rows of photos that slide past each other as the page scrolls. */
 export function PhotoWall() {
   return (
     <div className="photo-wall" aria-hidden="true">

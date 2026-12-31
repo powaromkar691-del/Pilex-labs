@@ -40,7 +40,7 @@ export default function About() {
       <section className="sheet" aria-labelledby="questions">
         <div className="wrap"><h2 id="questions">Good work begins with good questions.</h2><ol className="steps">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol></div>
       </section>
-      <Closing title="Have a problem worth solving well?" text="Tell us what is getting in the way. A short message is enough to start." photo="ink" />
+      <Closing title="Have a problem worth solving well?" text="Tell us what is getting in the way. A short message is enough to start." photo="page-sketch" />
     </>
   );
 }

@@ -14,8 +14,8 @@ import type { PhotoName } from "@/lib/photos";
 import { addOns } from "@/lib/pricing";
 import { orderLink, product, products } from "@/lib/products";
 
-/** A wide photo of where each product gets used. */
-const scenes: Record<string, PhotoName> = { "operations-suite": "pallet-racks", "one-module-tool": "machinist", "landing-page": "latte", "business-website": "loft-cafe", "online-store": "clothes-rail", "shopify-store": "yellow-chair", automation: "ink" };
+/** A wide photo of the work each product helps with. */
+const scenes: Record<string, PhotoName> = { "operations-suite": "pallet-racks", "one-module-tool": "wheel", "landing-page": "page-sketch", "business-website": "page-tablet", "online-store": "shopping-bags", "shopify-store": "yellow-chair", automation: "front-desk" };
 
 type Props = { params: Promise<{ slug: string }> };
 

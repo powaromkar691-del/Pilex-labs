@@ -34,7 +34,7 @@ export default function Templates() {
           <ol className="steps">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
         </div>
       </section>
-      <Closing title="None of these quite right?" text="We can design around your business from the start." action="Order a custom design" />
+      <Closing title="None of these quite right?" text="We can design around your business from the start." action="Order a custom design" photo="colour-swatches" />
     </>
   );
 }
