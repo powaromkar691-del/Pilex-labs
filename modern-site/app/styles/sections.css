@@ -150,7 +150,7 @@
 
 @media (max-width: 899px) {
   .hero h1 { font-size: clamp(2.6rem, min(15.2vw, 11.4vh), 7rem); white-space: nowrap; }
-  .hero-inner { padding-block: 84px 28px; }
+  .hero-inner { padding-block: 84px 92px; }
   .hero-inner > p { font-size: 1.06em; }
   .scattered-copy { width: 100%; }
   /* On phones the text passes over the cords, so it carries its own ground. */

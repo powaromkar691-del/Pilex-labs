@@ -5,6 +5,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = "out";
+// The AI side of the chat, on Supabase.
+const CHAT = "https://toxwaefxtfmktxhqnfxp.supabase.co";
 const FRAMES = ["https://shiny-gnome-ad79ca.netlify.app", "https://funny-druid-60d877.netlify.app"];
 
 const pages = readdirSync(OUT, { recursive: true }).map(String).filter((file) => file.endsWith(".html"));
@@ -22,7 +24,7 @@ for (const page of pages) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self' ${CHAT}`,
     `frame-src ${FRAMES.join(" ")}`,
     "object-src 'none'",
     "base-uri 'self'",
