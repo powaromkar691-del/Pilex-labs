@@ -14,6 +14,8 @@ export interface WordFlipProps {
   transitionDuration?: number;
   /** Pause the sequence while the pointer is over the word. */
   pauseOnHover?: boolean;
+  /** Called with the index of the word now showing. */
+  onWord?: (index: number) => void;
 }
 
 /**
@@ -26,6 +28,7 @@ export function WordFlip({
   className = "",
   transitionDuration = 0.58,
   pauseOnHover = false,
+  onWord,
 }: WordFlipProps) {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -40,6 +43,8 @@ export function WordFlip({
 
     return () => window.clearTimeout(timer);
   }, [index, interval, paused, reduceMotion, words.length]);
+
+  useEffect(() => { onWord?.(index % Math.max(1, words.length)); }, [index, onWord, words.length]);
 
   if (!words.length) return null;
 

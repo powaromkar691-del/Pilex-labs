@@ -32,8 +32,12 @@ export function ThemeToggle(){
 
   const toggle=()=>{
     const next=!dark;
+    const apply=()=>{document.documentElement.dataset.theme=next?"dark":"light"};
     setDark(next);
-    document.documentElement.dataset.theme=next?"dark":"light";
+    // Cross-fade the whole page where the browser supports it.
+    const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!still&&document.startViewTransition)document.startViewTransition(apply);
+    else apply();
     try {
       localStorage.setItem("knotframe-theme",next?"dark":"light");
     } catch {
@@ -41,9 +45,9 @@ export function ThemeToggle(){
     }
   };
 
-  return <button type="button" className="theme-toggle" onClick={toggle}
+  return <button type="button" className="icon-button" onClick={toggle}
     aria-label={dark?"Switch to light mode":"Switch to dark mode"}
     aria-pressed={dark} title={dark?"Light mode":"Dark mode"}>
-    {dark?<Sun size={16}/>:<Moon size={16}/>}
+    {dark?<Sun size={19}/>:<Moon size={19}/>}
   </button>;
 }

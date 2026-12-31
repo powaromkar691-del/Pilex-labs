@@ -1,0 +1,56 @@
+/* The light-beam button, shared by the entry screen and the main site. */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.light-beam-button {
+  --beam-angle: 0deg;
+  isolation: isolate;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0%,
+    var(--beam-a) 28%,
+    var(--beam-b) 48%,
+    var(--beam-c) 58%,
+    transparent 76%
+  );
+  cursor: pointer;
+  color: rgb(255, 255, 255);
+  border: 1px solid rgba(0, 0, 0, 0);
+  border-radius: 999px;
+  padding: 1px;
+  animation: 2.6s linear infinite beam-spin;
+  position: relative;
+  overflow: hidden;
+  box-shadow: rgba(223, 59, 80, 0.14) 0px 0px 34px;
+}
+.light-beam-button:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid rgb(255, 255, 255);
+}
+.light-beam-inner {
+  font: 600 13px var(--sans);
+  background: rgb(8, 14, 24);
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  min-width: 166px;
+  padding: 17px 36px;
+  display: flex;
+  position: relative;
+}
+.light-beam-inner::after {
+  content: "";
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0px, rgba(255, 255, 255, 0.13), rgba(0, 0, 0, 0) 66%);
+  position: absolute;
+  inset: 0px;
+}
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}

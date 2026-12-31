@@ -1,2 +1,23 @@
-import Link from "next/link";import {BrandMark} from "@/components/BrandMark";import {ArrowUpRight} from "lucide-react";
-export function SiteFooter(){return <footer className="site-footer"><div className="footer-main"><div className="footer-about"><Link className="brand footer-brand" href="/home"><BrandMark className="brand-mark"/><span className="brand-lockup"><b>KNOTFRAME</b><small>STUDIO / DIGITAL SYSTEMS</small></span></Link><p>Thoughtful digital experiences and useful business software, designed to make everyday work clearer.</p><small>Independent studio · Kolhapur, Maharashtra · India</small><div className="footer-contact"><a href="https://wa.me/919405685018">WhatsApp · +91 94056 85018</a></div></div><div className="footer-links"><div><b>EXPLORE</b><Link href="/services">Services</Link><Link href="/solutions">Business solutions</Link><Link href="/templates">Website templates</Link><Link href="/work">Product demos</Link><Link href="/pricing">Pricing</Link></div><div><b>CONNECT</b><Link href="/about">The studio</Link><Link href="/contact">Start a project</Link><a href="https://linkedin.com/in/omkarpowar1" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={12}/></a><a href="https://github.com/powaromkar691-del" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12}/></a><a href="https://wa.me/919405685018" target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={12}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} KNOTFRAME STUDIO</span><span>DESIGN / ENGINEERING / SYSTEMS</span><span>KOLHAPUR / INDIA</span></div></footer>}
+import Link from "next/link";
+import { FooterWordmark } from "@/components/FooterWordmark";
+import { products } from "@/lib/products";
+import { GITHUB, LINKEDIN, PHONE, WHATSAPP } from "@/lib/site";
+
+export function SiteFooter() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer-top">
+        <p className="footer-about">Websites, business software and automation, made and sold by an independent studio in Kolhapur, Maharashtra. We work across India in English, Hindi and Marathi.</p>
+        <nav aria-label="Products">
+          {products.map((p) => <Link key={p.slug} href={"/products/" + p.slug}>{p.name}</Link>)}
+        </nav>
+        <nav aria-label="More">
+          <Link href="/solutions">By type of business</Link><Link href="/templates">Website designs</Link><Link href="/work">Demos</Link><Link href="/pricing">Pricing</Link><Link href="/about">The studio</Link><Link href="/contact">Place an order</Link>
+          <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp {PHONE}</a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a><a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div className="wrap"><FooterWordmark /></div>
+      <div className="wrap footer-end"><span>© {new Date().getFullYear()} Knotframe Studio</span><span>Kolhapur, India</span></div>
+    </footer>
+  );
+}

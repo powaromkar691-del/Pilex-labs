@@ -1,10 +1,7 @@
 import type {Metadata} from "next";
-import "./globals.css";
-import "./brand-refresh.css";
-import "./design-system.css";
-import {SiteHeader} from "@/components/SiteHeader";
-import {SiteFooter} from "@/components/SiteFooter";
-import {ScrollEffects} from "@/components/ScrollEffects";
+
+// This layout is shared by the entry screen and the main site, so it carries no
+// styles. The entry screen imports styles/intro.css; the site imports styles/site.css.
 
 const studioSchema={
   "@context":"https://schema.org",
@@ -98,25 +95,11 @@ export const metadata:Metadata={
 export default function Layout({children}:{children:React.ReactNode}){
   return <html lang="en-IN" data-theme="dark" suppressHydrationWarning>
     <head>
-      <meta name="theme-color" content="#050a14"/>
       <script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem("knotframe-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`}}/>
     </head>
     <body>
-      <div className="kf-galaxy-stars" aria-hidden="true">
-        <span className="kf-bright-star kf-bright-star--a"/>
-        <span className="kf-bright-star kf-bright-star--b"/>
-        <span className="kf-bright-star kf-bright-star--c"/>
-        <span className="kf-bright-star kf-bright-star--d"/>
-        <span className="kf-bright-star kf-bright-star--e"/>
-        <span className="kf-bright-star kf-bright-star--f"/>
-        <span className="kf-bright-star kf-bright-star--g"/>
-        <span className="kf-bright-star kf-bright-star--h"/>
-      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(studioSchema)}}/>
-      <SiteHeader/>
-      <main>{children}</main>
-      <SiteFooter/>
-      <ScrollEffects/>
+      {children}
     </body>
   </html>;
 }

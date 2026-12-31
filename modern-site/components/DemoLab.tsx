@@ -34,9 +34,9 @@ const initialLeads: Lead[] = [
   { id: "LD-211", name: "Rohan Patil", company: "Patil Distributors", email: "rohan@example.test", source: "Referral", stage: "Proposal", value: 76000, nextAction: "Follow up tomorrow" }
 ];
 const initialJobs: Job[] = [
-  { id: "JOB-081", vehicle: "Honda City · MH 12 AB 4102", customer: "Nikhil Shah", service: "Periodic service", technician: "Kunal", status: "In progress", due: "11:30 AM", estimate: 6800 },
-  { id: "JOB-084", vehicle: "Hyundai Creta · MH 09 CD 2048", customer: "Priya Joshi", service: "Brake inspection", technician: "Ritesh", status: "Awaiting parts", due: "1:00 PM", estimate: 4200 },
-  { id: "JOB-089", vehicle: "Tata Nexon · MH 10 EF 7712", customer: "Amit Desai", service: "AC diagnostics", technician: "Kunal", status: "Received", due: "3:15 PM", estimate: 2500 }
+  { id: "JOB-081", vehicle: "Honda City, MH 12 AB 4102", customer: "Nikhil Shah", service: "Periodic service", technician: "Kunal", status: "In progress", due: "11:30 AM", estimate: 6800 },
+  { id: "JOB-084", vehicle: "Hyundai Creta, MH 09 CD 2048", customer: "Priya Joshi", service: "Brake inspection", technician: "Ritesh", status: "Awaiting parts", due: "1:00 PM", estimate: 4200 },
+  { id: "JOB-089", vehicle: "Tata Nexon, MH 10 EF 7712", customer: "Amit Desai", service: "AC diagnostics", technician: "Kunal", status: "Received", due: "3:15 PM", estimate: 2500 }
 ];
 const initialRules: Rule[] = [
   { id: "WF-01", name: "New enquiry assignment", trigger: "When a website enquiry arrives", action: "Create a lead and assign an owner", enabled: true },
@@ -50,11 +50,11 @@ const initialActivity: ActivityItem[] = [
   { id: "A-03", module: "Service desk", message: "JOB-081 assigned to Kunal.", time: "09:10 AM" }
 ];
 const definitions = [
-  { id: "overview" as const, label: "Overview", meta: "BUSINESS PULSE", icon: LayoutDashboard },
-  { id: "inventory" as const, label: "Inventory", meta: "STOCK CONTROL", icon: Boxes },
-  { id: "crm" as const, label: "CRM", meta: "CUSTOMER PIPELINE", icon: Users },
-  { id: "service" as const, label: "Service desk", meta: "JOB MANAGEMENT", icon: CarFront },
-  { id: "automation" as const, label: "Automation", meta: "WORKFLOW RULES", icon: Workflow }
+  { id: "overview" as const, label: "Overview", meta: "Business pulse", icon: LayoutDashboard },
+  { id: "inventory" as const, label: "Inventory", meta: "Stock control", icon: Boxes },
+  { id: "crm" as const, label: "CRM", meta: "Customer pipeline", icon: Users },
+  { id: "service" as const, label: "Service desk", meta: "Job management", icon: CarFront },
+  { id: "automation" as const, label: "Automation", meta: "Workflow rules", icon: Workflow }
 ];
 const stages: LeadStage[] = ["New", "Qualified", "Proposal", "Won"];
 const jobStatuses: JobStatus[] = ["Received", "Awaiting parts", "In progress", "Ready for collection", "Completed"];
@@ -110,7 +110,7 @@ export function DemoLab() {
 
   const log = (module: string, message: string) => {
     setActivity(rows => [{ id: makeId("ACT"), module, message, time: timeNow() }, ...rows].slice(0, 12));
-    setNotice(message + " · saved in this browser");
+    setNotice(message + ", saved in this browser");
   };
   const reset = () => {
     setStock(initialStock);
@@ -255,9 +255,9 @@ export function DemoLab() {
       <aside className="demo-sidebar">
         <div className="demo-brand">
           <span className="demo-brand-mark">K</span>
-          <div><b>KNOTFRAME</b><small>OPERATIONS SUITE</small></div>
+          <div><b>Knotframe</b><small>Operations suite</small></div>
         </div>
-        <div className="demo-workspace-label">SAMPLE WORKSPACE <span>DEMO</span></div>
+        <div className="demo-workspace-label">Sample workspace</div>
         <nav aria-label="Demo modules">
           {definitions.map(item => {
             const Icon = item.icon;
@@ -266,61 +266,59 @@ export function DemoLab() {
             </button>;
           })}
         </nav>
-        <div className="demo-sidebar-bottom"><span className="demo-status-dot"/>{ready ? "BROWSER STORAGE ACTIVE" : "LOADING WORKSPACE"}<small>FICTIONAL SAMPLE RECORDS</small></div>
+        <div className="demo-sidebar-bottom"><span className="demo-status-dot"/>{ready ? "Saved in this browser" : "Loading workspace"}<small>Fictional sample records</small></div>
       </aside>
 
       <div className="demo-main">
         <header className="demo-topbar">
-          <div><span>WORKSPACE /</span> {current.label.toUpperCase()}</div>
-          <div className="demo-top-actions"><span className="demo-save-state"><i/> {ready ? "SAVED LOCALLY" : "LOADING"}</span><button type="button" onClick={reset}><RotateCcw size={13}/> Reset sample data</button><span className="demo-avatar">KF</span></div>
+          <div>{current.label}</div>
+          <div className="demo-top-actions"><span className="demo-save-state"><i/> {ready ? "Saved locally" : "Loading"}</span><button type="button" onClick={reset}><RotateCcw size={13}/> Reset sample data</button><span className="demo-avatar">KF</span></div>
         </header>
 
         <div className="demo-content">
           <div className="demo-greeting">
             <div>
-              <span className="demo-overline">KNOTFRAME / OPERATIONS PREVIEW</span>
               <h3>{active === "overview" ? "Good work starts with a clear view." : active === "inventory" ? "Inventory overview" : active === "crm" ? "Customer pipeline" : active === "service" ? "Workshop service desk" : "Workflow automation"}</h3>
               <p>{active === "overview" ? "A single place to see what is moving, what is waiting and what needs attention." : active === "inventory" ? "Manage catalogue records, monitor reorder levels and prepare supplier orders." : active === "crm" ? "Capture enquiries, track deal stages and keep the next action visible." : active === "service" ? "Create job cards, assign technicians and move work through the service queue." : "Build simple rules, test the logic and control which workflows are enabled."}</p>
             </div>
-            <span className="demo-date">LOCAL DEMO · INDIA</span>
           </div>
 
           {active === "overview" ? (
             <>
               <div className="demo-metric-row">
-                <Metric label="PRODUCTS" value={String(stock.length).padStart(2, "0")} note={lowStock.length + " below reorder level"}/>
-                <Metric label="OPEN LEADS" value={String(leads.filter(l => l.stage !== "Won").length).padStart(2, "0")} note={money(pipelineValue) + " in pipeline"}/>
-                <Metric label="OPEN JOBS" value={String(openJobs).padStart(2, "0")} note={jobs.length + " job cards in total"}/>
-                <Metric label="RUNNING RULES" value={String(rules.filter(r => r.enabled).length).padStart(2, "0")} note={rules.length + " configured"}/>
+                <Metric label="Products" value={String(stock.length)} note={lowStock.length + " below reorder level"}/>
+                <Metric label="Open leads" value={String(leads.filter(l => l.stage !== "Won").length)} note={money(pipelineValue) + " in pipeline"}/>
+                <Metric label="Open jobs" value={String(openJobs)} note={jobs.length + " job cards in total"}/>
+                <Metric label="Running rules" value={String(rules.filter(r => r.enabled).length)} note={rules.length + " configured"}/>
               </div>
               <div className="demo-desk-layout">
                 <section className="demo-overview-card demo-desk-main">
                   <div className="demo-panel-head">
-                    <div><span>THE DAILY LIST</span><h4>Worth a look today</h4></div>
+                    <div><h4>Worth a look today</h4></div>
                     <span className="demo-desk-count">{lowStock.length + jobs.filter(j => j.status === "Awaiting parts").length} items</span>
                   </div>
                   {lowStock.length === 0 && !jobs.some(j => j.status === "Awaiting parts") ? <p className="demo-all-clear"><CheckCircle2 size={15}/> Everything in this sample workspace is moving.</p> :
                     <div className="demo-desk-list">
                       {lowStock.map(product => <article key={product.id}>
                         <span className="demo-desk-mark stock"><Boxes size={14}/></span>
-                        <div><b>{product.name}</b><small>Only {product.stock} left · reorder point is {product.reorder}</small></div>
+                        <div><b>{product.name}</b><small>Only {product.stock} left, reorder point is {product.reorder}</small></div>
                         <button type="button" onClick={() => createPurchaseOrder(product)}>Prepare order <ArrowUpRight size={12}/></button>
                       </article>)}
                       {jobs.filter(j => j.status === "Awaiting parts").map(job => <article key={job.id}>
                         <span className="demo-desk-mark job"><CarFront size={14}/></span>
-                        <div><b>{job.id} · {job.customer}</b><small>{job.vehicle} · waiting for parts</small></div>
+                        <div><b>{job.id}, {job.customer}</b><small>{job.vehicle}, waiting for parts</small></div>
                         <button type="button" onClick={() => setActive("service")}>Open job <ArrowUpRight size={12}/></button>
                       </article>)}
                     </div>}
-                  <div className="demo-desk-foot">Sample data only · review items before taking action</div>
+                  <div className="demo-desk-foot">Sample data only, review items before taking action</div>
                 </section>
                 <aside className="demo-desk-aside">
                   <section className="demo-overview-card">
-                    <div className="demo-panel-head"><div><span>RECENT CHANGES</span><h4>What’s been happening</h4></div></div>
+                    <div className="demo-panel-head"><div><h4>What’s been happening</h4></div></div>
                     <ActivityFeed items={activity.slice(0, 4)}/>
                   </section>
                   <section className="demo-overview-card demo-shortcuts">
-                    <div className="demo-panel-head"><div><span>JUMP BACK IN</span><h4>Open a workspace</h4></div></div>
+                    <div className="demo-panel-head"><div><h4>Open a workspace</h4></div></div>
                     <button type="button" onClick={() => setActive("inventory")}><Boxes size={15}/> Inventory <ArrowRight size={13}/></button>
                     <button type="button" onClick={() => setActive("crm")}><Users size={15}/> Customer pipeline <ArrowRight size={13}/></button>
                     <button type="button" onClick={() => setActive("service")}><CarFront size={15}/> Service jobs <ArrowRight size={13}/></button>
@@ -334,7 +332,7 @@ export function DemoLab() {
           {active === "inventory" ? (
             <section className="demo-panel">
               <div className="demo-panel-head demo-module-head">
-                <div><span>CATALOGUE / {String(stock.length).padStart(3, "0")} RECORDS</span><h4>Product inventory</h4></div>
+                <div><span>{stock.length} records</span><h4>Product inventory</h4></div>
                 <div className="demo-toolbar">
                   <div className="demo-search"><Search size={14}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search products" aria-label="Search products"/></div>
                   <select value={stockFilter} onChange={e => setStockFilter(e.target.value)} aria-label="Filter inventory"><option>All items</option><option>Low stock</option><option>Healthy stock</option></select>
@@ -354,7 +352,7 @@ export function DemoLab() {
                 <button className="demo-primary-button" type="submit"><CheckCircle2 size={14}/> Save product</button>
               </form> : null}
               <div className="demo-table-wrap">
-                <table className="demo-table"><thead><tr><th>PRODUCT</th><th>SKU / SUPPLIER</th><th>STOCK POSITION</th><th>UNIT PRICE</th><th>STOCK MOVEMENT</th><th>ORDER</th></tr></thead>
+                <table className="demo-table"><thead><tr><th>Product</th><th>SKU and supplier</th><th>In stock</th><th>Unit price</th><th>Adjust</th><th>Order</th></tr></thead>
                   <tbody>{filteredStock.map(p => <tr key={p.id}>
                     <td><b>{p.name}</b><small>{p.category}</small></td><td>{p.id}<small>{p.supplier}</small></td>
                     <td><span className={p.stock <= p.reorder ? "demo-low" : "demo-stock"}>{p.stock} units</span><small>Reorder at {p.reorder}</small></td>
@@ -366,17 +364,17 @@ export function DemoLab() {
                 {filteredStock.length === 0 ? <p className="demo-empty">No sample products match this search.</p> : null}
               </div>
               <div className="demo-order-strip">
-                <div><span>DRAFT PURCHASE ORDERS</span><b>{orders.length.toString().padStart(2, "0")}</b></div>
-                {orders.length ? <div className="demo-order-list">{orders.slice(0, 3).map(order => <span key={order.id}><b>{order.id}</b>{order.item} · {order.quantity} units · {money(order.amount)} <i>{order.status}</i></span>)}</div> : <p>No purchase orders drafted yet. Use “Draft PO” on any product to prepare one.</p>}
+                <div><span>Draft purchase orders</span><b>{orders.length}</b></div>
+                {orders.length ? <div className="demo-order-list">{orders.slice(0, 3).map(order => <span key={order.id}><b>{order.id}</b>{order.item}, {order.quantity} units, {money(order.amount)} <i>{order.status}</i></span>)}</div> : <p>No purchase orders drafted yet. Use “Draft PO” on any product to prepare one.</p>}
               </div>
-              <div className="demo-panel-foot"><span><Package size={13}/> Stock changes and draft orders are saved locally</span><span>NO SUPPLIER ORDERS ARE SENT</span></div>
+              <div className="demo-panel-foot"><span><Package size={13}/> Stock changes and draft orders are saved locally</span><span>No supplier orders are sent</span></div>
             </section>
           ) : null}
 
           {active === "crm" ? (
             <section className="demo-panel">
               <div className="demo-panel-head demo-module-head">
-                <div><span>SALES / {String(leads.length).padStart(3, "0")} RECORDS</span><h4>Enquiry follow-through</h4></div>
+                <div><span>{leads.length} records</span><h4>Enquiry follow-through</h4></div>
                 <div className="demo-toolbar">
                   <div className="demo-search"><Search size={14}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search contacts" aria-label="Search contacts"/></div>
                   <select value={leadFilter} onChange={e => setLeadFilter(e.target.value)} aria-label="Filter leads"><option>All stages</option>{stages.map(stage => <option key={stage}>{stage}</option>)}</select>
@@ -384,7 +382,7 @@ export function DemoLab() {
                   <button className="demo-primary-button" type="button" onClick={() => setComposer(composer === "crm" ? null : "crm")}><Plus size={14}/> Add lead</button>
                 </div>
               </div>
-              <div className="demo-pipeline">{stages.map(stage => <div key={stage}><span>{stage.toUpperCase()}</span><b>{leads.filter(l => l.stage === stage).length.toString().padStart(2, "0")}</b><i style={{ width: Math.max(8, Math.min(100, leads.filter(l => l.stage === stage).length / Math.max(1, leads.length) * 100)) + "%" }}/></div>)}</div>
+              <div className="demo-pipeline">{stages.map(stage => <div key={stage}><span>{stage}</span><b>{leads.filter(l => l.stage === stage).length}</b><i style={{ width: Math.max(8, Math.min(100, leads.filter(l => l.stage === stage).length / Math.max(1, leads.length) * 100)) + "%" }}/></div>)}</div>
               {composer === "crm" ? <form className="demo-create-form" onSubmit={addLead}>
                 <div className="demo-form-title"><b>New customer enquiry</b><button type="button" onClick={() => setComposer(null)} aria-label="Close form"><X size={15}/></button></div>
                 <label>Contact name<input name="name" placeholder="Full name" required/></label>
@@ -398,19 +396,19 @@ export function DemoLab() {
               </form> : null}
               <div className="demo-lead-list">{filteredLeads.map(lead => <article key={lead.id}>
                 <span className="demo-lead-avatar">{lead.name.split(" ").map(part => part[0]).join("")}</span>
-                <div className="demo-lead-main"><b>{lead.name}</b><small>{lead.company} · {lead.email}</small></div>
-                <div className="demo-lead-value"><b>{money(lead.value)}</b><small>{lead.source} · {lead.nextAction}</small></div>
+                <div className="demo-lead-main"><b>{lead.name}</b><small>{lead.company}, {lead.email}</small></div>
+                <div className="demo-lead-value"><b>{money(lead.value)}</b><small>{lead.source}, {lead.nextAction}</small></div>
                 <label className="demo-stage-select"><span className={"demo-stage stage-" + lead.stage.toLowerCase()}>{lead.stage}</span><select aria-label={"Change stage for " + lead.name} value={lead.stage} onChange={e => changeLeadStage(lead.id, e.target.value as LeadStage)}>{stages.map(stage => <option key={stage}>{stage}</option>)}</select></label>
               </article>)}</div>
               {filteredLeads.length === 0 ? <p className="demo-empty">No leads match this search or stage.</p> : null}
-              <div className="demo-panel-foot"><span><Users size={13}/> Customer details and stage changes persist locally</span><span>NO EMAILS OR MESSAGES ARE SENT</span></div>
+              <div className="demo-panel-foot"><span><Users size={13}/> Customer details and stage changes persist locally</span><span>No emails or messages are sent</span></div>
             </section>
           ) : null}
 
           {active === "service" ? (
             <section className="demo-panel">
               <div className="demo-panel-head demo-module-head">
-                <div><span>WORKSHOP / {String(jobs.length).padStart(3, "0")} JOB CARDS</span><h4>Today's service queue</h4></div>
+                <div><span>{jobs.length} job cards</span><h4>Today's service queue</h4></div>
                 <div className="demo-toolbar">
                   <div className="demo-search"><Search size={14}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search jobs" aria-label="Search jobs"/></div>
                   <button className="demo-quiet-button" type="button" onClick={() => exportCsv("service")}><Download size={13}/> Export</button>
@@ -430,19 +428,19 @@ export function DemoLab() {
               </form> : null}
               <div className="demo-job-list">{jobs.filter(j => (j.id + " " + j.vehicle + " " + j.customer + " " + j.service + " " + j.technician).toLowerCase().includes(query.toLowerCase())).map(job => <article key={job.id}>
                 <div className="demo-job-icon"><CarFront size={19}/></div>
-                <div className="demo-job-main"><b>{job.vehicle}</b><small>{job.id} · {job.customer} · {job.technician}</small><span>{job.service} · Estimate {money(job.estimate)}</span></div>
-                <div className="demo-job-due"><small>DUE</small><b>{job.due}</b></div>
+                <div className="demo-job-main"><b>{job.vehicle}</b><small>{job.id}, {job.customer}, {job.technician}</small><span>{job.service}, Estimate {money(job.estimate)}</span></div>
+                <div className="demo-job-due"><small>Due</small><b>{job.due}</b></div>
                 <label className="demo-job-status-select"><span className="demo-job-status">{job.status}</span><select aria-label={"Update status for " + job.id} value={job.status} onChange={e => changeJobStatus(job.id, e.target.value as JobStatus)}>{jobStatuses.map(status => <option key={status}>{status}</option>)}</select></label>
               </article>)}</div>
               {jobs.filter(j => (j.id + " " + j.vehicle + " " + j.customer + " " + j.service + " " + j.technician).toLowerCase().includes(query.toLowerCase())).length === 0 ? <p className="demo-empty">No job cards match this search.</p> : null}
-              <div className="demo-panel-foot"><span><CarFront size={13}/> Job cards and technician assignments are editable</span><span>NO CUSTOMER NOTIFICATIONS ARE SENT</span></div>
+              <div className="demo-panel-foot"><span><CarFront size={13}/> Job cards and technician assignments are editable</span><span>No customer notifications are sent</span></div>
             </section>
           ) : null}
 
           {active === "automation" ? (
             <section className="demo-panel">
               <div className="demo-panel-head demo-module-head">
-                <div><span>WORKFLOW ENGINE / {String(rules.length).padStart(3, "0")} RULES</span><h4>Automations & triggers</h4></div>
+                <div><span>{rules.length} rules</span><h4>Automations & triggers</h4></div>
                 <button className="demo-primary-button" type="button" onClick={() => setComposer(composer === "automation" ? null : "automation")}><Plus size={14}/> New rule</button>
               </div>
               {composer === "automation" ? <form className="demo-create-form" onSubmit={addRule}>
@@ -454,13 +452,13 @@ export function DemoLab() {
               </form> : null}
               <div className="demo-automation-list">{rules.map(rule => <article key={rule.id}>
                 <span className="demo-rule-icon"><Workflow size={17}/></span>
-                <div><b>{rule.name}</b><p><strong>WHEN</strong> {rule.trigger}</p><p><strong>THEN</strong> {rule.action}</p><small>{rule.id} · {rule.enabled ? "ENABLED" : "PAUSED"}</small></div>
+                <div><b>{rule.name}</b><p><strong>When</strong> {rule.trigger}</p><p><strong>Then</strong> {rule.action}</p><small>{rule.id}, {rule.enabled ? "Enabled" : "Paused"}</small></div>
                 <button className="demo-test-button" type="button" onClick={() => testRule(rule)}><Play size={12}/> Test</button>
                 <button type="button" role="switch" aria-checked={rule.enabled} className={rule.enabled ? "demo-switch on" : "demo-switch"} onClick={() => toggleRule(rule)} aria-label={(rule.enabled ? "Pause " : "Enable ") + rule.name}><i/></button>
                 {ruleTest === rule.id ? <span className="demo-test-result"><CheckCircle2 size={12}/> Test passed locally</span> : null}
               </article>)}</div>
-              <div className="demo-automation-log"><span>RECENT TEST / ACTIVITY LOG</span><ActivityFeed items={activity.filter(item => item.module === "Automation").slice(0, 4)}/></div>
-              <div className="demo-panel-foot"><span><Workflow size={13}/> Rule tests simulate the configured action</span><span>NO EMAIL / WHATSAPP / EXTERNAL API IS CALLED</span></div>
+              <div className="demo-automation-log"><span>Recent tests and activity</span><ActivityFeed items={activity.filter(item => item.module === "Automation").slice(0, 4)}/></div>
+              <div className="demo-panel-foot"><span><Workflow size={13}/> Rule tests simulate the configured action</span><span>No email, WhatsApp or external service is called</span></div>
             </section>
           ) : null}
 
@@ -480,5 +478,5 @@ function Metric({ label, value, note }: { label: string; value: string; note: st
 
 function ActivityFeed({ items }: { items: ActivityItem[] }) {
   if (!items.length) return <p className="demo-empty">No activity recorded in this module yet.</p>;
-  return <div className="demo-activity-feed">{items.map(item => <div key={item.id}><span className="demo-activity-icon"><Activity size={13}/></span><span><b>{item.message}</b><small>{item.module} · {item.time}</small></span></div>)}</div>;
+  return <div className="demo-activity-feed">{items.map(item => <div key={item.id}><span className="demo-activity-icon"><Activity size={13}/></span><span><b>{item.message}</b><small>{item.module}, {item.time}</small></span></div>)}</div>;
 }

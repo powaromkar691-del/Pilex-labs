@@ -1,19 +1,21 @@
 # Knotframe Studio
 
-A multi-page website for an independent design and engineering studio.
+A product-led website: seven products, each with its own page, starting price, something to try and an order button.
 
-## Experience
-- Interactive 3D tube entry screen at `/`; its central action enters the main website at `/home`.
-- Cinematic full-bleed hero using the supplied serene-art video.
-- Instrument Serif display typography and Inter interface typography.
-- Frosted-glass navigation, social links and persistent day/night theme.
-- Scroll-reveal sections, detailed service explanations, industry solutions and transparent pricing.
-- Interactive business-system showcase and a template collection with preview modals.
-- Three-step Supabase enquiry form.
+## Structure
+- `/` is the 3D entry screen. It has its own styles (`app/styles/intro.css`) and shares nothing visual with the rest.
+- `/home` is the storefront, `/products` the full range and `/products/<slug>` a page per product.
+- `/templates` (designs), `/work` (demos), `/solutions` (by type of business), `/pricing`, `/about` and `/contact` (order form).
+- `/services` forwards old links to `/products`.
+
+## Changing products and prices
+- `lib/products.ts` holds names, prices, inclusions and sizes. Cards, product pages, the price list, the footer, the order form and the sitemap all read from it.
+- `lib/pricing.ts` holds the price calculator, extras and FAQ. If a starting price changes, update it in both files. The home page also states ₹22,000 and ₹10,000 in `components/HomeStory.tsx`, `/work` states ₹22,000 and the design preview states the website prices.
+- `lib/templates.ts` holds the website designs and `lib/industries.ts` the suggestions per business.
 
 ## Stack
-Next.js 16, React 19, TypeScript, Framer Motion, Three.js, Lucide React and Supabase JS.
+Next.js 16 static export, React 19, TypeScript, Framer Motion, Three.js and Lucide React. The typeface is Anek Latin (Ek Type, SIL Open Font License), self-hosted in `app/fonts`.
 
-Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Verify the Supabase `leads` table and insert policy before relying on enquiry submissions in production.
+Orders are drafted in the browser and sent by the customer on WhatsApp. Nothing is stored on a server.
 
-Template pages are original visual concepts. Product demos use fictional sample data and are not presented as completed client deployments.
+Website designs are original concepts. Demos use fictional sample data and are not client projects.

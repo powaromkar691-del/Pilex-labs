@@ -1,4 +1,6 @@
-import type {Metadata} from "next";
+import type {Metadata,Viewport} from "next";
+import "./styles/light-beam.css";
+import "./styles/intro.css";
 import {StudioEntry} from "@/components/StudioEntry";
 
 export const metadata:Metadata={
@@ -18,4 +20,6 @@ export const metadata:Metadata={
   }
 };
 
-export default function EntryPage(){return <StudioEntry/>;}
+export const viewport:Viewport={themeColor:"#050a14"};
+
+export default function EntryPage(){return <main><StudioEntry/></main>;}
