@@ -88,7 +88,7 @@ export function ContactWizard(){
     }
   };
 
-  return <section className="wizard" aria-label="Order form">
+  return <section className="wizard paper" aria-label="Order form">
     <div className="wizard-side">
       <h2>Three short steps.</h2>
       <p>No lengthy brief required. We reply with the scope and the final price. You decide after that.</p>

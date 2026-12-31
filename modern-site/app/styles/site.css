@@ -47,8 +47,9 @@
   --shadow: 0 30px 80px rgb(38 30 98 / 0.18);
   color-scheme: light;
 }
-/* A sheet flips the page's colours: light on dark pages, deep indigo on light ones. */
-.site .sheet {
+/* A sheet flips the page's colours: light on dark pages, deep indigo on light ones.
+ * Paper is white in both themes, for places where people read closely and type. */
+.site :is(.sheet, .paper) {
   --ground: #f4f1fb;
   --raise: #fff;
   --raise-2: #e6e1f5;
@@ -80,6 +81,8 @@
   --focus: #ffb01f;
   color-scheme: dark;
 }
+
+.site .paper { --line: rgb(23 19 58 / 0.42); background: var(--raise); }
 
 html:has(.site) { background: #000; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 html[data-theme="light"]:has(.site) { background: #f4f2fa; }
