@@ -100,7 +100,7 @@
 .mini-morrow .mini-title { font-weight: 250; font-stretch: 112%; font-size: 8.4cqw; line-height: 1; }
 .mini-morrow .mini-copy { width: 44cqw; margin-left: auto; }
 .mini-morrow .mini-art { inset: 0 auto 0 4.4cqw; width: 41cqw; border-radius: 21cqw 21cqw 0 0; }
-.mini-morrow .mini-art img { object-position: 56% 50%; }
+.mini-morrow .mini-art img { object-position: 50% 40%; }
 .mini-morrow .mini-strip > div { aspect-ratio: 3 / 4; }
 /* Northline: the order floor across the top, the offer underneath. */
 .mini-northline { --m-bg: #0c5a6b; --m-ink: #fff; --m-accent: #ffcb2e; --m-on: #0b3540; --m-alt: #fff; --m-alt-ink: #0b3540; --m-r: 1cqw; }
@@ -140,7 +140,10 @@
 .process li p { margin-top: 10px; color: var(--ink-2); max-width: 22em; }
 
 /* Closing call */
-.closing { padding-block: var(--space); }
+.closing { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(220px, 34vw, 460px) clamp(48px, 6vw, 96px); color: #fff; --ink: #fff; --ink-2: #ece8f5; }
+.closing-photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: #000; }
+.closing-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.closing-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--ground), transparent 22%), linear-gradient(transparent 14%, rgb(0 0 0 / 0.72) 58%, rgb(0 0 0 / 0.9)); }
 .closing-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 110px); align-items: end; }
 .closing h2 { font-size: clamp(2.8rem, 7.2vw, 7.4rem); line-height: 0.92; }
 .closing p { max-width: 30em; margin-bottom: 28px; font-size: 1.1em; color: var(--ink-2); }
@@ -177,12 +180,32 @@
 .picker-photo { display: none; aspect-ratio: 3 / 2; margin: 4px 0 18px; overflow: hidden; border-radius: 14px; }
 @media (max-width: 899px) { .industries-photo { display: none; } .picker-photo { display: block; } }
 
+/* A wall of photos, and wide scenes on the product pages. */
+.photo-wall { display: grid; gap: clamp(10px, 1.2vw, 20px); overflow: hidden; padding-block: 8px; }
+.photo-row { display: flex; gap: clamp(10px, 1.2vw, 20px); width: max-content; }
+.photo-row + .photo-row { margin-left: -14vw; }
+.photo-row img { display: block; width: auto; height: clamp(190px, 25vw, 400px); border-radius: 16px; object-fit: cover; }
+.photo-band { height: clamp(280px, 48vw, 720px); overflow: hidden; background: var(--raise-2); }
+.photo-band img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.meaning-pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px clamp(24px, 3.4vw, 60px); align-items: center; margin: 0 0 clamp(28px, 4vw, 60px); }
+.meaning-pair > div:first-child { aspect-ratio: 1; overflow: hidden; border-radius: 18px; }
+.meaning-pair img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.meaning-pair h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 3.1rem); }
+@media (max-width: 899px) { .meaning-pair { grid-template-columns: 1fr; } .meaning-pair > div:first-child { aspect-ratio: 3 / 2; } }
+
 /* Slow camera moves on the photos. All of it stops for people who ask for less motion. */
 @media (prefers-reduced-motion: no-preference) {
   .mini-art img, .shot-photo img { animation: drift 15s ease-in-out infinite alternate; }
   .industries-photo img { animation: drift 9s ease-out both; }
   @keyframes drift { from { transform: scale(1.01); } to { transform: scale(1.12) translate(-1.6%, 1.2%); } }
+  .photo-row { animation: slide-left 50s ease-in-out infinite alternate; }
+  .photo-row + .photo-row { animation-name: slide-right; }
+  @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-34vw); } }
+  @keyframes slide-right { from { transform: translateX(-34vw); } to { transform: translateX(0); } }
   @supports (animation-timeline: view()) {
+    .photo-row { animation: slide-left linear both; animation-timeline: view(); }
+    .photo-row + .photo-row { animation-name: slide-right; }
+    .photo-band img, .closing-photo img, .meaning-pair img { animation: pull-back linear both; animation-timeline: view(); }
     .solution-photo img { animation: pull-back linear both; animation-timeline: view(); }
     @keyframes pull-back { from { transform: scale(1.3); } to { transform: scale(1); } }
   }

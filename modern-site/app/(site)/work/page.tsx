@@ -52,7 +52,7 @@ export default function Work() {
         <ul className="upcoming">{upcoming.map((u) => <li key={u.name} data-cord={u.cord}><h3>{u.name}</h3><p>{u.text}</p><ShinyText text="In development" className="upcoming-status" color="var(--ink-2)" shineColor="var(--ink)" speed={2.6} delay={1.2} /></li>)}</ul>
       </section>
 
-      <Closing title="Ready to order?" text="Pick a product and send us the order, or show us how your business works today and we’ll suggest one." />
+      <Closing title="Ready to order?" text="Pick a product and send us the order, or show us how your business works today and we’ll suggest one." photo="ink" />
     </>
   );
 }

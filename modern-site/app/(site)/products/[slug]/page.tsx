@@ -5,12 +5,17 @@ import { DemoLab } from "@/components/DemoLab";
 import { DesignPicker } from "@/components/DesignPicker";
 import { Faq } from "@/components/Faq";
 import { FlowDemo } from "@/components/FlowDemo";
+import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductShot } from "@/components/ProductShot";
 import { SystemsDeck } from "@/components/SystemsDeck";
 import { industries } from "@/lib/industries";
+import type { PhotoName } from "@/lib/photos";
 import { addOns } from "@/lib/pricing";
 import { orderLink, product, products } from "@/lib/products";
+
+/** A wide photo of where each product gets used. */
+const scenes: Record<string, PhotoName> = { "operations-suite": "pallet-racks", "one-module-tool": "machinist", "landing-page": "latte", "business-website": "loft-cafe", "online-store": "clothes-rail", "shopify-store": "yellow-chair", automation: "ink" };
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -62,6 +67,8 @@ export default async function ProductPage({ params }: Props) {
           <div className="wrap demo-wrap"><DemoLab /></div>
         </section>
       )}
+
+      <div className="photo-band"><Photo name={scenes[item.slug]} sizes="100vw" alt="" /></div>
 
       <section className="sheet" data-cord={item.cord} aria-labelledby="box-title">
         <div className="wrap split">

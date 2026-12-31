@@ -35,7 +35,7 @@ export default function Solutions() {
         ))}
       </div>
       <section className="sheet"><div className="wrap split"><h2>One source of truth, fewer gaps between people.</h2><p className="lead">The right system should make customer, stock, job and follow-up information easier to find. We define roles, data ownership and permissions before implementation.</p></div></section>
-      <Closing title="Have a different business?" text="Describe how the work happens today. We’ll tell you what a useful first version could look like." action="Describe your workflow" />
+      <Closing title="Have a different business?" text="Describe how the work happens today. We’ll tell you what a useful first version could look like." action="Describe your workflow" photo="towers" />
     </>
   );
 }

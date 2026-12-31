@@ -5,6 +5,7 @@ import { Faq } from "@/components/Faq";
 import { HomeStory } from "@/components/HomeStory";
 import { IndustryPicker } from "@/components/IndustryPicker";
 import { MiniSite } from "@/components/MiniSite";
+import { PhotoWall } from "@/components/PhotoWall";
 import { ProcessCord } from "@/components/ProcessCord";
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/lib/products";
@@ -36,6 +37,8 @@ export default function Home() {
           {templates.map((item) => <Link key={item.id} href={"/templates#" + item.id} className="template-tile"><MiniSite item={item} sizes="(min-width: 900px) 40vw, 84vw" /><span><b>{item.name}</b> {item.kind}</span></Link>)}
         </div>
       </section>
+
+      <PhotoWall />
 
       <section className="section" aria-labelledby="industries-title">
         <IndustryPicker />
