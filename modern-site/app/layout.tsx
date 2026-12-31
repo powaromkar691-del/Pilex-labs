@@ -79,6 +79,7 @@ export const metadata:Metadata={
     title:"Knotframe Studio — Websites, Business Software & Automation",
     description:"Thoughtful digital experiences. Useful business systems."
   },
+  referrer:"strict-origin-when-cross-origin",
   robots:{
     index:true,
     follow:true,

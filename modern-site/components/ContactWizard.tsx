@@ -21,7 +21,8 @@ export function ContactWizard(){
   const update=(field:keyof Enquiry,value:string)=>setData(previous=>({...previous,[field]:value}));
 
   useEffect(()=>{
-    const requested=new URLSearchParams(window.location.search).get("service");
+    // Anyone can write this link, so keep it to one plain line.
+    const requested=new URLSearchParams(window.location.search).get("service")?.replace(/[\s\p{C}]+/gu," ").trim();
     if(requested&&requested.length<=120){
       setData(previous=>({...previous,service:requested}));
     }
@@ -50,7 +51,7 @@ export function ContactWizard(){
       return;
     }
     const phoneDigits=data.phone.replace(/\D/g,"");
-    if(step===0&&(phoneDigits.length<7||phoneDigits.length>15)){
+    if(step===0&&(phoneDigits.length<7||phoneDigits.length>15||/[^\d\s()+.-]/.test(data.phone.trim()))){
       setValidation("Enter a valid phone or WhatsApp number with 7–15 digits.");
       return;
     }

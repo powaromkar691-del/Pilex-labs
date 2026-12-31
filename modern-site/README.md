@@ -16,6 +16,11 @@ A product-led website: seven products, each with its own page, starting price, s
 ## Stack
 Next.js 16 static export, React 19, TypeScript, Framer Motion, Three.js and Lucide React. The typeface is Anek Latin (Ek Type, SIL Open Font License), self-hosted in `app/fonts`.
 
+## Security
+- Pages load scripts, styles and fonts only from this site. The 3D entry effect is an unmodified copy of `threejs-components` 0.0.19 in `public/vendor`.
+- `scripts/csp.mjs` runs after every build and gives each page a Content-Security-Policy. To embed another website or load anything from a new address, add it there first, or the browser will block it.
+- No API keys are needed to build or run the site.
+
 Orders are drafted in the browser and sent by the customer on WhatsApp. Nothing is stored on a server.
 
 Website designs are original concepts. Demos use fictional sample data and are not client projects.

@@ -58,9 +58,9 @@ export function TubesBackground({
       if (!canvas) return;
 
       try {
-        // Load the exact reference build in the browser, not in the Next.js bundle.
-        // @ts-ignore -- this remote module intentionally has no local declaration.
-        const module = await import(/* webpackIgnore: true */ "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js");
+        // An unmodified copy of threejs-components 0.0.19 (ISC), served from our own site.
+        // @ts-ignore -- this module intentionally has no local declaration.
+        const module = await import(/* webpackIgnore: true */ "/vendor/threejs-components-0.0.19-tubes1.min.js");
 
         if (!mounted) return;
 

@@ -59,7 +59,35 @@ const definitions = [
 const stages: LeadStage[] = ["New", "Qualified", "Proposal", "Won"];
 const jobStatuses: JobStatus[] = ["Received", "Awaiting parts", "In progress", "Ready for collection", "Completed"];
 const money = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
-const makeId = (prefix: string) => prefix + "-" + Date.now().toString().slice(-6);
+let lastId = 0;
+/** Unique even when several records are made in the same millisecond. */
+const makeId = (prefix: string) => {
+  lastId = Math.max(Date.now(), lastId + 1);
+  return prefix + "-" + lastId.toString().slice(-6);
+};
+/** Keeps a saved list only if every record still has the fields the demo draws. */
+const readList = <T extends object>(value: unknown, sample: T, allowed: Partial<Record<keyof T, readonly unknown[]>> = {}): T[] | null => {
+  if (!Array.isArray(value)) return null;
+  const keys = Object.keys(sample) as (keyof T)[];
+  const good = value.every(row => row && typeof row === "object" && keys.every(key =>
+    typeof row[key] === typeof sample[key] && (typeof row[key] !== "number" || Number.isFinite(row[key])) && (!allowed[key] || allowed[key].includes(row[key]))
+  ));
+  return good ? value as T[] : null;
+};
+/** Shows the browser's own message on the first field that needs attention. */
+const checkForm = (form: HTMLFormElement, takenSkus: string[] = []) => {
+  for (const field of form.querySelectorAll<HTMLInputElement>("input[required]")) {
+    const value = field.value.trim();
+    const problem = !value ? "Fill in this field." : field.name === "sku" && takenSkus.includes(value.toUpperCase()) ? "This SKU is already in the list. Use a different one." : "";
+    field.setCustomValidity(problem);
+    if (!problem) continue;
+    field.addEventListener("input", () => field.setCustomValidity(""), { once: true });
+    field.reportValidity();
+    return false;
+  }
+  return true;
+};
+const sampleOrder: PurchaseOrder = { id: "", supplier: "", item: "", quantity: 0, amount: 0, status: "", time: "" };
 const timeNow = () => new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 
 export function DemoLab() {
@@ -84,12 +112,12 @@ export function DemoLab() {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw) as Partial<StoredDemo>;
-        if (Array.isArray(saved.stock)) setStock(saved.stock);
-        if (Array.isArray(saved.leads)) setLeads(saved.leads);
-        if (Array.isArray(saved.jobs)) setJobs(saved.jobs);
-        if (Array.isArray(saved.rules)) setRules(saved.rules);
-        if (Array.isArray(saved.orders)) setOrders(saved.orders);
-        if (Array.isArray(saved.activity)) setActivity(saved.activity);
+        setStock(readList(saved?.stock, initialStock[0]) ?? initialStock);
+        setLeads(readList(saved?.leads, initialLeads[0], { stage: stages }) ?? initialLeads);
+        setJobs(readList(saved?.jobs, initialJobs[0], { status: jobStatuses }) ?? initialJobs);
+        setRules(readList(saved?.rules, initialRules[0]) ?? initialRules);
+        setOrders(readList(saved?.orders, sampleOrder) ?? []);
+        setActivity(readList(saved?.activity, initialActivity[0]) ?? initialActivity);
       }
     } catch {
       setNotice("A saved demo state could not be read. The sample workspace has been loaded.");
@@ -110,7 +138,7 @@ export function DemoLab() {
 
   const log = (module: string, message: string) => {
     setActivity(rows => [{ id: makeId("ACT"), module, message, time: timeNow() }, ...rows].slice(0, 12));
-    setNotice(message + ", saved in this browser");
+    setNotice(message + " Saved in this browser.");
   };
   const reset = () => {
     setStock(initialStock);
@@ -167,6 +195,7 @@ export function DemoLab() {
   };
   const addProduct = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!checkForm(event.currentTarget, stock.map(p => p.id))) return;
     const data = new FormData(event.currentTarget);
     const product: Product = {
       id: String(data.get("sku")).trim().toUpperCase() || makeId("PR"),
@@ -183,6 +212,7 @@ export function DemoLab() {
   };
   const addLead = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!checkForm(event.currentTarget)) return;
     const data = new FormData(event.currentTarget);
     const lead: Lead = {
       id: makeId("LD"), name: String(data.get("name")).trim(), company: String(data.get("company")).trim(),
@@ -196,6 +226,7 @@ export function DemoLab() {
   };
   const addJob = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!checkForm(event.currentTarget)) return;
     const data = new FormData(event.currentTarget);
     const job: Job = {
       id: makeId("JOB"), customer: String(data.get("customer")).trim(), vehicle: String(data.get("vehicle")).trim(),
@@ -209,6 +240,7 @@ export function DemoLab() {
   };
   const addRule = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!checkForm(event.currentTarget)) return;
     const data = new FormData(event.currentTarget);
     const rule: Rule = {
       id: makeId("WF"), name: String(data.get("name")).trim(), trigger: String(data.get("trigger")).trim(),
@@ -228,14 +260,15 @@ export function DemoLab() {
     log("Automation", "Test completed for " + rule.name + ". No external action was sent.");
   };
   const exportCsv = (kind: "inventory" | "crm" | "service") => {
-    const quote = (value: string | number) => '"' + String(value).replaceAll('"', '""') + '"';
+    // A leading apostrophe stops spreadsheet apps running a typed value as a formula.
+    const quote = (value: string | number) => '"' + (typeof value === "string" ? value.replace(/^(?=[=+\-@\t\r])/, "'") : String(value)).replaceAll('"', '""') + '"';
     const rows: (string | number)[][] = kind === "inventory"
       ? [["SKU", "Product", "Category", "Stock", "Reorder at", "Unit price", "Supplier"], ...stock.map(p => [p.id, p.name, p.category, p.stock, p.reorder, p.price, p.supplier])]
       : kind === "crm"
         ? [["ID", "Name", "Company", "Email", "Source", "Stage", "Value", "Next action"], ...leads.map(l => [l.id, l.name, l.company, l.email, l.source, l.stage, l.value, l.nextAction])]
         : [["Job ID", "Customer", "Vehicle", "Service", "Technician", "Status", "Due", "Estimate"], ...jobs.map(j => [j.id, j.customer, j.vehicle, j.service, j.technician, j.status, j.due, j.estimate])];
     const csv = rows.map(row => row.map(quote).join(",")).join("\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = "knotframe-" + kind + "-demo.csv";
