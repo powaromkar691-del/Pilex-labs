@@ -392,3 +392,5 @@
   .price-group a { flex-direction: column; align-items: flex-start; gap: 6px; }
   .buy .actions { flex-direction: column; align-items: flex-start; }
 }
+/* Between tablet and desktop, keep the opening text clear of the knot. */
+@media (min-width: 900px) { .hero-inner > p { max-width: min(29em, 43vw); } }
