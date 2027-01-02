@@ -35,7 +35,7 @@ export const groups: { id: Group; name: string; text: string }[] = [
 
 export const products: Product[] = [
   {
-    slug: "landing-page", name: "Landing page", group: "websites", cord: "madder", price: "₹1,499", design: "morrow",
+    slug: "landing-page", name: "Landing page", group: "websites", cord: "madder", price: "₹1,499", design: "ironroot",
     line: "One focused page with one clear way to contact you.",
     summary: "A compact, mobile-ready page that explains what you do and gives visitors one clear way to contact you.",
     fit: "For a focused first presence",
@@ -44,7 +44,7 @@ export const products: Product[] = [
     faq: ["Can I buy the website without domain, hosting or ongoing SEO?", "Are domain registration and renewal included in the package?", "Is hosting included, and can I use my existing hosting?", "What SEO work is included?"],
   },
   {
-    slug: "business-website", name: "Business website", group: "websites", cord: "madder", price: "₹3,999", design: "torque",
+    slug: "business-website", name: "Business website", group: "websites", cord: "madder", price: "₹3,999", design: "stillwater",
     line: "Up to five pages that explain your services and bring in enquiries.",
     summary: "A considered multi-page website for a business that needs to build trust, explain its services and generate enquiries.",
     fit: "For businesses with more to explain",
@@ -53,7 +53,7 @@ export const products: Product[] = [
     faq: ["Can I buy the website without domain, hosting or ongoing SEO?", "Is hosting included, and can I use my existing hosting?", "What SEO work is included?", "Can you guarantee a first-page Google ranking?"],
   },
   {
-    slug: "online-store", name: "Online store", group: "websites", cord: "cotton", price: "₹10,999", design: "formfield",
+    slug: "online-store", name: "Online store", group: "websites", cord: "cotton", price: "₹10,999", design: "tarini",
     line: "A catalogue, a cart and a checkout for up to 25 products to start.",
     summary: "A starter e-commerce website with a manageable product catalogue and an agreed checkout flow.",
     fit: "For a product catalogue and online orders",

@@ -47,15 +47,45 @@
 .deck-level i { display: block; height: 8px; border-radius: 8px; background: var(--cord); transform-origin: left; }
 
 /* Home: templates */
-.template-strip { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 560px); gap: clamp(16px, 1.8vw, 28px); padding: 4px max(var(--gutter), calc((100vw - 1560px) / 2 + var(--gutter))) 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.template-strip:focus-visible { outline-offset: -4px; }
-.template-tile { display: block; scroll-snap-align: start; }
-.template-tile > span { display: block; margin-top: 16px; color: var(--ink-2); }
-.template-tile b { display: block; font-size: 1.3em; font-weight: 640; font-stretch: 112%; color: var(--ink); line-height: 1.2; }
+.stack { position: relative; height: calc(100vh + 60vh * var(--jumps)); margin-block: clamp(40px, 6vw, 90px); }
+.stack-pin { position: sticky; top: 0; display: grid; align-items: center; height: 100vh; height: 100svh; overflow: hidden; }
+.stack-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+.stack-copy h2 { font-size: clamp(2.1rem, 3.7vw, 3.9rem); }
+.stack-lead { margin-top: 18px; max-width: 28em; color: var(--ink-2); }
+.stack-names { display: grid; margin: 26px 0 28px; }
+.stack-names button { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; padding: 7px 0 5px 22px; text-align: left; color: var(--ink-2); transition: color 0.3s; }
+.stack-names button::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 6px; border-radius: 6px; background: var(--rope), var(--madder); transform: scaleY(0); transition: transform 0.45s var(--ease); }
+.stack-names b { font-size: 1.16em; font-weight: 620; font-stretch: 112%; }
+.stack-names [aria-pressed="true"] { color: var(--ink); }
+.stack-names [aria-pressed="true"]::before { transform: scaleY(1); }
+.stack-stage { position: relative; aspect-ratio: 4 / 3; margin-top: 12%; perspective: 1500px; perspective-origin: 50% 20%; clip-path: inset(-60% -5% 0 round 16px); }
+.stack-sheet { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; transform-origin: 50% 100%; box-shadow: 0 -12px 40px rgb(0 0 0 / 0.34); will-change: transform; }
+.stack-sheet a { display: block; }
+[data-theme="light"] .stack-sheet { box-shadow: 0 -6px 22px rgb(23 16 58 / 0.13); }
+/* The front page looks itself over once: down to the next section, then back to the top. */
+@keyframes look-over { 0%, 12% { transform: translateY(0); } 48%, 62% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .stack-sheet.is-front .mini-page { animation: look-over 9s 0.7s cubic-bezier(0.5, 0, 0.3, 1) both; } .stack-sheet.is-front:hover .mini-page { animation-play-state: paused; } }
+.stack-sheet > i { position: absolute; inset: 0; background: #000; pointer-events: none; }
+@media (max-width: 899px) {
+  .stack { height: calc(100vh + 52vh * var(--jumps)); }
+  .stack-inner { grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; }
+  .stack-copy { display: contents; }
+  .stack-stage { order: 1; margin: clamp(64px, 20vw, 130px) 0 0; }
+  .stack-names { order: 2; min-height: 62px; margin: 22px 0 14px; }
+  .stack-names button { grid-area: 1 / 1; visibility: hidden; align-content: start; }
+  .stack-names [aria-pressed="true"] { visibility: visible; }
+  .stack-copy .button { order: 3; justify-self: start; }
+}
+@media (max-width: 899px) and (max-height: 620px) { .stack-lead { display: none; } .stack-stage { width: 74%; } }
+@media (min-width: 900px) and (max-width: 1239px) { .stack-names span { display: none; } }
+@media (min-width: 900px) and (max-height: 800px) { .stack-inner { padding-top: 56px; } .stack-copy h2 { font-size: clamp(1.9rem, 5.4vh, 3.9rem); } .stack-names { margin-block: 14px 16px; } .stack-names button { padding-block: 5px 3px; } .stack-stage { width: 88%; } }
+@media (min-width: 900px) and (max-height: 700px) { .stack-lead { display: none; } .stack-stage { width: 78%; } }
 
 /* Miniature template pages. Sizes are in cqw so one markup serves card and preview. */
 .mini { position: relative; container-type: inline-size; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--m-bg); color: var(--m-ink); }
 .mini-page { position: absolute; inset: 0 0 auto; transition: transform 1.6s cubic-bezier(0.6, 0, 0.2, 1); }
+.mini-real { background: #ddd; }
+.mini-real .mini-page { aspect-ratio: 2 / 3; }
 .mini p, .mini b, .mini i, .mini span { margin: 0; font-style: normal; letter-spacing: normal; color: inherit; }
 .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 3.4cqw 4.4cqw; font-size: 2.1cqw; line-height: 1.2; }
 .mini-nav b { font-size: 2.9cqw; font-weight: 700; }

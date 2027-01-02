@@ -5,11 +5,11 @@ import { TemplateGallery } from "@/components/TemplateGallery";
 
 export const metadata: Metadata = {
   title:"Custom Website Design Concepts for Businesses",
-  description:"Explore original responsive website design concepts for restaurants, garages, retail, salons and B2B businesses. More templates and visual studies are on the way.",
+  description:"Open full example websites for a hotel, jeweller, architect, gym, bakery and pharmacy, and see designs for restaurants, garages, shops, salons and wholesalers.",
   alternates:{canonical:"/templates/"},
   openGraph:{
     title:"Website Design Concepts | Knotframe Studio",
-    description:"Explore original website directions for different kinds of businesses, with more visual studies in development.",
+    description:"Open full example websites for different kinds of business, then order the one you like.",
     url:"/templates/",
     type:"website"
   }
@@ -25,7 +25,7 @@ export default function Templates() {
   return (
     <>
       <PageHero shape="loops" layout="band" title="Choose a design. We’ll make it yours.">
-        <p>Five original designs for different kinds of business. Order any of them as a landing page, a business website or an online store, with your name, content and colours.</p>
+        <p>Designs for different kinds of business. Open the full pages and use them like a visitor would. Order any of them as a landing page, a business website or an online store, with your name, content and colours.</p>
       </PageHero>
       <section className="wrap library" aria-label="Website concepts"><TemplateGallery /></section>
       <section className="sheet" aria-labelledby="template-steps">

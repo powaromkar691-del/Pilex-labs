@@ -4,12 +4,11 @@ import { Closing } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
 import { HomeStory } from "@/components/HomeStory";
 import { IndustryPicker } from "@/components/IndustryPicker";
-import { MiniSite } from "@/components/MiniSite";
+import { DesignStack } from "@/components/DesignStack";
 import { PhotoWall } from "@/components/PhotoWall";
 import { ProcessCord } from "@/components/ProcessCord";
 import { ProductCard } from "@/components/ProductCard";
 import { product, products } from "@/lib/products";
-import { templates } from "@/lib/templates";
 
 const webFrom = product("landing-page").price;
 const websites = products.filter((p) => p.group === "websites");
@@ -37,11 +36,8 @@ export default function Home() {
         </section>
       </HomeStory>
 
-      <section className="section templates-home" aria-labelledby="templates-title">
-        <div className="wrap section-head"><h2 id="templates-title">Every website starts from a design.</h2><p>Five to choose from, each drawn for a different kind of business. Pick one and we’ll make it yours.</p></div>
-        <div className="template-strip" tabIndex={0} role="region" aria-label="Website designs, scrolls sideways">
-          {templates.map((item) => <Link key={item.id} href={"/templates#" + item.id} className="template-tile"><MiniSite item={item} sizes="(min-width: 900px) 40vw, 84vw" /><span><b>{item.name}</b> {item.kind}</span></Link>)}
-        </div>
+      <section className="templates-home" aria-labelledby="templates-title">
+        <DesignStack />
       </section>
 
       <PhotoWall />

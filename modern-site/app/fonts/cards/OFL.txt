@@ -1,0 +1,6 @@
+The fonts in this folder are licensed under the SIL Open Font License, Version 1.1. The full text is in ../OFL.txt.
+
+Copyright 2010 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)
+Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
+Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)

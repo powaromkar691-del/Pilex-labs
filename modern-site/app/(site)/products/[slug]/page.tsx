@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BeamLink } from "@/components/Beam";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { DemoLab } from "@/components/DemoLab";
 import { DesignPicker } from "@/components/DesignPicker";
 import { Faq } from "@/components/Faq";
 import { FlowDemo } from "@/components/FlowDemo";
+import { LiveCard } from "@/components/LiveCard";
 import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductShot } from "@/components/ProductShot";
@@ -13,9 +15,13 @@ import { industries } from "@/lib/industries";
 import type { PhotoName } from "@/lib/photos";
 import { addOns } from "@/lib/pricing";
 import { orderLink, product, products } from "@/lib/products";
+import type { Template } from "@/lib/templates";
 
 /** A wide photo of the work each product helps with. */
 const scenes: Record<string, PhotoName> = { "operations-suite": "pallet-racks", "one-module-tool": "wheel", "landing-page": "page-sketch", "business-website": "page-tablet", "online-store": "shopping-bags", "shopify-store": "yellow-chair", automation: "front-desk", "business-card": "client-meeting" };
+
+/** The design each website product is compared in. */
+const compared: Record<string, Template["id"]> = { "landing-page": "plinth", "business-website": "ironroot", "online-store": "stillwater" };
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -51,13 +57,20 @@ export default async function ProductPage({ params }: Props) {
             {item.slug === "automation" && <a className="link" href="#sizes">See the sizes</a>}
           </div>
         </div>
-        <div className="buy-shot"><div className="roped">{item.slug === "operations-suite" ? <SystemsDeck /> : item.slug === "automation" ? <FlowDemo /> : <div aria-hidden="true"><ProductShot item={item} /></div>}</div></div>
+        <div className="buy-shot">{item.slug === "business-card" ? <LiveCard productName={item.name} /> : <div className="roped">{item.slug === "operations-suite" ? <SystemsDeck /> : item.slug === "automation" ? <FlowDemo /> : <div aria-hidden="true"><ProductShot item={item} /></div>}</div>}</div>
       </section>
+
+      {compared[item.slug] && (
+        <section className="section wrap" aria-labelledby="compare-title">
+          <div className="section-head"><h2 id="compare-title">Same words, different first impression.</h2><p>Drag the handle. Both sides say the same things about the same business. It is an example we made, not a client’s website.</p></div>
+          <BeforeAfter design={compared[item.slug]} />
+        </section>
+      )}
 
       {item.design && (
         <section className="section wrap" id="designs" aria-labelledby="designs-title">
-          <div className="section-head"><h2 id="designs-title">See it in five designs.</h2><p>Each design was drawn for a different kind of business. Pick the closest one and we’ll make it yours.</p></div>
-          <DesignPicker productName={item.name} first="serein" />
+          <div className="section-head"><h2 id="designs-title">Start from a finished design.</h2><p>Each is a full page you can open and use. Pick the closest one and we’ll make it yours.</p></div>
+          <DesignPicker productName={item.name} first={item.design} />
         </section>
       )}
 
