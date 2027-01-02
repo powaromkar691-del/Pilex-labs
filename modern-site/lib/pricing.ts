@@ -14,7 +14,7 @@ export const estimateBases = [
     id: "operations",
     label: "ERP software",
     group: "Software",
-    from: 16999,
+    from: 8000,
     to: 55000,
     service: "ERP software",
   },

@@ -94,7 +94,7 @@ export const products: Product[] = [
     faq: ["What can you automate?", "Are automation platforms and API charges included?", "How do payments and timelines work?"],
   },
   {
-    slug: "operations-suite", name: "ERP software", group: "software", cord: "indigo", price: "₹16,999", upTo: "₹55,000",
+    slug: "operations-suite", name: "ERP software", group: "software", cord: "indigo", price: "₹8,000", upTo: "₹55,000",
     line: "Stock, customers, job cards and automations in one connected workspace.",
     summary: "One workspace for stock, customers, job cards and the rules that connect them. We set up the modules you need around the way your team works.",
     fit: "For shops, garages, distributors and service teams running on spreadsheets, calls and paper",
@@ -109,7 +109,7 @@ export const products: Product[] = [
     separate: "Accounting and payroll are not included. Hosting, database usage, email or SMS providers, backups and ongoing support are listed separately unless the proposal says otherwise.",
     sizes: [
       { name: "Workflow discovery and technical plan", price: "₹1,800 – ₹4,500", detail: "A structured starting point before code: process mapping, user roles, requirements, data fields, edge cases, integrations and a phased delivery plan.", outcome: "A written scope, prioritised feature list and implementation estimate." },
-      { name: "ERP software", price: "₹16,999 – ₹55,000", detail: "Multiple connected modules, staff roles, status pipelines, filters, notifications, exports and management views built around the way your team works.", outcome: "A coordinated internal application rather than disconnected spreadsheets." },
+      { name: "ERP software", price: "₹8,000 – ₹55,000", detail: "Multiple connected modules, staff roles, status pipelines, filters, notifications, exports and management views built around the way your team works.", outcome: "A coordinated internal application rather than disconnected spreadsheets." },
       { name: "Multi-role business platform", price: "₹55,000+", detail: "Larger systems with granular permissions, audit history, data imports, integrations, multiple departments and more involved business rules.", outcome: "Scoped and delivered in milestones with explicit acceptance criteria." },
     ],
     faq: ["How is custom software priced?", "Who owns the domain, code, data and accounts?", "What happens after launch?", "How do payments and timelines work?"],
