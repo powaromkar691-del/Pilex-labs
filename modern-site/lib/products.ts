@@ -115,7 +115,7 @@ export const products: Product[] = [
     faq: ["How is custom software priced?", "Who owns the domain, code, data and accounts?", "What happens after launch?", "How do payments and timelines work?"],
   },
   {
-    slug: "one-module-tool", name: "One-module tool", group: "software", cord: "marigold", price: "₹7,999", upTo: "₹25,000",
+    slug: "one-module-tool", name: "One-module tool", group: "software", cord: "marigold", price: "₹4,999", upTo: "₹25,000",
     line: "One job done properly: a stock list, a booking sheet or a customer register.",
     summary: "The part of the ERP you need most, on its own. One core workflow with sign-in, records, search and a small dashboard.",
     fit: "For one clearly defined operational problem",

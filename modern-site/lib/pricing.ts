@@ -9,7 +9,7 @@ export const estimateBases = [
   { id: "commerce", label: "Online store", group: "Website", from: 10999, to: null, service: "Online store" },
   { id: "shopify", label: "Shopify store", group: "Website", from: 26999, to: null, service: "Shopify store" },
   { id: "card", label: "Business card", group: "Design", from: 299, to: null, service: "Business card" },
-  { id: "tool", label: "One-module tool", group: "Software", from: 7999, to: 25000, service: "One-module tool" },
+  { id: "tool", label: "One-module tool", group: "Software", from: 4999, to: 25000, service: "One-module tool" },
   {
     id: "operations",
     label: "ERP software",
