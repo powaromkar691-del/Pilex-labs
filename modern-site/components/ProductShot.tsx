@@ -1,7 +1,9 @@
 import { Bell, Boxes, CarFront, Globe, Users, Workflow } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { MiniSite } from "@/components/MiniSite";
 import { Photo } from "@/components/Photo";
 import type { Product } from "@/lib/products";
+import { PHONE } from "@/lib/site";
 import { templates } from "@/lib/templates";
 
 const stock = [["Brake pad set", "6", 0.5, true], ["Air filter", "4", 0.36, true], ["Engine oil 5W-30", "24", 1, false], ["Ceramic coating kit", "18", 0.8, false]] as const;
@@ -31,6 +33,14 @@ function Picture({ slug }: { slug: string }) {
         <div className="shot-photo"><Photo name="oil-change" sizes="(min-width: 900px) 50vw, 94vw" alt="" /></div>
         <div className="shot-bar"><b>Job cards</b><span>New job</span></div>
         <ul>{jobs.map(([name, status]) => <li key={name}><CarFront /><b>{name}</b><span>{status}</span></li>)}</ul>
+      </div>
+    );
+  }
+  if (slug === "business-card") {
+    return (
+      <div className="shot-in shot-card">
+        <div className="card-back"><BrandMark /></div>
+        <div className="card-front"><span><BrandMark /><b>Knotframe</b></span><p>Websites, automation and ERP</p><p>{PHONE}</p></div>
       </div>
     );
   }

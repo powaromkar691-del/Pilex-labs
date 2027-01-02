@@ -9,7 +9,7 @@ import { groups, productsIn } from "@/lib/products";
 
 export const metadata: Metadata = {
   title:"Website, Software & Automation Pricing",
-  description:"Transparent starting prices for website design and development, Shopify store builds, custom business software, CRM and inventory systems, and workflow automation in India. Domain, hosting and ongoing SEO are optional.",
+  description:"Transparent starting prices for website design and development, Shopify store builds, business card design, workflow automation, ERP and custom business software in India. Domain, hosting and ongoing SEO are optional.",
   alternates:{canonical:"/pricing/"},
   openGraph:{
     title:"Website, Software & Automation Pricing | Knotframe Studio",

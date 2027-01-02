@@ -7,7 +7,7 @@ export function SiteFooter() {
   return (
     <footer className="footer">
       <div className="wrap footer-top">
-        <p className="footer-about">Websites, business software and automation, made and sold by an independent studio. We work across India in English, Hindi and Marathi.</p>
+        <p className="footer-about">Websites, business cards, automation and ERP software, made and sold by an independent studio. We work across India in English, Hindi and Marathi.</p>
         <nav aria-label="Products">
           {products.map((p) => <Link key={p.slug} href={"/products/" + p.slug}>{p.name}</Link>)}
         </nav>

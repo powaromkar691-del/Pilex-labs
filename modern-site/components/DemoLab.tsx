@@ -288,7 +288,7 @@ export function DemoLab() {
       <aside className="demo-sidebar">
         <div className="demo-brand">
           <span className="demo-brand-mark">K</span>
-          <div><b>Knotframe</b><small>Operations suite</small></div>
+          <div><b>Knotframe</b><small>ERP software</small></div>
         </div>
         <div className="demo-workspace-label">Sample workspace</div>
         <nav aria-label="Demo modules">

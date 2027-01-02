@@ -27,7 +27,7 @@ export default function About() {
   return (
     <>
       <PageHero shape="knot" title="Design with intent. Engineering with purpose.">
-        <p>Knotframe Studio is an independent design and engineering practice based in Kolhapur, Maharashtra. We make seven products: websites, business software and automation, each set up around the business that uses it.</p>
+        <p>Knotframe Studio is an independent design and engineering practice based in Kolhapur, Maharashtra. We make eight products: websites, business cards, automation and ERP software, each set up around the business that uses it.</p>
       </PageHero>
       <section className="section wrap meaning" aria-label="What the name means">
         <BrandMark className="meaning-mark" />

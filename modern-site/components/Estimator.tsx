@@ -6,7 +6,7 @@ import { animate, useReducedMotion } from "framer-motion";
 import { estimateBases, estimateExtras } from "@/lib/pricing";
 
 const rupees = (value: number) => "₹" + Math.round(value).toLocaleString("en-IN");
-const groups = ["Website", "Software", "Automation"] as const;
+const groups = ["Website", "Design", "Automation", "Software"] as const;
 
 /** Adds up the published starting prices. It never invents a number. */
 export function Estimator() {

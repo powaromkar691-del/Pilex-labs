@@ -8,15 +8,19 @@ import { MiniSite } from "@/components/MiniSite";
 import { PhotoWall } from "@/components/PhotoWall";
 import { ProcessCord } from "@/components/ProcessCord";
 import { ProductCard } from "@/components/ProductCard";
-import { products } from "@/lib/products";
+import { product, products } from "@/lib/products";
 import { templates } from "@/lib/templates";
 
+const webFrom = product("landing-page").price;
+const websites = products.filter((p) => p.group === "websites");
+const rest = products.filter((p) => p.group !== "websites");
+
 export const metadata: Metadata = {
-  title: "Business Websites, Operations Software & Automation",
-  description: "Websites from ₹1,999, stock, CRM and job-card software from ₹10,000 and workflow automation from ₹3,000. See each Knotframe product working, then order it on WhatsApp. Kolhapur, serving all of India.",
+  title: `Websites from ${webFrom}, Business Cards, Automation & ERP`,
+  description: `Websites from ${webFrom}, business card design from ${product("business-card").price}, automation from ${product("automation").price} and ERP software from ${product("operations-suite").price}. Order on WhatsApp. Kolhapur, serving all of India.`,
   alternates: { canonical: "/home/" },
-  openGraph: { title: "Websites, Software & Automation You Can Order | Knotframe Studio", description: "Seven products for growing businesses, each with a starting price and something to try first.", url: "/home/", type: "website" },
-  twitter: { card: "summary", title: "Websites, Software & Automation | Knotframe Studio", description: "Seven products for growing businesses, each with a starting price." },
+  openGraph: { title: "Websites, Software & Automation You Can Order | Knotframe Studio", description: "Eight products for growing businesses, each with a starting price.", url: "/home/", type: "website" },
+  twitter: { card: "summary", title: "Websites, Software & Automation | Knotframe Studio", description: "Eight products for growing businesses, each with a starting price." },
 };
 
 export default function Home() {
@@ -25,8 +29,10 @@ export default function Home() {
       <HomeStory>
         <section className="sheet shop" id="products" aria-labelledby="shop-title">
           <div className="wrap">
-            <div className="section-head"><h2 id="shop-title">What we sell.</h2><p>Seven products, each with a one-time starting price. Hosting, domains and other companies’ charges are separate, and we list them before you order.</p></div>
-            <div className="shelf">{products.map((item, i) => <ProductCard key={item.slug} item={item} wide={i === 0 || i === products.length - 1} />)}</div>
+            <div className="section-head"><h2 id="shop-title">Websites from {webFrom}.</h2><p>Four kinds, each with a one-time starting price. Hosting, domains and other companies’ charges are separate, and we list them before you order.</p></div>
+            <div className="shelf">{websites.map((item) => <ProductCard key={item.slug} item={item} />)}</div>
+            <div className="section-head shop-more"><h2>And what keeps the business running.</h2><p>Business cards, automation and ERP. Order one on its own or add it to your website.</p></div>
+            <div className="shelf">{rest.map((item) => <ProductCard key={item.slug} item={item} />)}</div>
           </div>
         </section>
       </HomeStory>

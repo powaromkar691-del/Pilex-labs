@@ -15,7 +15,7 @@ import { addOns } from "@/lib/pricing";
 import { orderLink, product, products } from "@/lib/products";
 
 /** A wide photo of the work each product helps with. */
-const scenes: Record<string, PhotoName> = { "operations-suite": "pallet-racks", "one-module-tool": "wheel", "landing-page": "page-sketch", "business-website": "page-tablet", "online-store": "shopping-bags", "shopify-store": "yellow-chair", automation: "front-desk" };
+const scenes: Record<string, PhotoName> = { "operations-suite": "pallet-racks", "one-module-tool": "wheel", "landing-page": "page-sketch", "business-website": "page-tablet", "online-store": "shopping-bags", "shopify-store": "yellow-chair", automation: "front-desk", "business-card": "client-meeting" };
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: Props) {
       <section className="section wrap faq" aria-labelledby="faq-title"><h2 id="faq-title">Before you order.</h2><Faq only={item.faq} /></section>
 
       <section className="section wrap" aria-labelledby="others-title">
-        <div className="section-head"><h2 id="others-title">More products.</h2><p><Link className="link" href="/products">See all seven products</Link></p></div>
+        <div className="section-head"><h2 id="others-title">More products.</h2><p><Link className="link" href="/products">See all products</Link></p></div>
         <div className="shelf">{others.map((o) => <ProductCard key={o.slug} item={o} />)}</div>
       </section>
 

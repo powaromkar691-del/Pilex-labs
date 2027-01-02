@@ -1,6 +1,6 @@
 # Knotframe Studio
 
-A product-led website: seven products, each with its own page, starting price, something to try and an order button.
+A product-led website: eight products, each with its own page, starting price and an order button.
 
 ## Structure
 - `/` is the 3D entry screen. It has its own styles (`app/styles/intro.css`) and shares nothing visual with the rest.
@@ -10,7 +10,7 @@ A product-led website: seven products, each with its own page, starting price, s
 
 ## Changing products and prices
 - `lib/products.ts` holds names, prices, inclusions and sizes. Cards, product pages, the price list, the footer, the order form and the sitemap all read from it.
-- `lib/pricing.ts` holds the price calculator, extras and FAQ. If a starting price changes, update it in both files. The home page also states ₹22,000 and ₹10,000 in `components/HomeStory.tsx`, `/work` states ₹22,000 and the design preview states the website prices.
+- `lib/pricing.ts` holds the price calculator, extras and FAQ. If a starting price changes, update it in both files.
 - `lib/templates.ts` holds the website designs and `lib/industries.ts` the suggestions per business.
 
 ## Stack

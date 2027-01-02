@@ -4,20 +4,21 @@ export type Cord = "madder" | "cotton" | "indigo" | "marigold" | "peacock";
 
 /** What the estimator adds up. `to` is null where the price is open-ended. */
 export const estimateBases = [
-  { id: "launch", label: "Landing page", group: "Website", from: 1999, to: null, service: "Landing page" },
-  { id: "business", label: "Business website", group: "Website", from: 4999, to: null, service: "Business website" },
-  { id: "commerce", label: "Online store", group: "Website", from: 14999, to: null, service: "Online store" },
-  { id: "shopify", label: "Shopify store", group: "Website", from: 34999, to: null, service: "Shopify store" },
-  { id: "tool", label: "One-module tool", group: "Software", from: 10000, to: 25000, service: "One-module tool" },
+  { id: "launch", label: "Landing page", group: "Website", from: 1499, to: null, service: "Landing page" },
+  { id: "business", label: "Business website", group: "Website", from: 3999, to: null, service: "Business website" },
+  { id: "commerce", label: "Online store", group: "Website", from: 10999, to: null, service: "Online store" },
+  { id: "shopify", label: "Shopify store", group: "Website", from: 26999, to: null, service: "Shopify store" },
+  { id: "card", label: "Business card", group: "Design", from: 299, to: null, service: "Business card" },
+  { id: "tool", label: "One-module tool", group: "Software", from: 7999, to: 25000, service: "One-module tool" },
   {
     id: "operations",
-    label: "Operations Suite",
+    label: "ERP software",
     group: "Software",
-    from: 22000,
+    from: 16999,
     to: 55000,
-    service: "Operations Suite",
+    service: "ERP software",
   },
-  { id: "automation", label: "Simple automation", group: "Automation", from: 3000, to: 8000, service: "Automation, simple task" },
+  { id: "automation", label: "Simple automation", group: "Automation", from: 2499, to: 8000, service: "Automation, simple task" },
   { id: "process", label: "Multi-step automation", group: "Automation", from: 8000, to: 20000, service: "Automation, multi-step workflow" },
 ] as const;
 
@@ -104,6 +105,10 @@ export const faqs = [
   {
     q: "What happens after launch?",
     a: "You receive the agreed handover and can run the project yourself. Ongoing maintenance, monitoring, content work, feature changes and automation support are optional unless specifically included in the proposal. Any recurring support is listed separately.",
+  },
+  {
+    q: "Do you print the business cards?",
+    a: "No. The price covers the design. You get a print-ready PDF, then choose the printing shop, the paper and how many to print, and pay them directly.",
   },
   {
     q: "How do payments and timelines work?",

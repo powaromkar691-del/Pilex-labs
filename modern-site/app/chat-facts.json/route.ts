@@ -24,7 +24,7 @@ export function GET() {
     "# Types of business and where most would start",
     ...industries.map((i) => `${i.name}: ${i.need} Start with: ${i.start.join(", ")}.`),
     `# Website designs to start from\n${templates.map((t) => t.name).join(", ")}. Colours, content and sections are changed to fit the business.`,
-    "# Demos\nThe Operations Suite can be tried as a working demo, and two complete demo websites can be opened, on the Demos page. They are the studio's own demos, not client projects.",
+    "# Demos\nThe ERP software can be tried as a working demo, and two complete demo websites can be opened, on the Demos page. They are the studio's own demos, not client projects.",
     "# Questions and answers",
     ...faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`),
     `# Ordering and contact\nThe order form asks three short questions and turns them into a WhatsApp message that the customer checks and sends. The studio replies with the scope and final price, and the customer decides after that. Nothing is charged on the website. WhatsApp: ${PHONE}. The studio is independent and works with businesses across India in English, Hindi and Marathi.`,

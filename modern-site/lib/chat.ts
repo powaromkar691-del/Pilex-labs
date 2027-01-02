@@ -69,8 +69,8 @@ function has(q: string, list: string) {
 }
 const count = (q: string, list: string) => same(list).split(",").filter((word) => (word.endsWith("*") ? q.includes(" " + word.slice(0, -1)) : q.includes(` ${word} `))).length;
 
-const HINDI = "है,हैं,हूं,हो,कितना,कितने,कितनी,कीमत,क्या,मुझे,मेरा,मेरी,मेरे,आप,चाहिए,कैसे,में,के,की,को,नहीं,बताओ,बताइए,बताएं,होगा,मिलेगा,और,कौनसा,कौन,सस्ता,दुकान,करना,कहां,कब,करते,सकते,बनवाना,hai,hain,kya,kitna,kitne,kitni,mujhe,mera,meri,mere,aap,chahiye,kaise,batao,bataiye,hoga,milega,konsa,kaunsa,aur,mein,sakte,karna,karni,kab,kahan,banwana,sasta,dukaan,dukan,chahta,karte,rupaye";
-const MARATHI = "आहे,आहेत,किती,किंमत,किमत*,काय,मला,माझ*,तुम्ह*,पाहिजे,हवं,हवे,हवी,हवा,कसं,कसे,कशी,कसा,मध्ये,साठी,नाही,सांगा,होईल,मिळ*,आणि,कोणत*,स्वस्त,कुठे,कधी,करता,बनव*,करायच*,चालेल,दाखव*,माहिती,ahe,aahe,aahet,ahet,kiti,kay,mala,maz*,majh*,tumhi,tumch*,pahije,pahijet,havi,hava,kasa,kashi,kase,sathi,madhe,sanga,hoil,milel,ani,aani,konta,konti,konte,swasta,kuthe,kadhi,karta,banav*,karaych*,chalel,dakhva";
+const HINDI = "है,हैं,हूं,हो,कितना,कितने,कितनी,कीमत,क्या,मुझे,मेरा,मेरी,मेरे,आप,चाहिए,कैसे,में,के,की,को,नहीं,बताओ,बताइए,बताएं,होगा,मिलेगा,और,कौनसा,कौन,सस्ता,दुकान,करना,कहां,कब,करते,सकते,बनवाना,hai,hain,kya,kitna,kitne,kitni,mujhe,mera,meri,mere,aap,chahiye,kaise,batao,bataiye,hoga,milega,konsa,kaunsa,aur,mein,sakte,karna,karni,kab,kahan,banwana,sasta,dukaan,dukan,chahta,karte,rupaye,sabse,sasti,karke,doge,chahte";
+const MARATHI = "आहे,आहेत,किती,किंमत,किमत*,काय,मला,माझ*,तुम्ह*,पाहिजे,हवं,हवे,हवी,हवा,कसं,कसे,कशी,कसा,मध्ये,साठी,नाही,सांगा,होईल,मिळ*,आणि,कोणत*,स्वस्त,कुठे,कधी,करता,बनव*,करायच*,चालेल,दाखव*,माहिती,ahe,aahe,aahet,ahet,kiti,kay,mala,maz*,majh*,tumhi,tumch*,pahije,pahijet,havi,hava,kasa,kashi,kase,sathi,madhe,sanga,hoil,milel,ani,aani,konta,konti,konte,swasta,kuthe,kadhi,karta,banav*,karaych*,chalel,dakhva,chapun,chhapun,denar,deta,sagalyat";
 const ENGLISH = "the,what,whats,how,do,does,you,your,i,my,for,can,is,are,which,much,it,and,have,need,want,with,please,tell";
 
 /** The language of a message, or undefined when it is too short to say. */
@@ -79,6 +79,8 @@ export function languageOf(typed: string): Lang | undefined {
   const mr = count(q, MARATHI) + (/ळ| \S+(?:ची|चे|चा|च्या|साठी|मध्ये|वर|ला) /.test(q) ? 1 : 0);
   const hi = count(q, HINDI);
   if (mr || hi) return mr > hi ? "mr" : hi > mr ? "hi" : /[ऀ-ॿ]/.test(q) ? undefined : "hi";
+  if (/ (?:बिजने?स|विजिट|व्यवसाय )/.test(q)) return "hi";
+  if (/ (?:बिझि?ने?स|व्हि|विझि)/.test(q)) return "mr";
   if (count(q, ENGLISH)) return "en";
   return undefined;
 }
@@ -89,7 +91,8 @@ const productWords: Record<string, string> = {
   "landing-page": "landing page,landing,one page,single page,one page website,ek page,लैंडिंग*,लँडिंग*,एक पेज",
   "business-website": "business website,company website,five page*,5 page*,multi page,बिजनेस वेबसाइट*,बिझनेस वेबसाइट*,कंपनी की वेबसाइट",
   "one-module-tool": "one module,one module tool,single module,stock app,stock list,booking sheet,booking system,booking app,booking software,customer register,job card app,वन मॉड्यूल,एक मॉड्यूल,बुकिंग सिस्टम*,बुकिंग सॉफ्टवेयर,बुकिंग सॉफ्टवेअर",
-  "operations-suite": "operations suite,operation suite,suite,erp,crm,inventory*,stock management,stock software,manage stock,management software,job card*,billing software,ऑपरेशन*,सुइट,सूट,इन्वेंटरी*,स्टॉक मैनेजमेंट,स्टॉक मॅनेजमेंट,स्टॉक सॉफ्टवेयर,स्टॉक सॉफ्टवेअर,जॉब कार्ड*,बिलिंग*",
+  "operations-suite": "operations suite,operation suite,suite,erp,crm,inventory*,stock management,stock software,manage stock,management software,job card*,billing software,ईआरपी*,ऑपरेशन*,सुइट,सूट,इन्वेंटरी*,स्टॉक मैनेजमेंट,स्टॉक मॅनेजमेंट,स्टॉक सॉफ्टवेयर,स्टॉक सॉफ्टवेअर,जॉब कार्ड*,बिलिंग*",
+  "business-card": "business card*,businesscard*,busines card*,bussiness card*,bussines card*,buisness card*,buisnes card*,bisness card*,bizness card*,bijnes card*,bijness card*,visiting card*,visitingcard*,visting card*,vising card*,visitng card*,viziting card*,visiting crad*,name card*,v card,vcard,बिजनेस कार्ड*,बिजनस कार्ड*,बिजिनेस कार्ड*,बिझनेस कार्ड*,बिझनस कार्ड*,बिझिनेस कार्ड*,विजिटिंग कार्ड*,विजिटींग कार्ड*,विझिटिंग कार्ड*,व्हिजिटिंग कार्ड*,व्हिजिटींग कार्ड*,व्हिझिटिंग कार्ड*",
   automation: "automation*,automate*,automatic*,workflow*,auto reply,reminder*,ऑटोमेशन*,ऑटोमेट*,ऑटोमैटिक*,ऑटोमॅटिक*",
 };
 const businessWords: Record<string, string> = {
@@ -123,17 +126,24 @@ const topicWords: [Topic, string][] = [
   ["after", "maintenance,maintain*,after launch,support,website care,update my,updates,मेंटेनेंस,मेंटेनन्स,देखभाल*,सपोर्ट*,बाद में,नंतर"],
   ["time", "how long,timeline*,how many days,delivery time,deadline,when will,how soon,how much time,kitne din,kitna time,kitna samay,kab tak,kiti divas,kiti vel,kadhi,कितने दिन,कितना समय,कितना टाइम,कब तक,कब,किती दिवस,किती वेळ,कधी*"],
   ["discount", "discount*,offer price,negotiat*,best price,last price,kam karo,kami kara,छूट,डिस्काउंट*,सवलत*,कम करो,कमी करा"],
-  ["payment", "payment*,pay,advance,installment*,instalment*,emi,upi,milestone*,पेमेंट*,एडवांस,ॲडव्हान्स,अॅडव्हान्स,किस्त*,हप्त*"],
+  ["payment", "payment*,pay,debit card*,credit card*,डेबिट कार्ड*,क्रेडिट कार्ड*,advance,installment*,instalment*,emi,upi,milestone*,पेमेंट*,एडवांस,ॲडव्हान्स,अॅडव्हान्स,किस्त*,हप्त*"],
   ["app", "mobile app,android,ios,iphone app,play store,app store,मोबाइल ऐप,मोबाईल ॲप,मोबाइल ॲप,मोबाईल अॅप,एंड्रॉयड,अँड्रॉइड"],
   ["bot", "sutradhar,sutradhara,your name,tumcha nav,aapka naam,सूत्रधार*,आपका नाम,तुमचं नाव,तुझं नाव,are you a bot,are you ai,are you human,are you real,robot,who are you,kaun ho,kon ahes,तुम कौन,आप कौन,तुम्ही कोण,तू कोण,रोबोट"],
   ["chatbot", "chatbot,chat bot,चैटबॉट,चॅटबॉट"],
-  ["notListed", "logo*,branding,visiting card*,business card*,brochure*,poster*,social media,digital marketing,ads,लोगो*,विजिटिंग कार्ड,व्हिजिटिंग कार्ड"],
+  ["notListed", "wedding card*,id card*,greeting card*,invitation card*,menu card*,शादी का कार्ड*,लग्नाच* कार्ड,logo*,branding,brochure*,poster*,social media,digital marketing,ads,लोगो*"],
   ["design", "design,designs,template*,theme,themes,sample website*,डिजाइन*,डिझाइन*,डिझाईन*,टेम्पलेट*"],
   ["demo", "demo,demos,portfolio,example,examples,previous work,past work,try it,trial,डेमो*,नमूना,नमुना,पहले का काम,आधीच काम"],
   ["location", "where are you,location,address,which city,office,kidhar,kahan ho,kuthe,पता,पत्ता,कहां,कुठे,ऑफिस*"],
   ["softwarePrice", "how is software priced,how is custom software priced,software estimate"],
   ["custom", "custom,something else,web application*,web app,dashboard*,portal,database,admin panel,डैशबोर्ड,डॅशबोर्ड,कस्टम"],
 ];
+
+/** Another kind of card, or paying by card: never our business card. */
+const OTHER_CARD = / (?:job|debit|credit|atm|id|identity|sim|menu|pan|aadhaa?r|gift|loyalty|membership|wedding|marriage|shaadi|shadi|greeting|invitation|rate|report|जॉब|डेबिट|क्रेडिट|एटीएम|आधार|पैन|पॅन|मेनू|शादी का|लग्नाच\S*) (?:cards?|कार्ड\S*) | card (?:payment|machine|swipe) /;
+const BARE_CARD = / (?:cards?|कार्ड\S*) /;
+const PRINT = "print,prints,printed,printing,chapwana,chapwani,chapai,chhapai,chapun,chhapun,छाप*,छपवा*,छपाई*,प्रिंट,प्रिंटिंग*,प्रिंट करके,deliver,delivery,courier,डिलीवरी,डिलिव्हरी";
+const CARD_DETAIL = "qr*,क्यूआर*,pdf,file,files,फाइल*,revision*,changes,both sides,front and back,receive,design*,डिजाइन*,डिझाइन*,डिझाईन*,sample*";
+const CHEAPEST = "cheapest,lowest price,sabse sast*,sagalyat swast*,sarvat swast*,सबसे सस्त*,सबसे कम कीमत*,सगळ्यात स्वस्त*,सर्वात स्वस्त*";
 
 const YES = "yes,yeah,yep,ok,okay,sure,please,haan,han,ha,haa,ji,ho,hoy,chalel,theek hai,thik hai,thik ahe,हां,हाँ,हा,जी,हो,होय,ठीक,ठीक है,ठीक आहे,चालेल,नक्की,ज़रूर,बताओ,बताइए,सांगा";
 const NO = "no,nope,not now,nahi,nahin,nako,नहीं,नही,नाही,नको";
@@ -163,7 +173,7 @@ function budgetIn(typed: string, q: string): number | undefined {
 /* ---- Answering ---- */
 
 /** Products that do the same kind of job, cheapest first. */
-const ladders = [["landing-page", "business-website"], ["online-store", "shopify-store"], ["one-module-tool", "operations-suite"], ["automation"]];
+const ladders = [["landing-page", "business-website"], ["online-store", "shopify-store"], ["one-module-tool", "operations-suite"], ["automation"], ["business-card"]];
 const forGoal: Record<Goal, string[]> = { online: ["business-website", "landing-page"], sell: ["online-store", "shopify-store"], manage: ["operations-suite", "one-module-tool"], automate: ["automation"] };
 const care = /₹999.*?(?= a month)/.exec(custom.find(([name]) => name === "Monthly website care")![1])![0];
 
@@ -247,6 +257,7 @@ export function run(intent: Intent, before: Memory, typed = ""): Turn {
       return done({ text: [w.notIncluded(local(about.slug).separate), ...(about.sizes ? [w.sizes] : [])], list: about.sizes?.map((s) => `${s.name}: ${s.price}`), chips: chips("price", "included", "order") });
     }
     case "cheaper": {
+      if (!about && memory.listed?.length) return run({ is: "price" }, { ...memory, about: [...memory.listed].sort((a, b) => amount(product(a).price) - amount(product(b).price))[0] });
       if (!about) return run({ is: "prices" }, before);
       if (step === 0) return done({ text: [w.cheapest(about.name)], products: [about.slug], chips: chips("prices", "order", "person") });
       const slug = ladder![step - 1];
@@ -356,6 +367,7 @@ export function answer(typed: string, before: Memory): Turn {
   const chosen = (Object.keys(w.goals) as Goal[]).find((id) => clean(w.goals[id]) === q);
   if (chosen) return run({ is: "goal", id: chosen }, memory);
   const named = Object.keys(productWords).filter((slug) => has(q, productWords[slug]));
+  if (!named.length && (BARE_CARD.test(q) || has(q, "printing,छपाई*")) && !OTHER_CARD.test(q)) named.push("business-card");
   const nth = short <= 6 && memory.listed ? ordinals.findIndex((list) => has(q, list)) : -1;
   if (!named.length && nth >= 0 && memory.listed![nth]) named.push(memory.listed![nth]);
   const business = industries.find((i) => q.includes(clean(i.name)))?.id ?? Object.keys(w.businesses).find((id) => q.includes(clean(w.businesses[id].name))) ?? Object.keys(businessWords).find((id) => has(q, businessWords[id]));
@@ -363,6 +375,25 @@ export function answer(typed: string, before: Memory): Turn {
   const budget = budgetIn(typed, q);
   if (business) memory.business = business;
   if (budget) memory.budget = budget;
+
+  const website = goal === "online" || named.some((slug) => productsIn("websites").some((p) => p.slug === slug));
+  const card = named.includes("business-card") || (!named.length && !goal && !business && memory.about === "business-card");
+  if (card && !has(q, COMPARE) && !(OTHER_CARD.test(q))) {
+    const both = named.length > 1 ? named : website ? ["business-card", "business-website", "landing-page"] : undefined;
+    const reply = (text: string[]): Turn => ({
+      reply: { lang: memory.lang, text, products: both ?? ["business-card"], chips: (["included", "order"] as const).map((is) => ({ label: w.chips[is], does: { is } })) },
+      memory: { ...memory, about: "business-card", listed: both ?? memory.listed, offered: { is: "included" } },
+    });
+    if (has(q, PRINT)) return reply([w.cardPrint]);
+    if (has(q, "logo*,लोगो*")) return reply([w.products["business-card"].summary, w.products["business-card"].separate]);
+    if (both) return reply([w.cardAnd]);
+    if (has(q, CARD_DETAIL) && !has(q, COST)) return run({ is: "included" }, { ...memory, about: "business-card" });
+    if (topics[0] === "design") topics.shift();
+  }
+  if (has(q, CHEAPEST) && !named.length) {
+    const list = [...(goal === "online" ? productsIn("websites") : goal === "manage" ? productsIn("software") : products)].sort((a, b) => amount(a.price) - amount(b.price));
+    return run({ is: "price" }, { ...memory, about: list[0].slug });
+  }
 
   const timed = topics.includes("time");
   const priced = !timed && has(q, COST) && !(topics.length > 0 && !named.length);
@@ -402,13 +433,14 @@ export function answer(typed: string, before: Memory): Turn {
   if (has(q, PERSON)) return run({ is: "person" }, memory);
 
   // "something cheaper", "a bigger one", "tell me more" are about the last product.
-  if (memory.about && !business) {
+  if ((memory.about || memory.listed) && !business) {
     if (has(q, CHEAPER)) return run({ is: "cheaper" }, memory);
     if (has(q, BIGGER)) return run({ is: "bigger" }, memory);
   }
 
   if (budget || business) {
     if (goal) memory.goal = goal;
+    else if (budget && !business && !memory.goal && memory.about) memory.goal = (Object.keys(forGoal) as Goal[]).find((id) => forGoal[id].includes(memory.about!));
     if (business && !memory.goal && !memory.budget) return run({ is: "business", id: business }, memory);
     if (memory.goal || memory.business) return run(memory.goal ? { is: "goal", id: memory.goal } : { is: "business", id: memory.business! }, memory);
     const fits = products.filter((p) => amount(p.price) <= budget!).sort((a, b) => amount(b.price) - amount(a.price)).map((p) => p.slug);
@@ -426,9 +458,9 @@ export function answer(typed: string, before: Memory): Turn {
   if (goal === "sell" || goal === "automate") return run({ is: "goal", id: goal }, memory);
   if (goal) {
     memory.goal = goal;
-    if (memory.business && !priced) return run({ is: "goal", id: goal }, memory);
+    if ((memory.business || memory.budget) && !priced) return run({ is: "goal", id: goal }, memory);
     const list = productsIn(goal === "online" ? "websites" : "software").map((p) => p.slug);
-    return { reply: { lang: memory.lang, text: [goal === "online" ? w.websites : w.software, ...(memory.business ? [] : [w.askBusiness])], products: list, chips: (["which", "hosting", goal === "online" ? "design" : "demo"] as const).map((is) => ({ label: w.chips[is], does: { is } })) }, memory: { ...memory, listed: list, offered: { is: "which" } } };
+    return { reply: { lang: memory.lang, text: [goal === "online" ? w.websites : w.software, ...(memory.business ? [] : [w.askBusiness])], products: list, chips: (["which", "hosting", goal === "online" ? "design" : "demo"] as const).map((is) => ({ label: w.chips[is], does: { is } })) }, memory: { ...memory, about: list.includes(memory.about ?? "") ? memory.about : undefined, listed: list, offered: { is: "which" } } };
   }
 
   if (included) return run({ is: "included" }, memory);

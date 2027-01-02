@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MiniSite } from "@/components/MiniSite";
-import { orderLink } from "@/lib/products";
+import { orderLink, product } from "@/lib/products";
 import { templates, type Template } from "@/lib/templates";
 
 const filters = ["All", ...templates.map((t) => t.category)];
@@ -51,7 +51,7 @@ export function TemplateGallery() {
             <div className="preview-details">
               <div><h3>Pages</h3><ul>{active.pages.map((page) => <li key={page}>{page}</li>)}</ul></div>
               <div><h3>What it’s built around</h3><ul>{active.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
-              <div><p>An original design, not a client project. Use it for a landing page from ₹1,999, a business website from ₹4,999 or an online store from ₹14,999.</p><Link className="button" href={orderLink("Website, " + active.name + " design")}>Order {active.name}</Link></div>
+              <div><p>An original design, not a client project. Use it for a landing page from {product("landing-page").price}, a business website from {product("business-website").price} or an online store from {product("online-store").price}.</p><Link className="button" href={orderLink("Website, " + active.name + " design")}>Order {active.name}</Link></div>
             </div>
           </div>
         </dialog>

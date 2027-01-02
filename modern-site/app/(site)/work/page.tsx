@@ -5,6 +5,7 @@ import { DemoLab } from "@/components/DemoLab";
 import { LiveConcept } from "@/components/LiveConcept";
 import { PageHero } from "@/components/PageHero";
 import { ShinyText } from "@/components/ShinyText";
+import { product } from "@/lib/products";
 
 export const metadata: Metadata = {
   title:"Selected Website Concepts & Software Previews",
@@ -33,13 +34,13 @@ export default function Work() {
   return (
     <>
       <PageHero shape="weave" title="Try before you order.">
-        <p>The Operations Suite as a working demo, and two complete websites you can open and explore. They are our own demos, not client projects.</p>
+        <p>Our ERP software as a working demo, and two complete websites you can open and explore. They are our own demos, not client projects.</p>
         <div className="actions"><a className="button" href="#demo">Try the software</a><a className="link" href="#concepts">See the websites</a></div>
       </PageHero>
 
       <section className="section" id="demo" aria-labelledby="demo-title">
-        <div className="wrap section-head"><h2 id="demo-title">The Operations Suite, working.</h2><p>Everything here is editable and saved only in your browser. No real orders, messages or business records are changed.</p></div>
-        <div className="wrap demo-wrap"><DemoLab /><div className="actions"><Link className="button" href="/products/operations-suite">See the Operations Suite</Link><p>From ₹22,000</p></div></div>
+        <div className="wrap section-head"><h2 id="demo-title">The ERP, working.</h2><p>Everything here is editable and saved only in your browser. No real orders, messages or business records are changed.</p></div>
+        <div className="wrap demo-wrap"><DemoLab /><div className="actions"><Link className="button" href="/products/operations-suite">See the ERP software</Link><p>From {product("operations-suite").price}</p></div></div>
       </section>
 
       <section className="section wrap" id="concepts" aria-labelledby="concepts-title">

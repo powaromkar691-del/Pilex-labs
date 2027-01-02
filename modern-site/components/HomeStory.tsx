@@ -7,9 +7,10 @@ import { SystemsDeck } from "@/components/SystemsDeck";
 import { WordFlip } from "@/components/WordFlip";
 import { useCords } from "@/components/useCords";
 import { CORDS, endsPose, framePose, loosePose, shapePose, type CordState, type Placement } from "@/lib/cords";
+import { product } from "@/lib/products";
 
 // One word per cord, in cord order. The cord lights up while its word is showing.
-const WORDS = ["website", "web store", "CRM", "stock app", "automation"];
+const WORDS = ["website", "web store", "ERP", "stock app", "automation"];
 const LOOSE_ENDS = ["Website", "Spreadsheets", "Calls", "Chats", "Paper records"];
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -117,13 +118,13 @@ export function HomeStory({ children }: { children: ReactNode }) {
       <section className="hero">
         <div className="wrap hero-inner">
           <h1>
-            <span className="sr-only">Pick your website, web store, CRM, stock app or automation, and order it. Knotframe Studio, Kolhapur.</span>
+            <span className="sr-only">Pick your website, web store, ERP, stock app or automation, and order it. Knotframe Studio, Kolhapur.</span>
             <span aria-hidden="true">Pick your<br />
               <span className="hero-word" style={{ "--word": `var(--${CORDS[word].id})` } as CSSProperties}><WordFlip words={WORDS} interval={2600} transitionDuration={0.62} onWord={onWord} /></span><br />
               Order it.
             </span>
           </h1>
-          <p>Websites, business software and automation for growing businesses. See the price, try it first, then order on WhatsApp. We set it up around how you work.</p>
+          <p><b>Websites from {product("landing-page").price}.</b> Business cards, automation and ERP too. See the price, then order on WhatsApp. We set it up around how you work.</p>
           <div className="actions"><BeamLink href="/products">See the products</BeamLink><a className="link" href="#suite">Try the software</a></div>
         </div>
       </section>
@@ -142,11 +143,11 @@ export function HomeStory({ children }: { children: ReactNode }) {
       <section className="workspace" id="suite" aria-labelledby="workspace-title">
         <div className="wrap">
           <div className="workspace-copy">
-            <h2 id="workspace-title">The Operations Suite puts a frame around it.</h2>
+            <h2 id="workspace-title">One ERP puts a frame around it.</h2>
             <p>One workspace for stock, customers, job cards and what needs doing next. Click through the modules here. The records are made up.</p>
           </div>
           <div className="workspace-frame" ref={frameRef}><SystemsDeck /></div>
-          <div className="workspace-more"><p><small>From</small> ₹22,000<span>or one module from ₹10,000</span></p><div className="actions"><Link className="button" href="/products/operations-suite">See the Operations Suite</Link><Link className="link" href="/products/operations-suite#try">Use the full demo</Link></div></div>
+          <div className="workspace-more"><p><small>From</small> {product("operations-suite").price}<span>or one module from {product("one-module-tool").price}</span></p><div className="actions"><Link className="button" href="/products/operations-suite">See the ERP software</Link><Link className="link" href="/products/operations-suite#try">Use the full demo</Link></div></div>
         </div>
       </section>
     </div>

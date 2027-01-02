@@ -6,17 +6,17 @@ import { ProductCard } from "@/components/ProductCard";
 import { custom, groups, orderLink, productsIn } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Products: Business Software, Websites, Shopify Stores & Automation",
-  description: "Every Knotframe product with its starting price: Operations Suite for stock, CRM and job cards, business websites, online stores, Shopify stores and workflow automation for businesses across India.",
+  title: "Products: Websites, Business Cards, Automation & ERP Software",
+  description: "Every Knotframe product with its starting price: business websites, online stores, Shopify stores, business card design, workflow automation and ERP software for stock, customers and job cards. For businesses across India.",
   alternates: { canonical: "/products/" },
-  openGraph: { title: "Products | Knotframe Studio", description: "Business software, websites, stores and automation, each with a starting price.", url: "/products/", type: "website" },
+  openGraph: { title: "Products | Knotframe Studio", description: "Websites, stores, business cards, automation and ERP software, each with a starting price.", url: "/products/", type: "website" },
 };
 
 export default function Products() {
   return (
     <>
-      <PageHero shape="braid" layout="band" title="Seven products. Pick the one you need.">
-        <p>Each has a starting price, a list of what’s included and something you can try or look at first. We set it up around your business.</p>
+      <PageHero shape="braid" layout="band" title="Eight products. Pick the one you need.">
+        <p>Each has a starting price and a list of what’s included. We set it up around your business.</p>
         <nav className="jump" aria-label="Product groups">{groups.map((g) => <a key={g.id} href={"#" + g.id}>{g.name}</a>)}</nav>
       </PageHero>
 
@@ -25,7 +25,7 @@ export default function Products() {
         return (
           <section key={group.id} id={group.id} className="wrap range" aria-labelledby={group.id + "-title"}>
             <div className="section-head"><h2 id={group.id + "-title"}>{group.name}</h2><p>{group.text}</p></div>
-            <div className="shelf">{items.map((item) => <ProductCard key={item.slug} item={item} wide={group.id === "automation"} />)}</div>
+            <div className="shelf">{items.map((item) => <ProductCard key={item.slug} item={item} wide={items.length === 1} />)}</div>
           </section>
         );
       })}
